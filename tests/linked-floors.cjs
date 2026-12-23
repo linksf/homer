@@ -34,7 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert.deepEqual(p.cuts,plans[0].cuts);
   }
  };
- await tap('stairs');await tap('saveStair');
+ await tap('stairs');await f.locator('#stairLayout').selectOption('whole');await tap('saveStair');
  const original=await read(),id=original[0].stairs[0].id;
  await tap('editStair:'+id);
  await f.locator('[data-r="1"]').tap();
@@ -46,7 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await tap('undo');assert.deepEqual(await read(),original);
  await tap('redo');assert.deepEqual(await read(),moved);
  await tap('list');await tap('select:2');
- await tap('stairs');await tap('rise:-1');await tap('saveStair');
+ await tap('stairs');await tap('rise:-1');await f.locator('#stairLayout').selectOption('whole');await tap('saveStair');
  const three=await read();assert.equal(three[-1].stairs.length,1);
  // Independent middle level must not sever sync between the remaining two.
  await tap('floors');await tap('toggleOutline');

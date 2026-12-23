@@ -105,6 +105,8 @@ The check uses temporary browser profiles and a synthetic account in demo-homer.
 
 ### Correcting a misplaced room
 
+Choose **Merge rooms** from a room or a shared wall. Pick a neighbor and choose which assigned room stays on the plan. If only one is assigned, Homer keeps it. Two unassigned spaces stay unassigned. All shared walls and their openings disappear. The combined room keeps both sets of pins and stairs. Pinned inventory follows the chosen room. The other room and its unpinned records remain in Homer. Set new Precision dimensions after merging. Undo restores both spaces while the editor is open.
+
 Tap the inside of a room, choose **Remove from plan**, and review the affected openings, pins and stair links. The room remains in Homer for placement elsewhere. Use Undo in the open editor to restore the layout. **Unlink room** keeps the existing shape instead. Removing the final room from a single-floor drawing clears the plan. On a multi-floor drawing the last room on a floor resets that level to an unlinked outline.
 
 Run the guest-only removal test with Chrome and Playwright using a local static server. Serve public on port 5313 and run `node tests/remove-room.cjs` or set HOMER_PORT to the local Hosting emulator port.
@@ -113,7 +115,7 @@ Run the guest-only removal test with Chrome and Playwright using a local static 
 
 Tap the stairs or choose **Move / edit stairs**, tap a new spot in any room on this floor, then choose **Save both ends**. Homer snaps to nearby space that fits on both levels. Use Undo to restore both landings.
 
-Changes to outside walls, including additions, removals and angled corners, follow stairs through all connected levels. Interior partitions and room assignments are independent. Earlier differences in outlines remain until edited. If another floor cannot accommodate the change, resolve the reported conflict on that floor and try again.
+On linked outlines, changes to outside walls, including additions, removals and angled corners, follow stairs through connected levels. Interior partitions and room assignments are independent. Earlier differences in outlines remain until edited. If another floor cannot accommodate the change, resolve the reported conflict on that floor and try again.
 
 Use the same local server as the removal test to run `node tests/linked-floors.cjs` with a disposable guest home.
 
@@ -141,7 +143,11 @@ With public served on port 5313, run `node tests/escape.cjs` and `node tests/esc
 
 In the floor picker, switch to the desired floor and choose **Unlink outline**. The current shape, rooms, openings, stair links, routes and inventory remain. Future exterior edits on that floor stay local and changes on other floors skip it. Other linked levels can still share edits across an independent middle floor. **Relink outline** resumes future changes without copying another floor's current shape. Undo works while the editor stays open.
 
-Use **Add stairs** or **Move / edit stairs** and choose a **Destination**. A direct connection has paired ends at the same coordinates. A new destination creates any missing floors with the main outline. For a stop on a middle floor, add separate flights to and from that landing. Moving a staircase updates both ends even on independent floors. Removing it from either end removes its pair and flags affected routes for review.
+Use **Add stairs** or **Move / edit stairs** and choose a **Destination**. A direct connection has paired ends at the same coordinates. By default, each missing floor starts with the stair room’s shape and coordinates, including angled corners. The new space is independent and unassigned. Visit it and use **Add room** to build outward. Choose **Full main floor outline** during setup to divide the whole footprint instead. Adding a floor directly from the floor menu uses the selected room.
+
+On upper floors and basements, the floor menu toggles the dashed main floor perimeter independently of the alignment grid. The guide follows the main floor as it changes. It does not block construction. For a single unassigned space with one staircase and no openings, pins, dimensions or routes, **Start over from stair room** replaces the outline after confirmation. Use Undo to restore it.
+
+For a stop on a middle floor, add separate flights to and from that landing. Moving a staircase updates both ends even on independent floors. Removing it from either end removes its pair and flags affected routes for review.
 
 Tap an outside wall, add or select a door, and choose **Set front, back or side door**. Assigning a new front door replaces the previous designation after confirmation. Custom labels stay with their original doors. Use **No designation** to clear a role before enclosing a door with another room. Existing homes have no assigned entrances until you choose them. Designations appear on the map, in route choices and in the PDF.
 

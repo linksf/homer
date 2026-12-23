@@ -78,7 +78,7 @@ const email='plan-'+Date.now()+'@example.test',pw='emulator-only';
   await act('pick');await editor.getByText('Bottom',{exact:true}).click();
   await act('open:Door');await act('doorRole:1');await act('setDoor:1,front');await act('back');
   await act('stairs');await editor.locator('#destination').selectOption('2');await act('saveStair');await act('undo');await act('redo');
-  await act('floors');await act('floor:2');await act('floors');await act('toggleOutline');
+  await act('floors');await act('floor:2');
   await act('routes');await act('routeNew');
   await editor.locator('[data-r="1"]').tap({position:{x:84,y:83}});
   await act('routeStair:0');await act('routeExit:1');await act('routeSave');

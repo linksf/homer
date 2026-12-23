@@ -57,7 +57,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await tap('attach');await choose('Right');await choose('Kitchen');
  await tap('attach');await choose('Right');await choose('Office');
  await tap('list');await tap('select:2');await remove();
- await tap('floors');await tap('addLevel:1');
+ await tap('floors');await f.locator('#levelLayout').selectOption('whole');await tap('addLevel:1');
  assert.equal(Object.keys((await record()).floorPlan.floors[1].rooms).length,2);
  await remove();
  assert.equal(Object.keys((await record()).floorPlan.floors[1].rooms).length,1);

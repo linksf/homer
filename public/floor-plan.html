@@ -35,6 +35,9 @@ h1,h2{font-size:23px;letter-spacing:-.75px;line-height:1.2}
 .tools{gap:4px}
 .tools .flat{min-width:42px}
 #canvas{position:relative;flex:1;background-color:#f7f7f1;background-image:radial-gradient(#dfe1d8 1px,transparent 1.25px);background-size:19px 19px;overflow:hidden;min-height:330px}
+#canvas.with-grid{background-image:none}
+#tools [aria-pressed=true]{color:#185444;background:#deeee5;border-color:#82a998}
+@media(max-width:360px){#tools button.flat{padding:5px;min-width:34px}}
 #map{position:absolute;inset:0;width:100%;height:100%;user-select:none;touch-action:pinch-zoom}
 #map [data-r],#map [data-w]{cursor:pointer}
 #map [data-w]:hover{stroke:#efa82e;stroke-opacity:.34}
@@ -110,6 +113,8 @@ const host=window.parent!==window&&window.parent.planHost?.(window)
 if(!host)location.replace('/')
 const $=id=>document.getElementById(id)
 const paths={
+ merge:'M3 8l4 4-4 4m4-4H1m20-4-4 4 4 4m-4-4h6M12 3v4m0 10v4',
+ grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',
  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
  pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
  levels:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
@@ -124,7 +129,7 @@ const paths={
 const icon=k=>paths[k]?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>':''
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(a,t,k='',cls='',disabled=false)=>`<button data-act="${a}" class="${cls}" ${disabled?'disabled':''}>${icon(k)}${t}</button>`
-const tool=(a,t,disabled=false)=>`<button class="flat" aria-label="${t}" title="${t}" data-act="${a}" ${disabled?'disabled':''}>${icon(a)}</button>`
+const tool=(a,t,disabled=false)=>`<button class="flat" ${a==='grid'?'aria-pressed="'+showGrid+'"':''} aria-label="${t}" title="${t}" data-act="${a}" ${disabled?'disabled':''}>${icon(a)}</button>`
 let timer
 function say(s){clearTimeout(timer);$('notice').textContent=s;$('notice').hidden=false;timer=setTimeout(()=>$('notice').hidden=true,3100)}
 // Integer cells are local sketch units. Adjacent cells with the same ID form one room.
@@ -434,7 +439,8 @@ const on=(o,e)=>o[0]===e.dir&&o[1]===e.n&&o[2]>=e.start&&o[2]+2<=e.end
 // The arrow runs from the current-floor entrance toward the other level.
 // Rise describes the level change independently of the heading on the drawing.
 const arrows=['↑','→','↓','←']
-let draft=null
+let draft=null,wholeOutline=false
+function stairTarget(n){return floors[n]||(wholeOutline?outline():null)}
 function stairBox(st){
  const w=st.heading%2?3:2,h=5-w
  return {w,h,cx:st.x+w/2,cy:st.y+h/2}
@@ -463,13 +469,14 @@ function fitStair(st,x,y,target=null){
  return best
 }
 function editStair(id){
+ wholeOutline=false
  const saved=plan.stairs.find(st=>st.id===id)
  if(saved){draft={...saved};room=saved.room}
  else{
   const {x,y,w,h}=bounds(cells(plan,room))
   const st={id:crypto.randomUUID(),room,rise:level>0&&!floors[level+1]?-1:1,heading:0}
   const initial=target=>fitStair(st,x+w-1.5,y+h/2,target)||fitStair({...st,heading:1},x+w-1.5,y+h/2,target)
-  draft=initial(floors[level+st.rise]||outline())||initial(null)
+  draft=initial(floors[level+st.rise])||initial(null)
   if(!draft)return say('Stairs need two by three free squares. Try a larger room.')
  }
  wall=null;mode='stairs';zoom=false;render()
@@ -479,7 +486,7 @@ function positionStair(ev){
  const x=point.x/scale,y=point.y/scale
  const id=plan.cells[[Math.floor(x),Math.floor(y)]]
  if(!id)return say('Tap inside a room.')
- const st={...draft,room:id},target=floors[level+st.rise]||outline()
+ const st={...draft,room:id},target=stairTarget(level+st.rise)
  const fit=fitStair(st,x,y,target)||fitStair({...st,heading:(st.heading+1)%4},x,y,target)
  if(!fit)return say('No space here fits both floors. Try another room.')
  draft=fit
@@ -508,7 +515,7 @@ function stairSymbol(st,s){
  </g></g>`
 }
 
-// All levels use the main floor's grid. A level starts as a fresh, unsplit outline.
+// All levels use the main floor's grid. Only geometry is shared when starting a room.
 let level=0, floors={0:plan}
 function floorName(n){return n===0?'Main floor':n>0?'Floor '+(n+1):n===-1?'Basement':'Basement '+(-n)}
 function outline(source=floors[0]){
@@ -530,6 +537,47 @@ function outline(source=floors[0]){
  }
  return p
 }
+function starterRoom(source,id){
+ const p=empty()
+ p.independent=true
+ p.names[1]='Space 1'
+ p.rooms={1:null}
+ for(const key of Object.keys(source.cells)){
+  if(source.cells[key]!==id)continue
+  p.cells[key]=1
+  if(source.cuts[key])p.cuts[key]=[...source.cuts[key]]
+ }
+ return p
+}
+function layoutChoice(id,name,whole=false){
+ return '<label class="stack">Start new floors with<select id="'+id+'">'+
+  '<option value="room">'+esc(name)+' shape only</option>'+
+  '<option value="whole" '+(whole?'selected':'')+'>Full main floor outline</option></select></label>'+
+  '<small>Choose one room to build outward with Add room, or the full outline to divide with Split room.</small>'
+}
+// Offer a fresh start only on an unassigned, single-space landing without saved details.
+function landingSource(){
+ if(!level||plan.stairs.length!==1||Object.keys(plan.names).length!==1||
+    plan.rooms?.[room]||plan.precision||plan.pins.length||plan.openings.length||
+    escapeList().some(r=>r.legs.some(l=>l.level===level)))return null
+ const stair=plan.stairs[0],source=floors[level+stair.rise]
+ const other=source?.stairs.find(t=>t.id===stair.id)
+ if(!other)return null
+ const p=starterRoom(source,other.room)
+ if(Object.keys(p.cells).length===Object.keys(plan.cells).length&&
+    Object.keys(p.cells).every(k=>plan.cells[k]&&String(plan.cuts[k])===String(p.cuts[k])))return null
+ const landing=mirror(other,p)
+ if(!landing)return null
+ p.stairs.push(landing)
+ return p
+}
+function restartLanding(){
+ const p=landingSource()
+ if(!p)return
+ if(!confirm('Replace the outline on '+floorName(level)+' with just the connecting stair room? The stairs stay in place. You can undo this edit.'))return
+ $('dialog').close()
+ saveHouse({...floors,[level]:p},level,1)
+}
 function floorMenu(){
  if(mode==='routes')return modal('Starting floor',Object.keys(floors).map(n=>btn('floor:'+n,floorName(+n),'levels',+n===level?'chosen':'')).join(''))
  const levels=Object.keys(floors).map(Number).sort((a,b)=>b-a)
@@ -539,10 +587,12 @@ function floorMenu(){
   return btn('floor:'+n,floorName(n)+'<small class="push">'+count+(count===1?' room':' rooms')+(floors[n].independent?' · Independent':'')+(n===level?' · Here':'')+'</small>','',n===level?'chosen':'')
  }).join('')+
  '<div class="stack sep"><b>'+floorName(level)+' outline</b><small>'+
- (plan.independent?'Independent. Other floors cannot change this outline.':linkedLevels().length?'Outside walls change with '+linkedLevels().map(floorName).join(', ')+'.':'Outside walls sync when connected by stairs.')+
+ (plan.independent?'Independent. Other floors cannot change this outline.':linkedLevels().length?'Outside walls change with '+linkedLevels().map(floorName).join(', ')+'.':'Outside walls sync with other linked outlines connected by stairs.')+
  ' Linking or unlinking keeps the current shape, stairs and routes. Only future outline edits change.</small>'+
  btn('toggleOutline',plan.independent?'Relink outline':'Unlink outline','levels','chosen')+'</div>'+
- '<p class="muted sep">New floors start with the main floor’s outline.</p>'+
+ (level?btn('guide',showGuide?'Hide main floor perimeter':'Show main floor perimeter','levels',showGuide?'chosen':''):'')+
+ (landingSource()?btn('restartLanding','Start over from stair room','stairs'):'')+
+ '<div class="sep">'+layoutChoice('levelLayout',plan.names[room])+'</div>'+
  btn('addLevel:'+top,'Add '+floorName(top),'plus','primary',top>29)+
  btn('addLevel:'+bottom,'Add '+floorName(bottom),'plus','',bottom < -1))
 }
@@ -565,19 +615,20 @@ function mirror(st,target){
  return {...st,room:id,rise:-st.rise,heading:(st.heading+2)%4}
 }
 function addLevel(n){
+ const whole=$('levelLayout')?.value==='whole'
  $('dialog').close()
  if(floors[n]||(!floors[n-1]&&!floors[n+1]))return
- const p=outline()
+ const p=whole?outline():starterRoom(plan,room)
  for(const [key,src] of Object.entries(floors)){
   for(const st of src.stairs){
    if(+key+st.rise!==n)continue
    const other=mirror(st,p)
-   if(!other)return say('Move the matching stairs inside the main floor outline first.')
+   if(!other)return say('Choose a starting shape that includes the connecting stairs.')
    p.stairs.push(other)
   }
  }
  if(!saveHouse({...floors,[n]:p},n,1))return
- say(p.stairs.length?'Stairs linked. Split the floor into rooms.':'Same outline. Use Split room to divide it.')
+ say(whole?'Use Split room to divide the outline.':'Choose Add room to build out this floor.')
 }
 function visit(n,stairId){
  const target=floors[n]
@@ -601,6 +652,7 @@ function destinationMenu(n){
  return '<label class="row">Destination <select id="destination">'+options.join('')+'</select></label>'
 }
 document.addEventListener('change',e=>{
+ if(e.target.id==='stairLayout'&&mode==='stairs'){wholeOutline=e.target.value==='whole';render();return}
  if(e.target.id==='destination'&&mode==='stairs')action('rise:'+(Number(e.target.value)-level))
 })
 function saveStair(remove){
@@ -615,8 +667,8 @@ function saveStair(remove){
  const n=level+draft.rise
  if(!remove){
   const missing=newLevels(n)
-  if(missing.length>1&&!confirm('Create '+missing.length+' floors with the main floor outline? The stairs will stop only at '+floorName(n)+'.'))return
-  for(const k of missing)next[k]=outline()
+  if(missing.length>1&&!confirm('Create '+missing.length+' floors with '+(wholeOutline?'the full main floor outline':'just the selected room shape')+'? The stairs will stop only at '+floorName(n)+'.'))return
+  for(const k of missing)next[k]=wholeOutline?outline():starterRoom(p,draft.room)
   const target=next[n]
   const other=mirror(draft,target)
   if(!other)return say('No matching space on '+floorName(n)+'. Tap a different spot.')
@@ -756,7 +808,74 @@ function commit(p,id=room){
 const selected=e=>e.a===room||e.b===room
 function side(e){return e.dir==='h'?(e.a===room?'Bottom':'Top'):(e.a===room?'Right':'Left')}
 const pt=(e,i)=>e.dir==='h'?[i,e.n]:[e.n,i]
+let showGuide=true
+try{showGuide=localStorage.getItem('homer.plan.guide')!=='false'}catch{}
+function guideActive(){return showGuide&&level!==0&&mode!=='routes'}
+function guideBounds(p){return bounds([...cells(p),...cells(floors[0])])}
+function perimeterGuide(xy){
+ const main=floors[0]
+ const segment=(a,b)=>'M'+xy(a)+'L'+xy(b)
+ let d=''
+ for(const e of walls(main)){
+  if(!e.a||!e.b)d+=segment(pt(e,e.start),pt(e,e.end))
+ }
+ for(const [key,cut] of Object.entries(main.cuts)){
+  const [a,b]=cornerPoints(key,cut)
+  d+=segment(a,b)
+ }
+ return '<path data-main-perimeter="" d="'+d+'" fill="none" stroke="#246b62" opacity=".48" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" pointer-events="none" aria-hidden="true"/>'
+}
+let showGrid=true
+try{showGrid=localStorage.getItem('homer.plan.grid')!=='false'}catch{}
+
+// Keep references tied to model coordinates, including additions left of A or above 1.
+function columnName(x){
+ if(x<0)return '−'+columnName(-x-1)
+ let name=''
+ do{name=String.fromCharCode(65+x%26)+name;x=Math.floor(x/26)-1}while(x>=0)
+ return name
+}
+function wallReference(e,delta=0){
+ return e.dir==='h'?'Row '+(e.n+delta+1):'Column '+columnName(e.n+delta)
+}
+function gridActive(){return showGrid&&mode!=='routes'&&!!room}
+function viewBounds(p){
+ if(zoom)return bounds(cells(p,room))
+ if(!gridActive())return guideActive()?guideBounds(p):bounds(cells(p))
+ // Include unlinked outlines so changing floors doesn't recenter the drawing.
+ return bounds(Object.entries(floors).flatMap(([n,f])=>cells(+n===level?p:f)))
+}
+function alignmentGrid(b,xy,W,H,selectedWall=null){
+ let lines='',labels=''
+ for(const horizontal of [false,true]){
+  const start=horizontal?b.y:b.x,end=start+(horizontal?b.h:b.w)
+  const limit=horizontal?H:W
+  const active=selectedWall?.dir===(horizontal?'h':'v')
+   ? selectedWall.n+(drag&&!drag.error?drag.delta:0) : null
+  let previous=-Infinity
+  for(let i=Math.min(start,active??start);i<=Math.max(end,active??end);i++){
+   const pos=horizontal?xy([b.x,i])[1]:xy([i,b.y])[0]
+   if(pos<23||pos>limit-12)continue
+   const label=horizontal?String(i+1):columnName(i)
+   const major=i%5===0
+   const d=horizontal?'M23 '+pos+'H'+(W-10):'M'+pos+' 23V'+(H-10)
+   const style=i===active?'stroke="#b96a06" stroke-width="2"':'opacity="'+(major ? .38 : .21)+'"'
+   lines+='<path d="'+d+'" '+style+'/>'
+
+   // At small scales retain the snap lines but thin out overlapping labels.
+   const half=horizontal?8:label.length*3.7+3
+   if(pos-half<previous||pos+half>limit)continue
+   previous=pos+half
+   labels+='<text x="'+(horizontal?12:pos)+'" y="'+(horizontal?pos+4:15)+'">'+label+'</text>'
+  }
+ }
+ return {
+  lines:'<g pointer-events="none" aria-hidden="true" stroke="#20594e" stroke-width="1" fill="none">'+lines+'</g>',
+  labels:'<g pointer-events="none" aria-hidden="true" text-anchor="middle" font-size="11" font-weight="650" fill="#23554a" stroke="#f7f7f1" stroke-width="3" paint-order="stroke">'+labels+'</g>'
+ }
+}
 function draw(){
+ $('canvas').classList.toggle('with-grid',gridActive())
  if(!room){$('map').replaceChildren();return}
  if(mode==='precision')return drawPrecision()
  const shown=mode==='shape'&&preview?preview:plan
@@ -765,7 +884,7 @@ function draw(){
 function paint(plan,edges){
  const map=$('map'),W=map.clientWidth,H=map.clientHeight
  if(!W||!H)return
- const b=drag?drag.bounds:bounds(cells(plan,zoom?room:0))
+ const b=drag?drag.bounds:viewBounds(plan)
  scale=Math.min((W-58)/b.w,(H-58)/b.h,56)
  if(drag)scale=drag.scale
  const s=scale,X=(W-s*b.w)/2-b.x*s,Y=(H-s*b.h)/2-b.y*s
@@ -780,6 +899,9 @@ function paint(plan,edges){
   const d=cells(plan,id).map(([x,y])=>cellPath(plan,x,y,s)).join('')
   out+=`<path data-r="${id}" d="${d}" fill="${id===room?'#ffe6ae':['#f9f6ed','#e2eee7','#ebebf4','#fffefa'][id%4]}"/>`
  }
+ const grid=gridActive()?alignmentGrid(b,([x,y])=>[X+x*s,Y+y*s],W,H,wall):null
+ if(grid)out+='<g transform="translate('+(-X)+' '+(-Y)+')">'+grid.lines+'</g>'
+ if(guideActive())out+=perimeterGuide(([x,y])=>[x*s,y*s])
  for(const e of edges){
   const highlight=selected(e)&&(mode==='pick'||(mode==='attach'&&(!e.a||!e.b)))
   out+=line(e,e.start,e.end,e===wall?'#d37c0d':highlight?'#42917c':'#263c35',thick,'stroke-linecap="square"')
@@ -841,7 +963,7 @@ function paint(plan,edges){
   out+=arrived?'<g opacity=".35">'+stairSymbol(st,s)+'</g>':stairSymbol(st,s)
  }
  out+=mode==='routes'?routeOverlay(s):markers(plan,s)
- map.innerHTML=out+'</g>'
+ map.innerHTML=out+'</g>'+(grid?.labels||'')
 }
 function render(){
  edges=walls(plan)
@@ -863,7 +985,7 @@ function render(){
   $('floor').disabled=!!trip
   return routePanel()
  }
- $('tools').innerHTML=tool('undo','Undo',!undo.length)+tool('redo','Redo',!redo.length)+tool(zoom?'fit':'zoom',zoom?'Show whole floor':'Zoom to room')+tool('list','Room list')
+ $('tools').innerHTML=tool('undo','Undo',!undo.length)+tool('redo','Redo',!redo.length)+tool(zoom?'fit':'zoom',zoom?'Show whole floor':'Zoom to room')+tool('grid','Alignment grid')+tool('list','Room list')
  if(!room){
   $('tools').innerHTML=tool('undo','Undo',!undo.length)+tool('redo','Redo',!redo.length)
   $('info').textContent='Choose a starting point for this floor.'
@@ -887,9 +1009,10 @@ function render(){
   const exists=plan.stairs.some(st=>st.id===draft.id)
   hint='Tap any room to move both ends.'
   html='<div class="row"><b>'+esc(plan.names[draft.room])+' · Stairs</b><span class="tag push">'+(draft.rise>0?'Up':'Down')+' '+arrows[draft.heading]+'</span></div>'
-  const n=level+draft.rise,target=floors[n],landing=mirror(draft,target||outline())
+  const n=level+draft.rise,target=floors[n],landing=mirror(draft,stairTarget(n)||starterRoom(plan,draft.room))
   html+=destinationMenu(n)
-  const detail=target?'Links to '+floorName(n)+' · '+(landing?esc(target.names[landing.room]):''):'Creates '+floorName(n)+' with the main floor outline'
+  if(!target)html+=layoutChoice('stairLayout',plan.names[draft.room],wholeOutline)
+  const detail=target?'Links to '+floorName(n)+' · '+(landing?esc(target.names[landing.room]):''):'Creates '+floorName(n)+(wholeOutline?' with the main floor outline':' with one room matching '+esc(plan.names[draft.room]))
   html+='<div class="linked'+(landing?'':' blocked')+'">'+(landing?detail:'No matching space on '+floorName(n)+'. Try another spot.')+'</div>'
   if(Math.abs(draft.rise)>1)html+='<small>Direct connection across '+Math.abs(draft.rise)+' levels. For stops in between, place separate flights.</small>'
   if(!landing)html+=btn('findMatch','Find a spot on both floors','zoom')
@@ -906,8 +1029,10 @@ function render(){
   const h=wall.dir==='h',neighbor=wall.a===room?wall.b:wall.a
   hint='Drag the '+side(wall).toLowerCase()+' wall · '+(neighbor?'Shared with '+esc(plan.names[neighbor]):'Outside')
   if(!neighbor&&linkedLevels().length)hint='Outside wall · Also changes '+linkedLevels().map(floorName).join(', ')
+  if(showGrid)hint=wallReference(wall)+' · '+hint
   html+=grid(btn('minus',h?'Move up':'Move left',h?'up':'left')+btn('more',h?'Move down':'Move right',h?'down':'right'))
   html+=grid(['Door','Window','Passage'].map(t=>btn('open:'+t,t,t.toLowerCase())).join('')+(!neighbor?btn('neighbor','Add room','plus','primary'):''))
+  if(neighbor)html+=btn('merge:'+neighbor,'Merge rooms','merge')
   if(!neighbor)html+=btn('shapes','Shape this wall','bay','chosen')
   plan.openings.forEach((o,i)=>{
    if(on(o,wall))html+=`<div class="stack sep">${(!neighbor&&o[3]==='Door'?btn('doorRole:'+i,o[5]?doorNames[o[5]]+' · Change':'Set front, back or side door','door','chosen'):'')+btn('labelOpening:'+i,esc(o[4]||'Label '+o[3].toLowerCase()),'edit','flat')}<div class="row"><small>${o[3]}</small>${btn('prev:'+i,h?'←':'↑','','push')}${btn('next:'+i,h?'→':'↓')}${btn('remove:'+i,'Remove')}</div></div>`
@@ -924,6 +1049,7 @@ function render(){
   html+='<b>How should the rooms sit?</b>'+grid(btn('splitX','Side by side','split')+btn('splitY','Top & bottom'))+back
  }else{
   html+=grid(btn('attach','Add room','plus','primary')+btn('split','Split room','split'))
+  if(mergeNeighbors().length)html+=btn('merge','Merge rooms','merge')
   html+=grid(btn('pick','Walls & doors','door')+btn('stairs','Add stairs','stairs'))
   if(Object.keys(plan.cuts).some(k=>plan.cells[k]===room))html+=btn('square','Square off angled corners','angle')
   for(const st of plan.stairs.filter(st=>st.room===room)){
@@ -1072,6 +1198,72 @@ function attach(e){
   commit(p,id)
  })
 }
+// Only actual shared wall segments count. Corner contact is not a connection.
+function mergeNeighbors(){
+ return [...new Set(edges.filter(e=>selected(e)&&e.a&&e.b).map(e=>e.a===room?e.b:e.a))]
+}
+function sharedOpenings(other){
+ const shared=edges.filter(e=>selected(e)&&(e.a===other||e.b===other))
+ return new Set(plan.openings.filter(o=>shared.some(e=>on(o,e))))
+}
+function mergeChoices(other){
+ const linked=[room,other].filter(id=>plan.rooms?.[id])
+ return linked.length?linked:[room]
+}
+function chooseMerge(other){
+ const neighbors=mergeNeighbors()
+ if(!neighbors.length)return
+ if(!other&&neighbors.length>1){
+  return modal('Merge with '+esc(plan.names[room])+'?',neighbors.map(id=>{
+   const sides=new Set(edges.filter(e=>selected(e)&&(e.a===id||e.b===id)).map(side))
+   return btn('merge:'+id,esc(plan.names[id])+'<small class="push">'+[...sides].join(' · ')+'</small>')
+  }).join('')+btn('close','Cancel'))
+ }
+ other=other||neighbors[0]
+ if(!neighbors.includes(other))return
+ const choices=mergeChoices(other),count=sharedOpenings(other).size
+ const title=id=>esc(plan.names[id])
+ const notes=['All shared walls will be removed.'+(count?' This also removes '+count+' opening'+(count===1?'':'s')+' on those walls.':'')]
+ if(plan.precision?.[room]||plan.precision?.[other])notes.push('Set new dimensions for the combined space in Precision mode.')
+ if(choices.length===2){
+  notes.push('Both room records stay in Homer. The other room becomes available to link again.')
+  if(plan.pins.some(pin=>pin.instanceId&&choices.includes(pin.room)))notes.push('Pinned inventory moves to the chosen room. Unpinned items keep their current room.')
+ }
+ const picker=choices.length===2?
+  '<label class="stack">Keep on the plan<select name="keep" required><option value="">Choose a room</option>'+
+  choices.map(id=>'<option value="'+id+'">'+title(id)+(id===room?' (selected)':' (neighbor)')+'</option>').join('')+'</select></label>':
+  '<b>'+(plan.rooms?.[choices[0]]?'Keep '+title(choices[0])+' on the plan.':'The combined space will be unassigned.')+'</b>'
+ modal('Merge rooms','<b>'+title(room)+' + '+title(other)+'</b>'+
+  '<form class="stack" id="mergeForm">'+picker+notes.map(note=>'<p class="muted">'+note+'</p>').join('')+
+  '<button class="primary" type="submit">Confirm merge</button></form>'+btn('close','Cancel'))
+ $('mergeForm').onsubmit=e=>{
+  e.preventDefault()
+  const keep=choices.length===2?Number(e.target.elements.keep.value):choices[0]
+  if(!choices.includes(keep))return
+  $('dialog').close()
+  mergeRooms(other,keep)
+ }
+}
+function mergeRooms(other,keep){
+ if(!mergeNeighbors().includes(other)||!mergeChoices(other).includes(keep))return
+ const drop=keep===room?other:room
+ const removed=sharedOpenings(other)
+ const p=structuredClone(plan)
+ p.openings=p.openings.filter((_,i)=>!removed.has(plan.openings[i]))
+ for(const key of Object.keys(p.cells))if(p.cells[key]===drop)p.cells[key]=keep
+ for(const pin of p.pins)if(pin.room===drop)pin.room=keep
+ delete p.names[drop]
+ delete p.rooms[drop]
+ if(p.precision){
+  delete p.precision[drop]
+  delete p.precision[keep]
+  if(!Object.keys(p.precision).length)delete p.precision
+ }
+ // checkPlan reassigns stairs. The host moves pinned items and refreshes inventory.
+ const error=checkPlan(p)
+ if(error)return say(error)
+ if(saveLayout({...floors,[level]:p},keep))say('Rooms merged. Undo restores both spaces.')
+}
 function split(axis){
  const p=structuredClone(plan),pts=cells(p,room),b=bounds(pts),id=nextSpaceId(p)
  const cut=axis===0?b.x+Math.floor(b.w/2):b.y+Math.floor(b.h/2)
@@ -1124,7 +1316,7 @@ const mapEl=$('map')
 mapEl.addEventListener('pointerdown',ev=>{
  const target=ev.target.closest('[data-w]')
  if(!ev.isPrimary||ev.button!==0||mode||!wall||!target||edges[+target.dataset.w]!==wall)return
- drag={bounds:bounds(cells(plan,zoom?room:0)),id:ev.pointerId,axis:wall.dir==='h'?'clientY':'clientX',scale,delta:0}
+ drag={bounds:viewBounds(plan),id:ev.pointerId,axis:wall.dir==='h'?'clientY':'clientX',scale,delta:0}
  drag.origin=ev[drag.axis]
 })
 mapEl.addEventListener('pointermove',ev=>{
@@ -1138,7 +1330,7 @@ mapEl.addEventListener('pointermove',ev=>{
  if(error){draw();$('info').textContent=error}
  else{
   paint(p,walls(p))
-  $('info').textContent='Release to move this wall.'
+  $('info').textContent=(showGrid?wallReference(wall,delta)+' · ':'')+'Release to move this wall.'
  }
 })
 function endDrag(ev){
@@ -1223,7 +1415,7 @@ function action(a){
  case 'stairs':return editStair()
  case 'editStair':return editStair(val)
  case 'findMatch':{
-  const {cx,cy}=stairBox(draft),target=floors[level+draft.rise]||outline()
+  const {cx,cy}=stairBox(draft),target=stairTarget(level+draft.rise)
   const fit=fitStair(draft,cx,cy,target)||fitStair({...draft,heading:(draft.heading+1)%4},cx,cy,target)
   if(!fit)return say('No space in this room fits both floors. Try another room.')
   draft=fit;break
@@ -1237,6 +1429,12 @@ function action(a){
   draft=rotated;break
  }
  case 'saveStair':case 'deleteStair':return saveStair(key==='deleteStair')
+ case 'restartLanding':return restartLanding()
+ case 'guide':
+  showGuide=!showGuide
+  try{localStorage.setItem('homer.plan.guide',String(showGuide))}catch{}
+  $('dialog').close()
+  break
  case 'toggleOutline':return toggleOutline()
  case 'floors':return floorMenu()
  case 'floor':$('dialog').close();if(+val!==level)visit(+val);return
@@ -1245,7 +1443,7 @@ function action(a){
  
  case 'new':return start()
  case 'close':return $('dialog').close()
- case 'help':return modal('Floor plan in Homer','<p>Link each space to a room or create one. Tap an outside wall to attach a room or add a door. Select that door to designate the front, back or side entrance. Split a space to divide it. Remove from plan deletes the shape. Unlink room keeps the shape for another room.</p><p>Items &amp; pins shows the linked room’s inventory. New items and converted pins go to Other records. Removing a pin keeps the item.</p><p>Each confirmed edit saves to your home. Use Settings to export an HTML backup. Outside walls change across stairs unless you choose Unlink outline in the floor menu. Choose a stair destination for a direct flight. Inside walls stay separate. Tap stairs, then tap a new spot and save to move both ends. Choose Escape routes to map your way out. This drawing cannot verify exit safety.</p>'+btn('close','Done'))
+ case 'help':return modal('Floor plan in Homer','<p>Link each space to a room or create one. Start a new floor from the room containing the stairs, then use Add room to build outward. The dashed line shows the main floor perimeter. Hide or show it in the floor menu. The grid uses the same letters and numbers on every floor. Each wall move advances one grid line. Toggle the grid in the toolbar. Tap an outside wall to attach a room or add a door. Select that door to designate the front, back or side entrance. Split a space to divide it. Choose Merge rooms to remove shared walls and select which room to keep on the plan. Remove from plan deletes the shape. Unlink room keeps the shape for another room.</p><p>Items &amp; pins shows the linked room’s inventory. New items and converted pins go to Other records. Removing a pin keeps the item.</p><p>Each confirmed edit saves to your home. Use Settings to export an HTML backup. Only linked outlines share outside wall edits. Choose a stair destination for a direct flight. Inside walls stay separate. Tap stairs, then tap a new spot and save to move both ends. Choose Escape routes to map your way out. This drawing cannot verify exit safety.</p>'+btn('close','Done'))
  case 'first':return ask('Name your first room','Living room',(name,ref)=>{
   const p=empty();box(p,1,0,0,8,6,name);p.rooms={1:ref};startHouse(p,1)
  },false,0)
@@ -1273,11 +1471,16 @@ function action(a){
  case 'redo':return travelHistory(redo,undo)
  case 'list':return modal(floorName(level),Object.entries(plan.names).map(([i,n])=>btn('select:'+i,esc(n),'',+i===room?'chosen':'')).join(''))
  case 'select':$('dialog').close();room=+val;mode='';wall=null;break
+ case 'grid':
+  showGrid=!showGrid
+  try{localStorage.setItem('homer.plan.grid',String(showGrid))}catch{}
+  break
  case 'zoom':case 'fit':zoom=!zoom;break
  case 'pick':case 'attach':case 'split':mode=key;wall=null;break
  case 'back':if(['stairs','items','place'].includes(mode))zoom=false;filter='all';mode='';wall=null;break
  case 'edge':return choose(edges[+val])
  case 'neighbor':return attach(wall)
+ case 'merge':return chooseMerge(+val)
  case 'splitX':case 'splitY':return split(key==='splitX'?0:1)
  case 'minus':case 'more':return move(key==='minus'?-1:1)
  case 'doorRole':return doorRole(+val)

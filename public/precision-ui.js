@@ -135,11 +135,13 @@ function drawPrecision(){
 
 // One transform for the walls, fractional pin positions and route cell centers.
 function precisionSVG(p,sol,W,H,focus,interactive,print=false){
- const b=bounds(cells(p,focus?room:0)),point=(x,y)=>sol.point(level,x,y);
+ const guide=interactive&&guideActive();
+ const b=guide&&!focus?guideBounds(p):bounds(cells(p,focus?room:0)),point=(x,y)=>sol.point(level,x,y);
  const [left,top]=point(b.x,b.y),[right,bottom]=point(b.x+b.w,b.y+b.h);
  const current=Precision.describe(p,room);
  const annotate=focus&&!sol.conflict&&current.status==='Confirmed';
- const margin=annotate?40:18;
+ const withGrid=interactive&&gridActive();
+ const margin=withGrid?(annotate?52:30):(annotate?40:18);
  const scale=Math.min((W-2*margin)/(right-left),(H-2*margin)/(bottom-top));
  const xy=([x,y])=>{
   const [u,v]=point(x,y);
@@ -190,6 +192,12 @@ function precisionSVG(p,sol,W,H,focus,interactive,print=false){
   labels+=text(cx,y+(two?-3:4),name.length<=cap?name:name.slice(0,cap-1)+'…');
   if(two)labels+=text(cx,y+size+1,sub,measured?'#12654a':'#854600');
  }
+ if(withGrid){
+  const grid=alignmentGrid(b,xy,W,H);
+  body+=grid.lines;
+  labels+=grid.labels;
+ }
+ if(guide)body+=perimeterGuide(xy);
  body+='<g pointer-events="none" stroke-linecap="square" fill="none">';
  for(const e of walls(p))body+=line(pt(e,e.start),pt(e,e.end),'#203e36',e.a&&e.b?2:3);
  for(const [k,cut] of Object.entries(p.cuts))body+=line(...cornerPoints(k,cut).slice(0,2),'#203e36',3);

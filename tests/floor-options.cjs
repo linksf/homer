@@ -34,6 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await tap('back');
  }
  await tap('stairs');await f.locator('#destination').selectOption('2');
+ await f.locator('#stairLayout').selectOption('whole');
  page.once('dialog',d=>d.accept());await tap('saveStair');
  const initial=await read(),id=initial[0].stairs[0].id;
  assert.equal(initial[0].stairs[0].rise,2);
