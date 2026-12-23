@@ -555,34 +555,55 @@ function layoutChoice(id,name,whole=false){
   '<option value="whole" '+(whole?'selected':'')+'>Full main floor outline</option></select></label>'+
   '<small>Choose one room to build outward with Add room, or the full outline to divide with Split room.</small>'
 }
-// Offer a fresh start only on an unassigned, single-space landing without saved details.
-function landingSource(){
- if(!level||plan.stairs.length!==1||Object.keys(plan.names).length!==1||
-    plan.rooms?.[room]||plan.precision||plan.pins.length||plan.openings.length||
-    escapeList().some(r=>r.legs.some(l=>l.level===level)))return null
- const stair=plan.stairs[0],source=floors[level+stair.rise]
- const other=source?.stairs.find(t=>t.id===stair.id)
- if(!other)return null
- const p=starterRoom(source,other.room)
- if(Object.keys(p.cells).length===Object.keys(plan.cells).length&&
-    Object.keys(p.cells).every(k=>plan.cells[k]&&String(plan.cuts[k])===String(p.cuts[k])))return null
- const landing=mirror(other,p)
- if(!landing)return null
- p.stairs.push(landing)
- return p
+// Build a replacement without changing either end of a live stair until confirmation.
+function restartOptions(){
+ if(!level)return []
+ if(!plan.stairs.length)return [{source:plan,id:room,label:plan.names[room]+' (selected room)'}]
+ return plan.stairs.map(st=>{
+  const n=level+st.rise,source=floors[n],other=source.stairs.find(t=>t.id===st.id)
+  return {source,id:other.room,label:floorName(n)+' · '+source.names[other.room]+' · '+columnName(st.x)+(st.y+1)}
+ })
 }
-function restartLanding(){
- const p=landingSource()
- if(!p)return
- if(!confirm('Replace the outline on '+floorName(level)+' with just the connecting stair room? The stairs stay in place. You can undo this edit.'))return
- $('dialog').close()
- saveHouse({...floors,[level]:p},level,1)
+function reviewRestart(index){
+ const options=restartOptions()
+ if(!options.length)return
+ if(options.length>1&&index===undefined){
+  return modal('Restart '+floorName(level),'Choose the stair room whose shape you want to keep.'+
+   options.map((opt,i)=>btn('restartLanding:'+i,esc(opt.label),'stairs')).join('')+btn('close','Cancel'))
+ }
+ const option=options[index??0]
+ if(!option)return
+ const p=starterRoom(option.source,option.id)
+ const next={...floors,[level]:p},removed=[]
+ for(const st of plan.stairs){
+  const n=level+st.rise,target=next[n]
+  const other=target.stairs.find(t=>t.id===st.id)
+  const landing=mirror(other,p)
+  if(landing){p.stairs.push(landing);continue}
+  removed.push(floorName(n)+' · '+target.names[other.room]+' · '+columnName(st.x)+(st.y+1))
+  next[n]={...target,stairs:target.stairs.filter(t=>t.id!==st.id)}
+ }
+ const routes=escapeList().filter(r=>r.legs.some(l=>l.level===level))
+ modal('Restart '+floorName(level)+'?',
+  '<p>Replace this floor with one independent, unassigned space matching <b>'+esc(option.label)+'</b>.</p>'+
+  '<p>This clears the layout, room links, openings, pins (including custom notes) and Precision dimensions on this floor. Your room records, inventory and maintenance history stay in Homer.</p>'+
+  (removed.length?'<div class="blocked">These stairs won’t fit. Both ends will be removed from the plan.<ul>'+removed.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ul></div>':
+   plan.stairs.length?'<small>All stair connections stay in place.</small>':'')+
+  (routes.length?'<p>Review these saved escape routes after restarting: '+routes.map(r=>esc(r.name)).join(', ')+'.</p>':'')+
+  '<small>Undo restores the previous layout while the editor is open.</small>'+
+  btn('close','Cancel')+'<button id="confirmRestart" class="destructive">Restart Floor</button>')
+ const original=plan,originalLevel=level
+ $('confirmRestart').onclick=()=>{
+  $('dialog').close()
+  if(original!==plan||originalLevel!==level)return say('Floor changed. Review the restart again.')
+  if(saveHouse(next,level,1))say('Floor restarted. Undo restores the previous layout.')
+ }
 }
 function floorMenu(){
  if(mode==='routes')return modal('Starting floor',Object.keys(floors).map(n=>btn('floor:'+n,floorName(+n),'levels',+n===level?'chosen':'')).join(''))
  const levels=Object.keys(floors).map(Number).sort((a,b)=>b-a)
  const top=levels[0]+1,bottom=levels.at(-1)-1
- modal('Floors',levels.map(n=>{
+ modal('Floors',(level?btn('restartLanding','Restart Floor','undo','remove-room'):'')+levels.map(n=>{
   const count=Object.keys(floors[n].names).length
   return btn('floor:'+n,floorName(n)+'<small class="push">'+count+(count===1?' room':' rooms')+(floors[n].independent?' · Independent':'')+(n===level?' · Here':'')+'</small>','',n===level?'chosen':'')
  }).join('')+
@@ -591,7 +612,6 @@ function floorMenu(){
  ' Linking or unlinking keeps the current shape, stairs and routes. Only future outline edits change.</small>'+
  btn('toggleOutline',plan.independent?'Relink outline':'Unlink outline','levels','chosen')+'</div>'+
  (level?btn('guide',showGuide?'Hide main floor perimeter':'Show main floor perimeter','levels',showGuide?'chosen':''):'')+
- (landingSource()?btn('restartLanding','Start over from stair room','stairs'):'')+
  '<div class="sep">'+layoutChoice('levelLayout',plan.names[room])+'</div>'+
  btn('addLevel:'+top,'Add '+floorName(top),'plus','primary',top>29)+
  btn('addLevel:'+bottom,'Add '+floorName(bottom),'plus','',bottom < -1))
@@ -1069,6 +1089,7 @@ function render(){
 function modal(title,html){
  $('content').innerHTML=`<div class="row"><h2 id="title">${title}</h2>${tool('close','Close')}</div>`+html
  if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
 }
 const types=['Living room','Kitchen','Bedroom','Dining','Bathroom','Hall','Office','Garage']
 let accept
@@ -1429,7 +1450,7 @@ function action(a){
   draft=rotated;break
  }
  case 'saveStair':case 'deleteStair':return saveStair(key==='deleteStair')
- case 'restartLanding':return restartLanding()
+ case 'restartLanding':return reviewRestart(val===undefined?undefined:+val)
  case 'guide':
   showGuide=!showGuide
   try{localStorage.setItem('homer.plan.guide',String(showGuide))}catch{}
@@ -1443,7 +1464,7 @@ function action(a){
  
  case 'new':return start()
  case 'close':return $('dialog').close()
- case 'help':return modal('Floor plan in Homer','<p>Link each space to a room or create one. Start a new floor from the room containing the stairs, then use Add room to build outward. The dashed line shows the main floor perimeter. Hide or show it in the floor menu. The grid uses the same letters and numbers on every floor. Each wall move advances one grid line. Toggle the grid in the toolbar. Tap an outside wall to attach a room or add a door. Select that door to designate the front, back or side entrance. Split a space to divide it. Choose Merge rooms to remove shared walls and select which room to keep on the plan. Remove from plan deletes the shape. Unlink room keeps the shape for another room.</p><p>Items &amp; pins shows the linked room’s inventory. New items and converted pins go to Other records. Removing a pin keeps the item.</p><p>Each confirmed edit saves to your home. Use Settings to export an HTML backup. Only linked outlines share outside wall edits. Choose a stair destination for a direct flight. Inside walls stay separate. Tap stairs, then tap a new spot and save to move both ends. Choose Escape routes to map your way out. This drawing cannot verify exit safety.</p>'+btn('close','Done'))
+ case 'help':return modal('Floor plan in Homer','<p>Link each space to a room or create one. Start a new floor from the room containing the stairs, then use Add room to build outward. The dashed line shows the main floor perimeter. Hide or show it in the floor menu. On upper floors and basements, choose Restart Floor there to rebuild from one room. The grid uses the same letters and numbers on every floor. Each wall move advances one grid line. Toggle the grid in the toolbar. Tap an outside wall to attach a room or add a door. Select that door to designate the front, back or side entrance. Split a space to divide it. Choose Merge rooms to remove shared walls and select which room to keep on the plan. Remove from plan deletes the shape. Unlink room keeps the shape for another room.</p><p>Items &amp; pins shows the linked room’s inventory. New items and converted pins go to Other records. Removing a pin keeps the item.</p><p>Each confirmed edit saves to your home. Use Settings to export an HTML backup. Only linked outlines share outside wall edits. Choose a stair destination for a direct flight. Inside walls stay separate. Tap stairs, then tap a new spot and save to move both ends. Choose Escape routes to map your way out. This drawing cannot verify exit safety.</p>'+btn('close','Done'))
  case 'first':return ask('Name your first room','Living room',(name,ref)=>{
   const p=empty();box(p,1,0,0,8,6,name);p.rooms={1:ref};startHouse(p,1)
  },false,0)

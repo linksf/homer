@@ -73,7 +73,7 @@ test('an L-shaped stair room keeps its coordinates and bevel, without unrelated 
   const before=run('JSON.stringify(floors[0])');
   run("const extended=structuredClone(plan);box(extended,2,8,4,3,2,'Bath');saveLayout({...floors,1:extended},2)");
   assert.equal(run('JSON.stringify(floors[0])'),before);
-  assert.equal(run('landingSource()'),null);
+  assert.equal(run('restartOptions().length'),1);
 });
 test('perimeter uses only exterior segments, toggles separately and stays out of routes',()=>{
   const {run,svg}=landingEditor();
@@ -99,8 +99,10 @@ test('full outline remains available and an empty landing can be restarted and u
   const {run}=landingEditor(true);
   assert.equal(run('Object.keys(plan.cells).length'),94);
   run("plan.rooms={1:null};plan.pins.push({room:1})");
-  assert.equal(run('landingSource()'),null);
-  run('plan.pins=[]; restartLanding()');
+  run("action('restartLanding')");
+  assert.equal(run('plan.pins.length'),1);
+  run("$('confirmRestart').onclick()");
+  assert.equal(run('plan.pins.length'),0);
   assert.equal(run('Object.keys(plan.cells).length'),24);
   run("action('undo')");
   assert.equal(run('Object.keys(plan.cells).length'),94);
