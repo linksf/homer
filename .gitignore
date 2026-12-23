@@ -1,0 +1,53 @@
+# Local Firebase state and private review builds
+.firebase/
+.rollout/
+.skills-pilot/
+.runtimeconfig.json
+*-debug.log*
+firebase-export-*/
+Pilot-key.txt
+Homer-review-*.json
+
+# Credentials and machine settings
+.env
+.env.*
+!.env.example
+*.local
+.secret*
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Dependencies, caches and test output
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.coverage*
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+.idea/
+.vscode/
+
+# Local archives and release snapshots
+/Homer-*/
+*.zip
+/tmp/
+/output/
+/dist/
+/build/

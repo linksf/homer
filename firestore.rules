@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cloud Functions perform authenticated, revision-checked record access.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

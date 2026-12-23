@@ -1,0 +1,73 @@
+// Full deferred app scripts in a DOM, with deterministic callable responses.
+const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(__dirname+'/../public/'+f,'utf8');
+const dom=new JSDOM(read('index.html'),{runScripts:'outside-only',url:'http://localhost/'});
+const w=dom.window,d=w.document;
+w.matchMedia=()=>({matches:false});
+w.scrollTo=()=>{};w.requestAnimationFrame=fn=>setTimeout(fn,1);
+w.HTMLElement.prototype.scrollIntoView=()=>{};
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
+const user={uid:'alex',email:'alex@example.org',emailVerified:true};
+const auth={currentUser:user,useEmulator(){},onAuthStateChanged:fn=>fn(user)};
+const calls=[];let failure=null,homes=[];
+const board={title:'Oak Street',home:'owner',role:'member',rooms:{k:'Kitchen'},people:{owner:{name:'Pat',role:'owner'},alex:{name:'Alex',role:'member'}},items:[],invites:[]};
+const functions={useEmulator(){},httpsCallable:name=>async data=>{
+ if(name==='sync_record')return {data:{record:null,revision:0}};
+ calls.push(data);
+ if(failure)throw failure;
+ if(data.action==='list')return {data:{homes,offers:[{title:'Oak Street',home:'owner',inviter:'pat@example.org',role:'member',expires:1900000000,id:'invite'}]}};
+ if(data.action==='board')return {data:board};
+ if(data.action==='create')board.items.push({...data,assigned:'alex',reporter:'alex',location:'Kitchen',status:'Assigned',history:[],due:'',version:1});
+ if(data.action==='complete')board.items[0].status='Resolved';
+ return {data:{}};
+}};
+w.firebase={initializeApp(){},auth:()=>auth,functions:()=>functions};
+const tick=()=>new Promise(r=>setTimeout(r,15));
+const button=name=>[...d.querySelectorAll('#picker button')].find(b=>b.textContent.startsWith(name));
+async function click(name){assert.ok(button(name),name+' absent '+d.querySelector('#picker').textContent);button(name).click();await tick();}
+(async()=>{
+ try{
+  const scripts=[...d.querySelectorAll('script[src]')].map(s=>s.getAttribute('src').slice(1)).filter(f=>!f.startsWith('vendor/'));
+  w.eval(scripts.map(read).join('\n;\n'));
+  await tick();
+  d.getElementById('household-shortcut').click();await tick();
+  await click('Accept');
+  assert.equal(calls.find(x=>x.action==='accept').id,'invite');
+  assert(!button('Add task')); assert(!button('Open shared home records'));
+  await click('Report a problem');
+  d.querySelector('#picker input').value='Leaky tap';
+  d.querySelectorAll('#picker select')[1].value='k';
+  await click('Send request');
+  assert.equal(board.items[0].room,'k');
+  await click('Leaky tap');
+  assert(!button('Save update'));
+  d.querySelector('#picker textarea').value='Replaced washer';
+  await click('Mark complete');
+  assert.equal(board.items[0].status,'Resolved');
+  board.role='owner';
+  await click('Refresh');
+  await click('People');
+  d.querySelector('#picker input').value='person@example.org';
+  await click('Create invitation');
+  assert(calls.some(x=>x.action==='invite'&&x.email==='person@example.org'&&x.role==='member'));
+  d.getElementById('sheet').close();
+  homes=[{home:'owner',title:'Oak Street',role:'owner'}];
+  failure=Object.assign(Error('INTERNAL'),{code:'functions/internal'});
+  d.getElementById('chores-link').click();await tick();
+  assert(!d.getElementById('picker').textContent.includes('INTERNAL'));
+  assert.match(d.getElementById('picker').textContent,/household service/);
+  failure=Object.assign(Error('UNAVAILABLE'),{code:'functions/unavailable',details:{reason:'household-database-access'}});
+  await click('Try again');
+  assert.match(d.getElementById('picker').textContent,/household database/);
+  failure=null;
+  await click('Try again');
+  assert(button('New chore'));
+  d.getElementById('sheet').close();
+  board.role='member';
+  d.getElementById('chores-link').click();await tick();
+  assert(!button('New chore'));
+  assert.match(d.getElementById('picker').textContent,/My chores/);
+  console.log('Household UI passed');
+ }finally{w.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Floor plan · Homer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#233932;--paper:#fffefa;--line:#dedfd7;--sun:#ffbd45;--green:#236656;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#eeefe9}
+body,h1,h2,p{margin:0}
+body{min-height:100dvh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--paper);min-height:46px;min-width:46px;font-weight:600;font-size:14px;border-radius:14px;padding:9px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--green);background:#edf5ee}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid #33847b;outline-offset:2px}
+button:disabled{opacity:.32;cursor:default}
+button svg,header svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:var(--sun);border-color:transparent;color:#253027}
+.primary:hover{background:#ffc865}
+.dark{background:var(--ink);color:white;border-color:transparent}
+.dark:hover{background:var(--green)}
+.flat{background:none;border-color:transparent;padding:9px}
+header,.row,.brand,.tools{display:flex;align-items:center;gap:10px}
+header{height:74px;background:var(--paper);border-bottom:1px solid var(--line);padding:0 4vw}
+.brand{font-size:24px;font-weight:750;letter-spacing:-1px;gap:7px}
+.brand svg{background:var(--sun);border-radius:11px;width:35px;height:35px;padding:6px;stroke-width:2}
+.tag{background:#eff1e9;color:#52665e;border-radius:7px;font-size:12px;font-weight:600;padding:5px 9px}
+header .primary,.push{margin-left:auto}
+main{width:min(1370px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;flex:1;padding:28px 4vw;gap:20px}
+#work,aside{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--paper)}
+#work{display:flex;flex-direction:column;min-height:540px}
+.tools{padding:14px 20px;border-bottom:1px solid var(--line)}
+h1,h2{font-size:23px;letter-spacing:-.75px;line-height:1.2}
+.tools button{padding:8px}
+.tools{gap:4px}
+.tools .flat{min-width:42px}
+#canvas{position:relative;flex:1;background-color:#f7f7f1;background-image:radial-gradient(#dfe1d8 1px,transparent 1.25px);background-size:19px 19px;overflow:hidden;min-height:330px}
+#map{position:absolute;inset:0;width:100%;height:100%;user-select:none;touch-action:pinch-zoom}
+#map [data-r],#map [data-w]{cursor:pointer}
+#map [data-w]:hover{stroke:#efa82e;stroke-opacity:.34}
+#info{display:flex;align-items:center;justify-content:center;gap:8px;background:#fafaf5;border-top:1px solid var(--line);font-size:14px;min-height:50px;text-align:center;padding:8px;color:#52665e}
+aside{align-self:start;padding:24px;max-height:calc(100dvh - 132px);overflow:auto}
+small,.muted{color:#63736a;font-size:14px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750;color:#53736a}
+.stack{display:grid;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid button{padding:9px 5px;gap:6px}
+.wide{width:100%}
+.sep{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.chosen{background:#e4f0e9;border-color:#568876}
+#notice{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 16px;border-radius:14px;max-width:92%;width:max-content;font-size:14px;pointer-events:none;text-align:center}
+dialog{border:0;padding:23px;background:var(--paper);color:inherit;border-radius:24px;width:min(420px,94vw);max-height:92dvh}
+dialog::backdrop{background:#122a2490;backdrop-filter:blur(3px)}
+select{font:inherit;background:white;color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:12px;min-height:46px;max-width:100%;flex:1}
+input{padding:12px;border:1px solid #b9c6bf;border-radius:12px;width:100%;background:white}
+.choice{justify-content:start;padding:14px;gap:14px;text-align:left}
+.choice svg{width:52px;height:50px}
+.choice small{display:block;font-weight:400;margin-top:4px}
+.choice b{font-size:16px}
+#panel .row h2{overflow-wrap:anywhere}
+.pill{width:10px;height:10px;background:var(--sun);border-radius:50%;display:inline-block;flex:none}
+@media(max-width:820px){
+header{height:60px;padding:0 14px;gap:7px}
+.brand{font-size:21px}.brand svg{width:31px;height:31px}
+header button{min-height:42px;padding:7px 10px}
+main{display:flex;flex-direction:column;padding:0;gap:0}
+#work,aside{border:0;border-radius:0}
+#work{min-height:0;flex:1}
+.tools{padding:3px 12px;gap:1px}
+h1{font-size:19px}
+#canvas{min-height:clamp(270px,41dvh,510px)}
+aside{width:100%;max-height:none;padding:14px 16px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#panel{max-width:540px;margin:auto;gap:9px}
+#info{font-size:13px;min-height:37px;padding:6px}
+.sep{padding-top:10px;margin-top:0}
+h2{font-size:21px}
+}
+@media(max-width:365px){header .tag{display:none}.tools .flat{min-width:38px}}
+#floor{background:#edf3ec;border:0;font-size:16px;font-weight:700;padding:7px 11px;gap:6px;white-space:nowrap}
+#tools{display:flex}
+#floor svg{width:17px}
+.linked{color:#185444;background:#e6f1e9;border-radius:12px;padding:9px 12px;font-size:14px}
+.blocked{background:#fff0dc;color:#8a4316}
+@media(max-width:380px){#floor{font-size:14px;padding:6px}#floor svg{display:none}.tools{padding-inline:6px}#tools button{min-width:35px}}
+.filters{display:flex;gap:5px}.filters button{flex:1;padding:5px}
+.record{justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.num{border-radius:50%;background:#15554b;color:white;text-align:center;line-height:25px;width:25px;flex:none}
+#panel,dialog{overflow-wrap:anywhere}
+#panel .row b{min-width:0}
+@media(max-width:360px){header .flat{font-size:0;gap:0}}
+[hidden]{display:none!important}
+.remove-room{color:#a6392b;border-color:#e4c6be}
+.destructive,.destructive:hover{background:#a6392b;border-color:#a6392b;color:white}
+</style>
+<header><div class="brand"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3Z M9 21v-8h6v8"/></svg>Homer</div><button class="chosen push" data-act="routes" hidden>Escape routes</button><button class="flat" data-act="search"  aria-label="Find in home"><svg viewBox="0 0 24 24"><path d="M17 17l5 5M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0"/></svg>Find</button><button class="primary" data-act="new">＋ New plan</button></header>
+<main>
+<section id="work"><div class="tools"><button id="floor" data-act="floors" aria-haspopup="dialog"></button><div class="push"></div><span id="tools"></span></div>
+<div id="canvas"><svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive floor plan"></svg><div id="notice" role="status" hidden></div></div>
+<div id="info"></div></section>
+<aside><div class="stack" id="panel"></div></aside>
+</main>
+<dialog id="dialog" aria-labelledby="title"><div class="stack" id="content"></div></dialog>
+<script src="/precision.js"></script>
+<script src="/precision-ui.js"></script>
+<script src="/escape.js"></script>
+<script src="/escape-pdf.js"></script>
+<script>
+'use strict'
+const host=window.parent!==window&&window.parent.planHost?.(window)
+if(!host)location.replace('/')
+const $=id=>document.getElementById(id)
+const paths={
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
+ pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+ levels:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ stairs:'M2 20h5v-5h5v-5h5V5h5M3 10l7-7M4 3h6v6',
+ undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 7',redo:'M15 5l6 6-6 6m6-6H10a6 6 0 0 0-6 7',
+ fit:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',zoom:'M17 17l5 5M4 11a7 7 0 1 0 14 0 7 7 0 1 0-14 0M8 11h6m-3-3v6',
+ plus:'M12 4v16M4 12h16',split:'M3 4h18v16H3zM12 4v16',door:'M4 21V3h13v18M2 21h20M13 12v1',
+ window:'M3 4h18v16H3zM3 12h18M12 4v16',wall:'M4 5h16v14H4zM4 5h16',close:'M6 6l12 12M18 6 6 18',
+ edit:'M4 16 16 4l4 4L8 20H4zM13 7l4 4',list:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+ back:'M20 12H4m7-7-7 7 7 7',left:'M20 12H4m7-7-7 7 7 7',right:'M4 12h16m-7-7 7 7-7 7',up:'M12 20V4m-7 7 7-7 7 7',down:'M12 4v16m-7-7 7 7 7-7'
+}
+const icon=k=>paths[k]?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>':''
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(a,t,k='',cls='',disabled=false)=>`<button data-act="${a}" class="${cls}" ${disabled?'disabled':''}>${icon(k)}${t}</button>`
+const tool=(a,t,disabled=false)=>`<button class="flat" aria-label="${t}" title="${t}" data-act="${a}" ${disabled?'disabled':''}>${icon(a)}</button>`
+let timer
+function say(s){clearTimeout(timer);$('notice').textContent=s;$('notice').hidden=false;timer=setTimeout(()=>$('notice').hidden=true,3100)}
+// Integer cells are local sketch units. Adjacent cells with the same ID form one room.
+function box(p,id,x,y,w,h,name){
+ p.names[id]=name
+ for(let i=x;i<x+w;i++)for(let j=y;j<y+h;j++)p.cells[[i,j]]=id
+}
+function empty(){return {cells:{},names:{},openings:[],stairs:[],cuts:{},pins:[],domain:{version:2,objects:[],instances:[]}}}
+// Physical items have their own IDs, even when they share one model.
+// Pins are optional and can be removed independently from inventory records.
+let placing=null,focusPin=null,filter='all'
+const instance=(p,id)=>p.domain.instances.find(v=>v.id===id)
+const pinTitle=(p,pin)=>pin.instanceId?(pin.display||instance(p,pin.instanceId).title):pin.title
+const roomPins=(p,id)=>p.pins.filter(v=>v.room===id)
+const visiblePin=pin=>filter==='all'||(filter==='items'?!!pin.instanceId:!pin.instanceId)
+const placed=(p,id)=>p.pins.find(t=>t.instanceId===id)
+const cellFor=pin=>[Math.floor(pin.x),Math.floor(pin.y)]
+function addItem(p,roomId,title,notes){
+ const id=crypto.randomUUID()
+ p.domain.instances.push({id,roomId,title,notes})
+ return id
+}
+function pinLocation(p,pin){
+ const key=cellFor(pin)
+ return p.cells[key]===pin.room&&!p.cuts[key]
+}
+function checkPins(p){
+ for(const pin of p.pins){
+  if(!pinLocation(p,pin))return 'Move '+pinTitle(p,pin)+' before changing this wall.'
+ }
+}
+function enterItems(id=null){
+ mode='items';wall=null;zoom=true;focusPin=id;render()
+}
+function editFields(heading,title,notes,save){
+ modal(heading,`<form class="stack" id="pinForm"><label>Name<input required maxlength="50" value="${esc(title)}" placeholder="e.g. Main shutoff"></label><label>Notes (optional)<input maxlength="150" value="${esc(notes||'')}" placeholder="e.g. Under the sink"></label><button class="primary">Continue</button></form>`)
+ $('pinForm').onsubmit=e=>{
+  e.preventDefault()
+  const [name,memo]=e.target.querySelectorAll('input')
+  if(!name.value.trim())return name.focus()
+  $('dialog').close();save(name.value.trim(),memo.value.trim())
+ }
+}
+function beginPin(pin){
+ placing={...pin};mode='place';wall=null;zoom=true;filter='all';render()
+}
+function tapPin(ev){
+ const point=new DOMPoint(ev.clientX,ev.clientY).matrixTransform($('map').firstElementChild.getScreenCTM().inverse())
+ const test={...placing,x:point.x/scale,y:point.y/scale}
+ if(!pinLocation(plan,test))return say('Tap inside '+plan.names[room]+'.')
+ placing=test;render()
+}
+function finishItems(p,id=null){
+ if(!saveHouse({...floors,[level]:p},level,room))return
+ filter='all';enterItems(id)
+}
+function itemAction(key,val){
+ const p=structuredClone(plan),pin=p.pins.find(t=>t.id===val)
+ switch(key){
+ case 'items':if(!plan.rooms?.[room])return linkRoom();return enterItems()
+ case 'filter':filter=val;return enterItems()
+ case 'pin':room=pin.room;return enterItems(pin.id)
+ case 'assign':{
+  const choices=host.unassigned()
+  modal('Assign an item','<p class="muted">Placing a pin assigns the item to '+esc(plan.names[room])+'.</p>'+choices.map(v=>btn('assignItem:'+v.id,esc(v.title))).join(''))
+  return
+ }
+ case 'assignItem':{
+  $('dialog').close()
+  const v=host.unassigned().find(i=>i.id===val)
+  return beginPin({id:crypto.randomUUID(),room,instanceId:val,display:v.title})
+ }
+ case 'custom':return editFields('New pin','','',(title,notes)=>beginPin({id:crypto.randomUUID(),title,notes,room}))
+ case 'inventory':return editFields('New inventory item','','',(title,notes)=>{addItem(p,room,title,notes);finishItems(p)})
+ case 'mark':return beginPin({id:crypto.randomUUID(),instanceId:val,room})
+ case 'movePin':return beginPin(pin)
+ case 'confirmPin':
+  if(!pinLocation(p,placing))return
+  p.pins=p.pins.filter(t=>t.id!==placing.id);const {display,...point}=placing;p.pins.push(point)
+  return finishItems(p,placing.id)
+ case 'unpin':p.pins=p.pins.filter(t=>t.id!==val);return finishItems(p)
+ case 'convert':
+  pin.instanceId=addItem(p,pin.room,pin.title,pin.notes)
+  delete pin.title;delete pin.notes
+  return finishItems(p,pin.id)
+ case 'fields':{
+  if(pin?.instanceId||!pin)return host.details(pin?.instanceId||val)
+  const data=pin?.instanceId?instance(p,pin.instanceId):pin||instance(p,val)
+  return editFields('Edit details',data.title,data.notes,(title,notes)=>{
+   Object.assign(data,{title,notes});finishItems(p,pin?.id)
+  })
+ }
+ }
+}
+function itemsPanel(grid){
+ const all=roomPins(plan,room),pin=all.find(t=>t.id===focusPin)
+ let text='<div class="row"><h2>'+esc(plan.names[room])+'</h2>'+btn('back','Back to room','','flat push')+'</div>'
+ if(mode==='place'){
+  const name=pinTitle(plan,placing)
+  return '<b>'+esc(name)+'</b><small>Tap inside '+esc(plan.names[room])+' to place the marker. Tap again to adjust it.</small>'+grid(btn('items','Cancel')+btn('confirmPin','Place pin','pin','primary',!Number.isFinite(placing.x)))
+ }
+ if(pin){
+  const data=pin.instanceId?instance(plan,pin.instanceId):pin
+  text+='<span class="kicker">'+(pin.instanceId?'Inventory item':'Custom pin')+'</span><b>'+esc(data.title)+'</b>'
+  if(data.notes)text+='<p class="muted">'+esc(data.notes)+'</p>'
+  text+=grid(btn('movePin:'+pin.id,'Move pin','pin')+btn('fields:'+pin.id,pin.instanceId?'Open record':'Edit','edit'))
+  if(!pin.instanceId)text+=btn('convert:'+pin.id,'Add to inventory','plus','primary')
+  text+=grid(btn('items','All pins','list')+btn('unpin:'+pin.id,'Remove pin'))
+  if(pin.instanceId)text+='<small>Removing this pin keeps the inventory item.</small>'
+  return text
+ }
+ text+=grid(btn('custom','Custom pin','pin','primary')+btn('inventory','New item','plus'))
+ if(host.unassigned().length)text+=btn('assign','Place unassigned item','pin')
+ text+='<div class="filters">'+[['all','Show all'],['items','Inventory'],['custom','Custom']].map(([v,title])=>btn('filter:'+v,title,'',filter===v?'chosen':'')).join('')+'</div>'
+ const loose=plan.domain.instances.filter(item=>item.roomId===room&&!placed(plan,item.id))
+ if(!all.some(visiblePin))text+='<small>No matching pins in this room.</small>'
+ all.forEach((t,i)=>{
+  if(visiblePin(t))text+=btn('pin:'+t.id,'<span class="num">'+(i+1)+'</span>'+esc(pinTitle(plan,t))+'<small class="push">'+(t.instanceId?'Item':'Pin')+'</small>','','record')
+ })
+ if(loose.length&&filter!=='custom'){
+  text+='<div class="kicker sep">Not placed</div>'
+  for(const item of loose)text+='<div class="row">'+btn('fields:'+item.id,esc(item.title),'','flat')+btn('mark:'+item.id,'Place','pin','push')+'</div>'
+ }
+ return text
+}
+function searchHome(){
+ modal('Find in home','<input id="query" type="search" aria-label="Search all floors" placeholder="Find rooms, items or pins"><div id="results" class="stack"></div>')
+ const results=[]
+ for(const [n,p] of Object.entries(floors)){
+  const push=(r,title,id,desc)=>results.push({floor:+n,room:+r,title,id,desc:floorName(+n)+' · '+desc})
+  for(const [r,title] of Object.entries(p.names))push(r,title,null,'Room')
+  const runs=walls(p)
+  for(const o of p.openings){
+   const edge=runs.find(e=>on(o,e))
+   push(edge.a||edge.b,openingName(o),'opening-'+p.openings.indexOf(o),p.names[edge.a||edge.b])
+  }
+  for(const item of p.domain.instances)push(item.roomId,item.title,placed(p,item.id)?.id||'loose',p.names[item.roomId])
+  for(const t of p.pins)if(!t.instanceId)push(t.room,t.title,t.id,p.names[t.room])
+ }
+ const query=$('query')
+ query.oninput=()=>{
+  const matching=results.filter(v=>(v.title+' '+v.desc).toLowerCase().includes(query.value.trim().toLowerCase()))
+  $('results').innerHTML=matching.map((v,i)=>btn('found:'+i,esc(v.title)+'<small class="push">'+esc(v.desc)+'</small>','','record')).join('')||'<p>No matches</p>'
+  $('results').querySelectorAll('button').forEach((b,i)=>b.onclick=ev=>{
+   ev.stopPropagation()
+   const v=matching[i]
+   $('dialog').close();reset({floors,level:v.floor,room:v.room})
+   filter='all'
+   if(v.id?.startsWith('opening-')){
+    const o=plan.openings[+v.id.slice(8)]
+    zoom=true;choose(edges.find(e=>on(o,e)))
+   }else if(v.id)enterItems(v.id==='loose'?null:v.id)
+   else{zoom=true;render()}
+  })
+ }
+ query.oninput();query.focus()
+}
+function markers(p,s){
+ if(mode!=='items'&&mode!=='place'&&!(zoom&&!mode&&!wall))return ''
+ const pins=roomPins(p,room),view=pins.filter(t=>visiblePin(t)&&(mode!=='place'||t.id!==placing.id))
+ if(mode==='place'&&Number.isFinite(placing.x))view.push(placing)
+ const groups=[]
+ for(const pin of view){
+  const group=groups.find(g=>Math.hypot(g[0].x-pin.x,g[0].y-pin.y)*s<28)
+  if(group)group.push(pin)
+  else groups.push([pin])
+ }
+ return groups.map(g=>{
+  const chosen=g.find(t=>mode==='place'?t.id===placing.id:mode==='items'&&focusPin===t.id)
+  const t=chosen||g[0],label=chosen||g.length===1?(pins.findIndex(i=>i.id===t.id)+1||'+'):g.length+'×'
+  return `<g data-marker="${g.length>1?'group':t.id}" transform="translate(${t.x*s} ${t.y*s})" style="cursor:pointer"><title>${esc(pinTitle(p,t))}</title><circle r="21" fill="transparent"/><circle r="${chosen?16:13}" fill="${chosen?'#ffbd45':'#15554b'}" stroke="#fffefa" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="${chosen?'#213931':'white'}">${label}</text></g>`
+ }).join('')
+}
+
+let plan=empty(),room=1,mode='',wall=null,zoom=false,undo=[],redo=[],edges=[],scale=1
+const cells=(p,id)=>Object.keys(p.cells).filter(k=>!id||p.cells[k]===id).map(k=>k.split(',').map(Number))
+function bounds(points){
+ const xs=points.map(a=>a[0]),ys=points.map(a=>a[1])
+ const x=Math.min(...xs),y=Math.min(...ys)
+ return {x,y,w:Math.max(...xs)+1-x,h:Math.max(...ys)+1-y}
+}
+function connected(points){
+ const left=new Set(points.map(String)),stack=[points[0]]
+ while(stack.length){
+  const v=stack.pop()
+  if(!v||!left.delete(String(v)))continue
+  const [x,y]=v
+  stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])
+ }
+ return points.length>0&&!left.size
+}
+// Each run of wall has exactly one pair of neighbors, even on an L-shaped plan.
+// A clipped exterior cell retains its two inner edges. The two outer edges
+// become a 45-degree segment, so openings can only use the straight runs.
+function clipped(p,x,y,dx,dy){
+ const c=p.cuts[[x,y]]
+ return c&&(dx?c[0]===dx:c[1]===dy)
+}
+function cornerPoints(key,[dx,dy]){
+ const [x,y]=key.split(',').map(Number)
+ const u=x+(dx>0?1:0),v=y+(dy>0?1:0)
+ return [[u-dx,v],[u,v-dy],[u-dx,v-dy]]
+}
+function cellPath(p,x,y,s){
+ const cut=p.cuts[[x,y]]
+ if(!cut)return `M${x*s} ${y*s}h${s+.25}v${s+.25}h-${s+.25}Z`
+ return 'M'+cornerPoints(String([x,y]),cut).map(pt=>pt.map(v=>v*s).join(',')).join('L')+'Z'
+}
+const presets={
+ bay:['Bay window','M2 17h3l4-8h6l4 8h3'],
+ bump:['Bump-out','M2 17h4V8h12v9h4'],
+ recess:['Recess','M2 8h5v9h10V8h5'],
+ ell:['L shape','M3 4h9v8h9v8H3Z'],
+ angle:['Angled corner','M3 20V4h10l8 8v8']
+}
+for(const [k,v] of Object.entries(presets))paths[k]=v[1]
+let shape=null,preview=null
+function shapePanel(grid){
+ const len=wall.end-wall.start,h=wall.dir==='h'
+ const names=Object.entries(presets).map(([k,[label]])=>btn('preset:'+k,label,k,shape?.kind===k?'chosen':'',len<(k==='bay'?4:k==='angle'?1:2))).join('')
+ let text='<div class="row"><b>'+side(wall)+' wall · '+esc(plan.names[room])+'</b>'+btn('back','Close','close','flat push')+'</div>'
+ if(!shape)return text+grid(names)
+ const {kind,width,start,depth}=shape
+ const min=kind==='bay'?4:2
+ const left=h?'Left':'Top',right=h?'Right':'Bottom'
+ const position=kind==='angle'||kind==='ell'
+ text+='<b>'+presets[kind][0]+'</b>'
+ if(kind!=='angle'){
+  text+=grid(btn('size:-1','− Narrower','','',width<=min)+btn('size:1','+ Wider','','',width>=len-(kind==='ell'?1:0)))
+  text+=grid(btn('depth:-1','− Shallower','','',depth<=1)+btn('depth:1','+ Deeper','','',depth>=6))
+ }
+ text+=grid(btn('shift:-1',left,h?'left':'up',position&&start===wall.start?'chosen':'',!position&&start===wall.start)+btn('shift:1',right,h?'right':'down',position&&start+width===wall.end?'chosen':'',!position&&start+width===wall.end))
+ if(!preview)text+='<small class="blocked linked">'+esc(shape.error)+'</small>'
+ return text+grid(btn('shapes','Back','back')+btn('applyShape','Apply shape','','primary',!preview))
+}
+function makeShape(){
+ const {kind,start,width,depth}=shape,e=wall
+ const p=structuredClone(plan),end=start+width,h=e.dir==='h',out=e.a?1:-1
+ const inset=kind==='recess'||kind==='ell',sign=inset?-out:out
+ const at=(i,d)=>pt({...e,n:e.n+(sign>0?d:-1-d)},i)
+ const cut=(pos,side)=>{p.cuts[pos]=h?[side,out]:[out,side]}
+ if(kind==='angle'){
+  const pos=pt({...e,n:e.n-(out>0?1:0)},start)
+  cut(pos,start===e.start?-1:1)
+ }else{
+  for(let i=start;i<end;i++)for(let d=0;d<depth;d++){
+   const pos=at(i,d)
+   if(inset){
+    if(p.cells[pos]!==room)throw Error('Use a shallower cut to stay inside this room.')
+    delete p.cells[pos]
+   }else{
+    if(p.cells[pos])throw Error('This overlaps another room. Move it or reduce its depth.')
+    p.cells[pos]=room
+   }
+  }
+  if(kind==='bay'){
+   cut(at(start,depth-1),-1)
+   cut(at(end-1,depth-1),1)
+  }
+  const face=e.n+sign*depth
+  for(const o of p.openings){
+   if(!on(o,e)||o[2]+2<=start||o[2]>=end)continue
+   if(o[2]<start||o[2]+2>end)throw Error('An opening crosses the edge. Move or widen this shape.')
+   o[1]=face
+  }
+  if(kind==='bay'&&!p.openings.some(o=>o[0]===e.dir&&o[1]===face&&o[2]>=start&&o[2]<end)){
+   p.openings.push([e.dir,face,start+Math.floor((width-2)/2),'Window'])
+  }
+ }
+ const error=checkPlan(p)
+ if(error)throw Error(error)
+ return p
+}
+function adjustShape(key,val){
+ const e=wall,len=e.end-e.start
+ if(key==='preset'){
+  const width=val==='angle'?1:val==='ell'?Math.min(len-1,Math.ceil(len/2)):Math.min(len,val==='bay'?5:3)
+  shape={kind:val,width,depth:val==='bay'?1:2,start:e.start+(val==='angle'||val==='ell'?0:Math.floor((len-width)/2))}
+ }else if(key==='size'){
+  const right=shape.start+shape.width===e.end
+  shape.width+=Number(val)
+  if(right)shape.start=e.end-shape.width
+ }else if(key==='depth')shape.depth+=Number(val)
+ else if(key==='shift')shape.start=['ell','angle'].includes(shape.kind)?(+val<0?e.start:e.end-shape.width):shape.start+Number(val)
+ try{preview=makeShape()}catch(err){preview=null;shape.error=err.message}
+ render()
+}
+
+function walls(p){
+ const list=[]
+ for(const dir of ['h','v']){
+  const b=bounds(cells(p)),hor=dir==='h'
+  for(let n=hor?b.y:b.x;n<=(hor?b.y+b.h:b.x+b.w);n++){
+   let last
+   for(let i=hor?b.x:b.y;i<(hor?b.x+b.w:b.y+b.h);i++){
+    const a=p.cells[hor?[i,n-1]:[n-1,i]],b2=p.cells[hor?[i,n]:[n,i]]
+    const bevel=hor?clipped(p,i,n-1,0,1)||clipped(p,i,n,0,-1):clipped(p,n-1,i,1,0)||clipped(p,n,i,-1,0)
+    if(a===b2||bevel){last=null;continue}
+    if(last&&a===last.a&&b2===last.b)last.end++
+    else{last={dir,n,start:i,end:i+1,a,b:b2};list.push(last)}
+   }
+  }
+ }
+ return list
+}
+const on=(o,e)=>o[0]===e.dir&&o[1]===e.n&&o[2]>=e.start&&o[2]+2<=e.end
+// The arrow runs from the current-floor entrance toward the other level.
+// Rise describes the level change independently of the heading on the drawing.
+const arrows=['↑','→','↓','←']
+let draft=null
+function stairBox(st){
+ const w=st.heading%2?3:2,h=5-w
+ return {w,h,cx:st.x+w/2,cy:st.y+h/2}
+}
+function footprint(st){
+ const {w,h}=stairBox(st)
+ return Array.from({length:w*h},(_,i)=>[st.x+i%w,st.y+Math.floor(i/w)])
+}
+function shownStairs(){
+ if(mode!=='stairs')return plan.stairs
+ return [...plan.stairs.filter(st=>st.id!==draft.id),draft]
+}
+function fitStair(st,x,y,target=null){
+ const blocked=new Set(plan.stairs.filter(t=>t.id!==st.id).flatMap(footprint).map(String))
+ const {w,h}=stairBox(st)
+ let best=null,score=Infinity
+ for(const [u,v] of cells(plan,st.room)){
+  const d=(u+w/2-x)**2+(v+h/2-y)**2
+  if(d>=score)continue
+  const candidate={...st,x:u,y:v}
+  if(target&&!mirror(candidate,target))continue
+  if(footprint(candidate).every(pt=>plan.cells[pt]===st.room&&!plan.cuts[pt]&&!blocked.has(String(pt)))){
+   best=candidate;score=d
+  }
+ }
+ return best
+}
+function editStair(id){
+ const saved=plan.stairs.find(st=>st.id===id)
+ if(saved){draft={...saved};room=saved.room}
+ else{
+  const {x,y,w,h}=bounds(cells(plan,room))
+  const st={id:crypto.randomUUID(),room,rise:level>0&&!floors[level+1]?-1:1,heading:0}
+  const initial=target=>fitStair(st,x+w-1.5,y+h/2,target)||fitStair({...st,heading:1},x+w-1.5,y+h/2,target)
+  draft=initial(floors[level+st.rise]||outline())||initial(null)
+  if(!draft)return say('Stairs need two by three free squares. Try a larger room.')
+ }
+ wall=null;mode='stairs';zoom=false;render()
+}
+function positionStair(ev){
+ const point=new DOMPoint(ev.clientX,ev.clientY).matrixTransform($('map').firstElementChild.getScreenCTM().inverse())
+ const x=point.x/scale,y=point.y/scale
+ const id=plan.cells[[Math.floor(x),Math.floor(y)]]
+ if(!id)return say('Tap inside a room.')
+ const st={...draft,room:id},target=floors[level+st.rise]||outline()
+ const fit=fitStair(st,x,y,target)||fitStair({...st,heading:(st.heading+1)%4},x,y,target)
+ if(!fit)return say('No space here fits both floors. Try another room.')
+ draft=fit
+ render()
+}
+function stairSymbol(st,s){
+ const {cx,cy}=stairBox(st),vertical=st.heading%2===0
+ const travel=(st.rise>0?'UP':'DOWN')+(Math.abs(st.rise)>1?' '+Math.abs(st.rise):''),active=mode==='stairs'&&st===draft
+ const color=active?'#15483f':'#174f49'
+ const angle=st.heading*90
+ const label=travel+' '+arrows[st.heading]
+ // Draw the treads and arrow in local coordinates. Keep the text upright.
+ return `<g data-stair="${st.id}" style="cursor:pointer" transform="translate(${cx*s},${cy*s}) scale(${s/24})">
+ <title>Stairs · ${label}</title>
+ <g transform="rotate(${angle})">
+ <rect x="-21" y="-33" width="42" height="66" rx="4" fill="${active?'#fff7e5':'#e1f4ef'}" stroke="${color}" stroke-width="2"/>
+ ${[-24,-16,-8,0,8,16,24].map(y=>`<path d="M-20 ${y}H20" stroke="#88aaa1" stroke-width="1.4"/>`).join('')}
+ </g>
+ <g transform="translate(0,${vertical?-8:-7}) rotate(${angle})">
+ <path d="M0 15V-14m-8 9 8-9 8 9" fill="none" stroke="#fffefa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M0 15V-14m-8 9 8-9 8 9" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g transform="translate(0,${vertical?21:11})">
+ <rect x="-21" y="-9" width="42" height="18" rx="4" fill="${color}"/>
+ <text y="4" text-anchor="middle" font-size="11" font-weight="750" fill="white">${travel}</text>
+ </g></g>`
+}
+
+// All levels use the main floor's grid. A level starts as a fresh, unsplit outline.
+let level=0, floors={0:plan}
+function floorName(n){return n===0?'Main floor':n>0?'Floor '+(n+1):n===-1?'Basement':'Basement '+(-n)}
+function outline(source=floors[0]){
+ const p=empty()
+ p.cuts=structuredClone(source.cuts)
+ // Removing a connecting room can leave separate wings. Keep each connected.
+ const remaining=new Set(Object.keys(source.cells))
+ while(remaining.size){
+  const id=nextSpaceId(p)
+  p.names[id]='Space '+id
+  const stack=[remaining.values().next().value]
+  while(stack.length){
+   const key=stack.pop()
+   if(!remaining.delete(key))continue
+   p.cells[key]=id
+   const [x,y]=key.split(',').map(Number)
+   stack.push(String([x-1,y]),String([x+1,y]),String([x,y-1]),String([x,y+1]))
+  }
+ }
+ return p
+}
+function floorMenu(){
+ if(mode==='routes')return modal('Starting floor',Object.keys(floors).map(n=>btn('floor:'+n,floorName(+n),'levels',+n===level?'chosen':'')).join(''))
+ const levels=Object.keys(floors).map(Number).sort((a,b)=>b-a)
+ const top=levels[0]+1,bottom=levels.at(-1)-1
+ modal('Floors',levels.map(n=>{
+  const count=Object.keys(floors[n].names).length
+  return btn('floor:'+n,floorName(n)+'<small class="push">'+count+(count===1?' room':' rooms')+(floors[n].independent?' · Independent':'')+(n===level?' · Here':'')+'</small>','',n===level?'chosen':'')
+ }).join('')+
+ '<div class="stack sep"><b>'+floorName(level)+' outline</b><small>'+
+ (plan.independent?'Independent. Other floors cannot change this outline.':linkedLevels().length?'Outside walls change with '+linkedLevels().map(floorName).join(', ')+'.':'Outside walls sync when connected by stairs.')+
+ ' Linking or unlinking keeps the current shape, stairs and routes. Only future outline edits change.</small>'+
+ btn('toggleOutline',plan.independent?'Relink outline':'Unlink outline','levels','chosen')+'</div>'+
+ '<p class="muted sep">New floors start with the main floor’s outline.</p>'+
+ btn('addLevel:'+top,'Add '+floorName(top),'plus','primary',top>29)+
+ btn('addLevel:'+bottom,'Add '+floorName(bottom),'plus','',bottom < -1))
+}
+function toggleOutline(){
+ const p={...plan}
+ if(p.independent)delete p.independent
+ else p.independent=true
+ $('dialog').close()
+ const precise=mode==='precision'
+ if(saveHouse({...floors,[level]:p},level,room)){
+  if(precise){mode='precision';render()}
+  say(p.independent?'Independent outline. Stairs still connect.':'Outline linked for future edits.')
+ }
+}
+function mirror(st,target){
+ const pts=footprint(st),id=target.cells[pts[0]]
+ if(!id||pts.some(pt=>target.cells[pt]!==id||target.cuts[pt]))return null
+ const occupied=new Set(target.stairs.filter(t=>t.id!==st.id).flatMap(footprint).map(String))
+ if(pts.some(pt=>occupied.has(String(pt))))return null
+ return {...st,room:id,rise:-st.rise,heading:(st.heading+2)%4}
+}
+function addLevel(n){
+ $('dialog').close()
+ if(floors[n]||(!floors[n-1]&&!floors[n+1]))return
+ const p=outline()
+ for(const [key,src] of Object.entries(floors)){
+  for(const st of src.stairs){
+   if(+key+st.rise!==n)continue
+   const other=mirror(st,p)
+   if(!other)return say('Move the matching stairs inside the main floor outline first.')
+   p.stairs.push(other)
+  }
+ }
+ if(!saveHouse({...floors,[n]:p},n,1))return
+ say(p.stairs.length?'Stairs linked. Split the floor into rooms.':'Same outline. Use Split room to divide it.')
+}
+function visit(n,stairId){
+ const target=floors[n]
+ const landing=target.stairs.find(t=>t.id===stairId)
+ const precise=mode==='precision'
+ reset({floors,level:n,room:landing?.room??Number(Object.keys(target.names)[0])})
+ if(precise){mode='precision';render()}
+ if(landing)say(floorName(n)+' · '+target.names[landing.room])
+}
+function newLevels(n){
+ const missing=[]
+ for(let i=Math.min(n,0);i<=Math.max(n,0);i++)if(!floors[i])missing.push(i)
+ return missing
+}
+function destinationMenu(n){
+ const options=[]
+ for(let i=-1;i<=29;i++){
+  if(i===level)continue
+  options.push('<option value="'+i+'" '+(i===n?'selected':'')+'>'+floorName(i)+(floors[i]?'':' · new')+'</option>')
+ }
+ return '<label class="row">Destination <select id="destination">'+options.join('')+'</select></label>'
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='destination'&&mode==='stairs')action('rise:'+(Number(e.target.value)-level))
+})
+function saveStair(remove){
+ const p=structuredClone(plan),next={...floors,[level]:p}
+ const previous=p.stairs.find(t=>t.id===draft.id)
+ // Replace both ends in one history entry. No floor changes until both ends fit.
+ if(previous){
+  const oldLevel=level+previous.rise,old=next[oldLevel]
+  if(old)next[oldLevel]={...old,stairs:old.stairs.filter(t=>t.id!==draft.id)}
+  p.stairs=p.stairs.filter(t=>t.id!==draft.id)
+ }
+ const n=level+draft.rise
+ if(!remove){
+  const missing=newLevels(n)
+  if(missing.length>1&&!confirm('Create '+missing.length+' floors with the main floor outline? The stairs will stop only at '+floorName(n)+'.'))return
+  for(const k of missing)next[k]=outline()
+  const target=next[n]
+  const other=mirror(draft,target)
+  if(!other)return say('No matching space on '+floorName(n)+'. Tap a different spot.')
+  p.stairs.push({...draft})
+  next[n]={...target,stairs:[...target.stairs,other]}
+ }
+ if(!saveHouse(next,level,remove?room:draft.room))return
+ if(!remove)say(floorName(n)+' linked at the same spot.')
+}
+function snapshot(){return {floors,level,room,record:host.snapshot()}}
+function travelHistory(source,target){
+ if(!source.length)return
+ const saved=source.at(-1),before=snapshot()
+ try{host.restore(saved.record)}catch(e){return say(e.message)}
+ const precise=mode==='precision'
+ target.push(before);source.pop();reset(saved)
+ if(precise&&room){mode='precision';render()}
+}
+function reset(s){
+ floors=s.floors;level=s.level;plan=floors[level];room=s.room
+ wall=null;mode='';zoom=false;draft=null;filter='all';render()
+}
+function saveHouse(next,n,id,routes){
+ const before=snapshot()
+ try{
+  if(n < -1||n>29||next[-2]||next[30])throw Error('Homer supports one basement and 30 floors.')
+  if(next[n]&&Object.values(next).some(f=>f.precision)){
+   const solution=Precision.solve(next,Precision.group(next,n))
+   if(solution.conflict&&!(mode==='precision'&&Object.keys(next[n].precision||{}).length<Object.keys(plan.precision||{}).length)){
+    const axis=solution.conflict
+    modal('Check room dimensions','<p>This edit would put confirmed '+axis+' measurements in conflict. Nothing has changed. Review these rooms in Precision mode before trying again.</p>'+
+     solution.entries.map(e=>'<small>'+floorName(e.n)+' · '+esc(next[e.n].names[e.id])+' · '+e.value[axis]+' '+e.value.unit+'</small>').join('')+btn('close','Back to plan'))
+    return false
+   }
+  }
+  host.save(next,routes)
+ }catch(err){
+  say(err.message)
+  return false
+ }
+ undo.push(before);if(undo.length>(20))undo.shift();redo=[]
+ reset({floors:next,level:n,room:id})
+ return true
+}
+function startHouse(p,id){return saveHouse({0:p},0,id)}
+function checkPlan(p){
+ for(const [key,[dx,dy]] of Object.entries(p.cuts)){
+  const [x,y]=key.split(',').map(Number)
+  if(!p.cells[key]||p.cells[[x+dx,y]]||p.cells[[x,y+dy]])return 'Choose an outside corner or square off the angled edge first.'
+ }
+ if(Object.keys(p.names).length>24||Object.keys(p.cells).length>2400)return ('This sample supports up to 24 rooms and 2,400 squares.')
+ for(const r of Object.keys(p.names)){
+  const pts=cells(p,+r)
+  if(pts.length<6||!connected(pts))return ('Leave each room connected with at least six squares.')
+ }
+ // A split can transfer an entire staircase, but cannot cut through it.
+ for(const st of p.stairs){
+  const covered=new Set(footprint(st).map(pt=>p.cells[pt]))
+  if(covered.size!==1||covered.has(undefined)||footprint(st).some(pt=>p.cuts[pt]))return ('This wall would cut through stairs. Move the stairs first.')
+  st.room=[...covered][0]
+ }
+ const pinError=checkPins(p)
+ if(pinError)return pinError
+ const next=walls(p)
+ if(p.openings.some(o=>o[5]&&next.some(e=>on(o,e)&&e.a&&e.b)))return 'Clear the exterior door designation before making this wall interior.'
+ if(p.openings.some(o=>!next.some(e=>on(o,e))))return ('An opening would cross a corner. Move or remove it first.')
+ if(p.openings.some((o,i)=>p.openings.slice(i+1).some(t=>t[0]===o[0]&&t[1]===o[1]&&Math.abs(t[2]-o[2])<2)))return ('Two openings would overlap. Try another spot.')
+ }
+// Traverse the links that existed when the edit began, including a stair
+// removed with a room. Apply only the exterior delta to older, differing plans.
+function linkedLevels(){
+ return Precision.group(floors,level).filter(n=>n!==level)
+}
+function syncOutline(next){
+ const after=next[level]
+ const added=Object.keys(after.cells).filter(k=>!plan.cells[k])
+ const lost=Object.keys(plan.cells).filter(k=>!after.cells[k])
+ const corners=[...new Set([...Object.keys(plan.cuts),...Object.keys(after.cuts)])]
+  .filter(k=>String(plan.cuts[k])!==String(after.cuts[k]))
+ if(!added.length&&!lost.length&&!corners.length)return
+ for(const n of linkedLevels()){
+  const p=next[n]=structuredClone(next[n])
+  const old=walls(p)
+  for(const k of lost){delete p.cells[k];delete p.cuts[k]}
+  // Grow from the closest surviving room, one strip at a time.
+  const pending=new Set(added.filter(k=>!p.cells[k]))
+  while(pending.size){
+   const layer=[]
+   for(const k of pending){
+    const [x,y]=k.split(',').map(Number)
+    const id=p.cells[[x-1,y]]||p.cells[[x+1,y]]||p.cells[[x,y-1]]||p.cells[[x,y+1]]
+    if(id)layer.push([k,id])
+   }
+   if(!layer.length)return floorName(n)+' needs a connecting wall here first.'
+   for(const [k,id] of layer){p.cells[k]=id;pending.delete(k)}
+  }
+  for(const k of corners){
+   if(after.cuts[k]&&p.cells[k])p.cuts[k]=[...after.cuts[k]]
+   else delete p.cuts[k]
+  }
+  for(const id of Object.keys(p.names)){
+   if(cells(p,+id).length)continue
+   if(p.rooms[id]||Object.keys(p.names).length===1)return floorName(n)+' would lose '+p.names[id]+'. Adjust that floor first.'
+   delete p.names[id];delete p.rooms[id]
+  }
+  // Carry exterior openings with a sliding face only when both squares
+  // travel together through the changed strip. Never relocate interior doors.
+  const updated=walls(p)
+  for(const o of p.openings){
+   const e=old.find(t=>on(o,t))
+   if(!e||e.a&&e.b)continue
+   const outward=e.a?1:-1
+   const step=added.length?outward:-outward
+   let line=e.n
+   while([o[2],o[2]+1].every(i=>{
+    const k=pt({...e,n:line+(step<0?-1:0)},i)
+    return !!p.cells[k]!==!!floors[n].cells[k]
+   }))line+=step
+   if(!updated.some(t=>t.a===e.a&&t.b===e.b&&on([o[0],line,o[2]],t)))
+    return floorName(n)+' · Move the '+(o[4]||o[3])+' first.'
+   o[1]=line
+  }
+  const error=checkPlan(p)
+  if(error)return floorName(n)+' · '+error
+ }
+}
+function saveLayout(next,id){
+ const error=syncOutline(next)
+ if(error){say(error);return false}
+ return saveHouse(next,level,id)
+}
+function commit(p,id=room){
+ const error=checkPlan(p)
+ if(error)return say(error)
+ saveLayout({...floors,[level]:p},id)
+}
+const selected=e=>e.a===room||e.b===room
+function side(e){return e.dir==='h'?(e.a===room?'Bottom':'Top'):(e.a===room?'Right':'Left')}
+const pt=(e,i)=>e.dir==='h'?[i,e.n]:[e.n,i]
+function draw(){
+ if(!room){$('map').replaceChildren();return}
+ if(mode==='precision')return drawPrecision()
+ const shown=mode==='shape'&&preview?preview:plan
+ paint(shown,shown===plan?edges:walls(shown))
+}
+function paint(plan,edges){
+ const map=$('map'),W=map.clientWidth,H=map.clientHeight
+ if(!W||!H)return
+ const b=drag?drag.bounds:bounds(cells(plan,zoom?room:0))
+ scale=Math.min((W-58)/b.w,(H-58)/b.h,56)
+ if(drag)scale=drag.scale
+ const s=scale,X=(W-s*b.w)/2-b.x*s,Y=(H-s*b.h)/2-b.y*s
+ map.setAttribute('viewBox',`0 0 ${W} ${H}`)
+ const thick=Math.max(3,Math.min(6,s*.16))
+ let out=`<g transform="translate(${X},${Y})">`
+ const line=(e,i,j,col,width,extra='')=>{
+  const [x,y]=pt(e,i),[u,v]=pt(e,j)
+  return `<line x1="${x*s}" y1="${y*s}" x2="${u*s}" y2="${v*s}" stroke="${col}" stroke-width="${width}" ${extra}/>`
+ }
+ for(const id of Object.keys(plan.names).map(Number)){
+  const d=cells(plan,id).map(([x,y])=>cellPath(plan,x,y,s)).join('')
+  out+=`<path data-r="${id}" d="${d}" fill="${id===room?'#ffe6ae':['#f9f6ed','#e2eee7','#ebebf4','#fffefa'][id%4]}"/>`
+ }
+ for(const e of edges){
+  const highlight=selected(e)&&(mode==='pick'||(mode==='attach'&&(!e.a||!e.b)))
+  out+=line(e,e.start,e.end,e===wall?'#d37c0d':highlight?'#42917c':'#263c35',thick,'stroke-linecap="square"')
+ }
+ for(const [key,cut] of Object.entries(plan.cuts)){
+  const [[x,y],[u,v]]=cornerPoints(key,cut)
+  out+=`<line x1="${x*s}" y1="${y*s}" x2="${u*s}" y2="${v*s}" stroke="#263c35" stroke-width="${thick}" stroke-linecap="round"/>`
+ }
+ for(const [dir,n,i,type,title,role] of plan.openings){
+  const e=edges.find(t=>on([dir,n,i],t))
+  const [x,y]=pt(e,i+.1),l=1.8*s
+  out+=line(e,i+.1,i+1.9,'#f7f7f1',thick+1)
+  out+=`<g transform="translate(${x*s} ${y*s}) rotate(${dir==='v'?90:0}) scale(1 ${(dir==='h'?e.a:e.b)?-1:1})" stroke="#376553" stroke-width="1.55" fill="none">`
+  if(type==='Window')out+=`<rect x="0" y="-2.5" width="${l}" height="5" fill="#c0ebe6"/>`
+  if(type==='Door')out+=`<path d="M0 0V${l}"/><path d="M0 ${l} A${l} ${l} 0 0 0 ${l} 0" stroke-width="1"/>`
+  out+='</g>'
+  if(role){
+   const [tx,ty]=pt(e,i+1),shift=e.a?14:-14
+   out+='<text pointer-events="none" transform="translate('+(tx*s+(dir==='v'?shift:0))+' '+(ty*s+(dir==='h'?shift:0))+') rotate('+(dir==='v'?-90:0)+')" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#175543" stroke="white" stroke-width="4" paint-order="stroke">'+doorNames[role]+'</text>'
+  }else if(title&&zoom&&(e.a===room||e.b===room)&&filter==='all'&&mode!=='place'){
+   const [tx,ty]=pt(e,i+1)
+   const label=title.length>14?title.slice(0,13)+'…':title
+   const shift=(e.a===room?1:-1)*16
+   out+=`<text pointer-events="none" transform="translate(${tx*s+(dir==='v'?shift:0)} ${ty*s+(dir==='h'?shift:0)}) rotate(${dir==='v'?-90:0})" y="4" text-anchor="middle" font-size="12" stroke="#fffefa" stroke-width="4" paint-order="stroke" fill="#214535">${esc(label)}</text>`
+  }
+ }
+ const stairs=shownStairs(),reserved=new Set(stairs.flatMap(footprint).map(String))
+ for(const [key,name] of Object.entries(plan.names)){
+  const id=+key,pts=cells(plan,id),r=bounds(pts)
+  // Choose a long horizontal run near the room center, including for L outlines.
+  let best=-Infinity,center,len
+  for(const [x,y] of pts){
+   if(reserved.has(String([x,y]))||(plan.cells[[x-1,y]]===id&&!reserved.has(String([x-1,y]))))continue
+   let n=1;while(plan.cells[[x+n,y]]===id&&!reserved.has(String([x+n,y])))n++
+   const score=n-Math.abs(y+.5-r.y-r.h/2)
+   if(score>best){best=score;center=[x+n/2,y+.5];len=n}
+  }
+  if(!center||len*s<31)continue
+  if(r.w*r.h===pts.length&&!stairs.some(st=>st.room===id))center=[r.x+r.w/2,r.y+r.h/2]
+  const font=Math.min(18,Math.max(11,s*.55)),max=Math.max(3,Math.floor((len*s-14)/(font*.61)))
+  const count=roomPins(plan,id).length
+  if(count&&!zoom&&!mode&&len*s>62&&r.h*s>70)out+=`<text x="${center[0]*s}" y="${center[1]*s+font*.34+16}" pointer-events="none" fill="#286051" text-anchor="middle" font-size="11">${count} ${count===1?'pin':'pins'}</text>`
+  const label=name.length>max?name.slice(0,max-1)+'…':name
+  out+=`<text pointer-events="none" x="${center[0]*s}" y="${center[1]*s+font*.34}" font-size="${font}" font-weight="650" text-anchor="middle" fill="#213931" stroke="${id===room?'#ffe6ae':'#fffefa'}" stroke-width="4" paint-order="stroke">${esc(label)}</text>`
+ }
+ edges.forEach((e,i)=>{
+  if(mode&&!selected(e))return
+  const available=mode==='attach'?!e.a||!e.b:true
+  if(!available)return
+
+  out+=line(e,e.start,e.end,'#efa82e',Math.min(38,s*1.35),`stroke-opacity="0" data-w="${i}" style="touch-action:none"`)
+  if((mode==='attach'||mode==='pick')&&e.end-e.start>=2){
+   const [x,y]=pt(e,(e.start+e.end)/2)
+   out+=`<g transform="translate(${x*s} ${y*s})" data-w="${i}"><circle r="20" fill="transparent"/><circle r="14" fill="#ffbd45" stroke="#fffefa" stroke-width="2"/><text text-anchor="middle" y="6" font-size="20" fill="#233932">${mode==='attach'?'+':'•'}</text></g>`
+  }
+ })
+ for(const st of stairs){
+  const arrived=mode==='routes'&&trip?.part>0&&trip.legs[trip.part-1].stair[0]===st.id
+  out+=arrived?'<g opacity=".35">'+stairSymbol(st,s)+'</g>':stairSymbol(st,s)
+ }
+ out+=mode==='routes'?routeOverlay(s):markers(plan,s)
+ map.innerHTML=out+'</g>'
+}
+function render(){
+ edges=walls(plan)
+ if(wall)wall=edges.find(e=>e.dir===wall.dir&&e.n===wall.n&&e.start===wall.start)
+ const routing=mode==='routes'
+ const button=document.querySelector('header [data-act="routes"]')
+ button.hidden=routing||!room
+ button.textContent=escapeList().some(r=>routeIssue(r))?'Review routes':'Escape routes'
+ document.querySelector('header [data-act="search"]').hidden=routing
+ $('tools').hidden=routing
+ if(host){
+  $('floor').disabled=!host.snapshot().floorPlan
+  document.querySelector('header .primary').hidden=routing||!!host.snapshot().floorPlan
+  document.querySelector('header .primary').textContent='Start'
+  document.querySelector('header [data-act="search"]').style.marginLeft='auto'
+ }
+ $('floor').innerHTML=icon('levels')+floorName(level)+' ▾'
+ if(routing){
+  $('floor').disabled=!!trip
+  return routePanel()
+ }
+ $('tools').innerHTML=tool('undo','Undo',!undo.length)+tool('redo','Redo',!redo.length)+tool(zoom?'fit':'zoom',zoom?'Show whole floor':'Zoom to room')+tool('list','Room list')
+ if(!room){
+  $('tools').innerHTML=tool('undo','Undo',!undo.length)+tool('redo','Redo',!redo.length)
+  $('info').textContent='Choose a starting point for this floor.'
+  $('panel').innerHTML=btn('first','Room by room','plus','primary')+btn('outline','Outline first','wall')
+  draw()
+  return
+ }
+ if(mode==='precision')return precisionPanel()
+ const name=esc(plan.names[room])
+ let html=`<div class="row"><span class="pill"></span><h2>${name}</h2>${btn('rename','Rename','edit','flat push')}</div>`
+ let hint='Tap a room to select it or a wall to edit it.'
+ const back=btn('back','Back to room','back','flat')
+ const grid=s=>'<div class="grid">'+s+'</div>'
+ if(mode==='items'||mode==='place'){
+  html=itemsPanel(grid)
+  hint=mode==='place'?'Tap to position the pin.':'Choose a marker or an item below.'
+ }else if(mode==='shape'){
+  hint=shape?'Preview the outline, then apply or go back.':'Choose a shape for this outside wall.'
+  html=shapePanel(grid)
+ }else if(mode==='stairs'){
+  const exists=plan.stairs.some(st=>st.id===draft.id)
+  hint='Tap any room to move both ends.'
+  html='<div class="row"><b>'+esc(plan.names[draft.room])+' · Stairs</b><span class="tag push">'+(draft.rise>0?'Up':'Down')+' '+arrows[draft.heading]+'</span></div>'
+  const n=level+draft.rise,target=floors[n],landing=mirror(draft,target||outline())
+  html+=destinationMenu(n)
+  const detail=target?'Links to '+floorName(n)+' · '+(landing?esc(target.names[landing.room]):''):'Creates '+floorName(n)+' with the main floor outline'
+  html+='<div class="linked'+(landing?'':' blocked')+'">'+(landing?detail:'No matching space on '+floorName(n)+'. Try another spot.')+'</div>'
+  if(Math.abs(draft.rise)>1)html+='<small>Direct connection across '+Math.abs(draft.rise)+' levels. For stops in between, place separate flights.</small>'
+  if(!landing)html+=btn('findMatch','Find a spot on both floors','zoom')
+  html+=grid(btn('rise:1','Up one level','',draft.rise===1?'chosen':'',level===29)+btn('rise:-1','Down one level','',draft.rise===-1?'chosen':'',level===-1))
+  html+=grid(btn('rotate','↻ Rotate 90°')+btn('reverse','Reverse arrow'))
+  html+=grid(btn('back','Cancel')+btn('saveStair',exists?'Save both ends':'Place stairs','stairs','primary',!landing))
+  if(exists){
+   const saved=plan.stairs.find(st=>st.id===draft.id)
+   const linked=floors[level+saved.rise]
+   if(linked&&JSON.stringify(saved)===JSON.stringify(draft))html+=btn('visit:'+saved.id,'Go to '+floorName(level+saved.rise),'levels')
+   html+=btn('deleteStair',linked?'Remove on both floors':'Remove stairs','','flat')
+  }
+ }else if(wall){
+  const h=wall.dir==='h',neighbor=wall.a===room?wall.b:wall.a
+  hint='Drag the '+side(wall).toLowerCase()+' wall · '+(neighbor?'Shared with '+esc(plan.names[neighbor]):'Outside')
+  if(!neighbor&&linkedLevels().length)hint='Outside wall · Also changes '+linkedLevels().map(floorName).join(', ')
+  html+=grid(btn('minus',h?'Move up':'Move left',h?'up':'left')+btn('more',h?'Move down':'Move right',h?'down':'right'))
+  html+=grid(['Door','Window','Passage'].map(t=>btn('open:'+t,t,t.toLowerCase())).join('')+(!neighbor?btn('neighbor','Add room','plus','primary'):''))
+  if(!neighbor)html+=btn('shapes','Shape this wall','bay','chosen')
+  plan.openings.forEach((o,i)=>{
+   if(on(o,wall))html+=`<div class="stack sep">${(!neighbor&&o[3]==='Door'?btn('doorRole:'+i,o[5]?doorNames[o[5]]+' · Change':'Set front, back or side door','door','chosen'):'')+btn('labelOpening:'+i,esc(o[4]||'Label '+o[3].toLowerCase()),'edit','flat')}<div class="row"><small>${o[3]}</small>${btn('prev:'+i,h?'←':'↑','','push')}${btn('next:'+i,h?'→':'↓')}${btn('remove:'+i,'Remove')}</div></div>`
+  })
+  html+=back
+ }else if(mode==='attach'||mode==='pick'){
+  hint=mode==='attach'?'Tap a + on an outside wall.':'Tap a highlighted wall.'
+  const opts=edges.map((e,i)=>[e,i]).filter(([e])=>selected(e)&&(mode!=='attach'||!e.a||!e.b))
+  html+='<b>'+ (mode==='attach'?'Where does the next room go?':'Choose a wall')+'</b>'+grid(opts.map(([e,i])=>btn('edge:'+i,side(e)+(opts.filter(([k])=>side(k)===side(e)).length>1?' · '+(e.a&&e.b?esc(plan.names[e.a===room?e.b:e.a]):'outside'):'') )).join(''))
+  if(!opts.length)html+='<p>All walls have neighbors. Select another room or split this one.</p>'
+  html+=back
+ }else if(mode==='split'){
+  hint='The new room gets half of the selected space.'
+  html+='<b>How should the rooms sit?</b>'+grid(btn('splitX','Side by side','split')+btn('splitY','Top & bottom'))+back
+ }else{
+  html+=grid(btn('attach','Add room','plus','primary')+btn('split','Split room','split'))
+  html+=grid(btn('pick','Walls & doors','door')+btn('stairs','Add stairs','stairs'))
+  if(Object.keys(plan.cuts).some(k=>plan.cells[k]===room))html+=btn('square','Square off angled corners','angle')
+  for(const st of plan.stairs.filter(st=>st.room===room)){
+   const n=level+st.rise
+   html+=grid(btn('editStair:'+st.id,'Move / edit stairs '+arrows[st.heading],'stairs')+(floors[n]?btn('visit:'+st.id,'Go to '+floorName(n),'','chosen'):btn('addLevel:'+n,'Add '+floorName(n),'','chosen')))
+  }
+  const count=roomPins(plan,room).length
+  html+=grid(btn('precision','Precision mode','','chosen')+(plan.rooms?.[room]?btn('measure','Measurements'):''))
+  if(plan.precision?.[room])html+='<small>'+esc(dimensionLabel(Precision.describe(plan,room)))+' · Sketch view</small>'
+  if(plan.rooms?.[room])html+=btn('items','Items & pins'+(count?' · '+count:''),'pin','chosen')
+  if(!plan.rooms?.[room])html+=btn('linkRoom','Link a Homer room','plus','primary')
+  html+=btn('askRemoval','Remove from plan','trash','remove-room')
+  html+='<div class="row sep">'+(plan.rooms?.[room]?btn('unlink','Unlink room','','flat'):'<small>Unlinked space</small>')+btn('help','How to draw','','flat push')+'</div>'
+ }
+ $('info').innerHTML=hint;$('panel').innerHTML=html;draw()
+}
+function modal(title,html){
+ $('content').innerHTML=`<div class="row"><h2 id="title">${title}</h2>${tool('close','Close')}</div>`+html
+ if(!$('dialog').open)$('dialog').showModal()
+}
+const types=['Living room','Kitchen','Bedroom','Dining','Bathroom','Hall','Office','Garage']
+let accept
+// Layout edits never delete a Homer room or an inventory instance.
+function nextSpaceId(p){
+ let id=1
+ while(Object.hasOwn(p.names,id))id++
+ return id
+}
+function roomRemoval(){
+ const stairIds=new Set(plan.stairs.filter(s=>s.room===room).map(s=>s.id))
+ const removedOpenings=new Set(plan.openings.filter(o=>edges.some(e=>selected(e)&&on(o,e))))
+ const next=structuredClone(floors)
+ let p=next[level]
+ for(const f of Object.values(next))f.stairs=f.stairs.filter(t=>!stairIds.has(t.id))
+ for(const key of Object.keys(p.cells)){
+  if(p.cells[key]===room){delete p.cells[key];delete p.cuts[key]}
+ }
+ delete p.names[room]
+ delete p.rooms[room]
+ if(p.precision){
+  delete p.precision[room]
+  if(!Object.keys(p.precision).length)delete p.precision
+ }
+ p.pins=p.pins.filter(t=>t.room!==room)
+ p.openings=p.openings.filter((_,i)=>!removedOpenings.has(plan.openings[i]))
+ const last=!Object.keys(p.names).length
+ const clear=last&&Object.keys(next).length===1
+ if(last&&!clear){
+  // A multi-floor plan needs a footprint on every level. Keep just an
+  // unassigned outline to divide or relink, with no room data or fixtures.
+  p=next[level]=outline(plan.independent?plan:floors[0])
+  if(plan.independent)p.independent=true
+ }
+ const details=[]
+ if(!last&&linkedLevels().length)details.push('The outline will shrink on '+linkedLevels().map(floorName).join(', ')+'.')
+ if(clear&&escapeList().length)details.push('All saved escape routes will be removed.')
+ if(clear)details.push('This is the last room. You can start a new drawing.')
+ else if(last)details.push(plan.independent?'This outline will remain as unassigned space.':'This floor will reset to the main floor’s outline as unassigned space.')
+ if(removedOpenings.size)details.push('Doors, windows and passages on this room’s walls will be removed.')
+ if(roomPins(plan,room).length)details.push('All pins in this room, including custom notes, will be removed.')
+ if(stairIds.size)details.push('Stairs in this room will be removed from both connected floors.')
+ return {next,details,clear}
+}
+function confirmRemoval(){
+ const {details}=roomRemoval()
+ modal('Remove '+esc(plan.names[room])+' from the plan?',
+  '<p>Your saved rooms, inventory and maintenance history will stay in Homer.</p>'+
+  details.map(t=>'<p class="muted">'+t+'</p>').join('')+
+  '<p class="muted">You can undo this while the editor is open.</p>'+
+  btn('close','Cancel')+btn('removeRoom','Remove from plan','trash','destructive'))
+}
+function removeRoom(){
+ const {next,clear}=roomRemoval()
+ $('dialog').close()
+ const p=next[level],id=Number(Object.keys(p.names)[0])
+ if(!clear){
+  const error=checkPlan(p)
+  if(error)return say(error)
+ }
+ if(saveLayout(next,id||null))say('Removed from plan. Undo restores the room.')
+}
+
+function linkRoom(){
+ ask('Choose a room','',(name,ref)=>{
+  const p=structuredClone(plan)
+  p.names[room]=name
+  ;(p.rooms??={})[room]=ref
+  commit(p)
+ })
+}
+function ask(title,initial,callback,rename=false,targetLevel=level){
+ accept=callback
+ modal(title,`<form class="stack" id="nameForm"><input aria-label="Room name" required maxlength="36" placeholder="Type a room name" value="${esc(initial)}"><div class="grid">${types.map(t=>'<button type="button" data-act="type:'+t+'">'+t+'</button>').join('')}</div><button class="dark">Done</button></form>`)
+ if(host){
+  const form=$('nameForm')
+  form.querySelector('input').maxLength=120
+  if(!rename){
+   const options=host.available(targetLevel).sort((a,b)=>Number(b.id===host.startRoom)-Number(a.id===host.startRoom))
+   const list=document.createElement('div')
+   list.className='stack'
+   if(options.length)list.innerHTML='<b>Existing rooms</b>'
+   for(const r of options){
+    const b=document.createElement('button')
+    b.textContent=r.name+(r.floor?'':' · Assign to '+floorName(targetLevel))
+    b.onclick=()=>{$('dialog').close();accept(r.name,r.id)}
+    list.append(b)
+   }
+   form.before(list)
+   form.insertAdjacentHTML('afterbegin',options.length?'<b>Or create a room in Homer</b>':'<b>Create a room in Homer</b>')
+   form.querySelector('.dark').textContent='Create room'
+  }
+ }
+ $('nameForm').onsubmit=e=>{e.preventDefault();const name=e.target.querySelector('input').value.trim();if(name){$('dialog').close();accept(name,!rename?crypto.randomUUID():null)}}
+}
+function start(){
+ if(host.snapshot().floorPlan)return floorMenu()
+ startOptions()
+}
+function startOptions(){
+ modal('New plan',`<p class="muted">Choose a starting point. Confirmed changes save to your home.</p>
+ <button class="choice chosen" data-act="first"><svg viewBox="0 0 48 48"><path d="M3 9h25v30H3zM28 9h17v19H28M33 19h7m-3.5-3.5v7"/></svg><span><b>Room by room</b><small>Start with one room and attach the next.</small></span></button>
+ <button class="choice" data-act="outline"><svg viewBox="0 0 48 48"><path d="M3 6h42v26H28v10H3zM3 19h42M28 6v26"/></svg><span><b>Outline first</b><small>Choose a house shape, then split it into rooms.</small></span></button>`)
+}
+function choose(e){
+ if(!e)return
+ if(!selected(e))room=e.a||e.b
+ if(mode==='attach'){attach(e);return}
+ wall=e;mode='';render()
+}
+function attach(e){
+ if(e.a&&e.b)return say('Choose an outside wall.')
+ const p=structuredClone(plan),id=nextSpaceId(p)
+ const h=e.dir==='h',length=e.end-e.start
+ if(length<2)return say('Choose a longer wall.')
+ let depth=6
+ for(let d=0;d<depth;d++){
+  for(let i=e.start;i<e.end;i++){
+   if(p.cells[pt({...e,n:e.a?e.n+d:e.n-d-1},i)]){depth=d;break}
+  }
+ }
+ if(depth<2||depth*length<6)return say('There is too little space. Try a different wall.')
+ const n=e.a?e.n:e.n-depth
+ ask('Name the new room','',(name,ref)=>{
+  ;(p.rooms??={})[id]=ref
+  box(p,id,h?e.start:n,h?n:e.start,h?length:depth,h?depth:length,name)
+  commit(p,id)
+ })
+}
+function split(axis){
+ const p=structuredClone(plan),pts=cells(p,room),b=bounds(pts),id=nextSpaceId(p)
+ const cut=axis===0?b.x+Math.floor(b.w/2):b.y+Math.floor(b.h/2)
+ for(const xy of pts)if(xy[axis]>=cut)p.cells[xy]=id
+ if([room,id].some(k=>cells(p,k).length<6||!connected(cells(p,k))))return say('Try the other direction or make this room larger.')
+ for(const pin of p.pins){
+  if(pin.room===room&&p.cells[cellFor(pin)]===id){
+   pin.room=id
+   if(pin.instanceId)instance(p,pin.instanceId).roomId=id
+  }
+ }
+ ask(axis?'Name the bottom room':'Name the right room','',(name,ref)=>{
+  const count=p.pins.filter(t=>t.room===id&&t.instanceId).length
+  if(count&&!confirm('Assign '+count+' pinned inventory '+(count===1?'item':'items')+' to '+name+' along with this split?'))return
+  p.names[id]=name
+  ;(p.rooms??={})[id]=ref
+  commit(p,id)
+ })
+}
+// Each drag is one undo step. Check every intermediate strip to prevent
+// jumping across a thin room, staircase, opening or pin.
+function movedWall(delta){
+ const p=structuredClone(plan),step=Math.sign(delta),e=wall
+ const id=step>0?e.a:e.b
+ let edge=e
+ for(let d=0;d<Math.abs(delta);d++){
+  const n=edge.n+(step<0?-1:0)
+  for(let i=e.start;i<e.end;i++){
+   const xy=pt({...e,n},i)
+   if(id)p.cells[xy]=id
+   else delete p.cells[xy]
+  }
+  p.openings.forEach(o=>{if(on(o,edge))o[1]+=step})
+ const next=walls(p).find(k=>k.dir===e.dir&&k.n===edge.n+step&&k.a===e.a&&k.b===e.b&&k.start===e.start&&k.end===e.end)
+  if(!next)return {error:'No more space on this side. Try the other wall.'}
+  const error=checkPlan(p)
+  if(error)return {error}
+  edge=next
+ }
+ return {p,edge}
+}
+function move(delta){
+ const {p,edge,error}=movedWall(delta)
+ if(error)return say(error)
+ commit(p)
+ if(plan===p){wall=edge;render()}else draw()
+}
+let drag=null
+const mapEl=$('map')
+mapEl.addEventListener('pointerdown',ev=>{
+ const target=ev.target.closest('[data-w]')
+ if(!ev.isPrimary||ev.button!==0||mode||!wall||!target||edges[+target.dataset.w]!==wall)return
+ drag={bounds:bounds(cells(plan,zoom?room:0)),id:ev.pointerId,axis:wall.dir==='h'?'clientY':'clientX',scale,delta:0}
+ drag.origin=ev[drag.axis]
+})
+mapEl.addEventListener('pointermove',ev=>{
+ if(!drag||ev.pointerId!==drag.id)return
+ const delta=Math.max(-20,Math.min(20,Math.round((ev[drag.axis]-drag.origin)/drag.scale)))
+ if(delta===drag.delta)return
+ drag.delta=delta
+ mapEl.setPointerCapture(ev.pointerId)
+ const {p,error}=movedWall(delta)
+ drag.error=error
+ if(error){draw();$('info').textContent=error}
+ else{
+  paint(p,walls(p))
+  $('info').textContent='Release to move this wall.'
+ }
+})
+function endDrag(ev){
+ if(!drag||drag.id!==ev.pointerId)return
+ const {delta,error}=drag
+ drag=null
+ if(delta&&!error&&ev.type==='pointerup')move(delta)
+ else if(ev.type!=='pointerup'||mapEl.hasPointerCapture(ev.pointerId))render()
+}
+mapEl.addEventListener('pointerup',endDrag)
+mapEl.addEventListener('pointercancel',endDrag)
+const doorNames={front:'Front door',back:'Back door',side:'Side door'}
+function openingName(o){
+ return o[5]?doorNames[o[5]]+(o[4]&&o[4].toLowerCase()!==doorNames[o[5]].toLowerCase()?' · '+o[4]:''):o[4]||o[3]
+}
+function doorRole(i){
+ const o=plan.openings[i]
+ if(o[3]!=='Door'||!edges.some(e=>on(o,e)&&(!e.a||!e.b)))return
+ modal('Exterior door','<p>Choose one front door for the home. Back and side doors are optional.</p>'+
+  Object.entries(doorNames).map(([k,name])=>btn('setDoor:'+i+','+k,name,'door',o[5]===k?'chosen':'')).join('')+
+  btn('setDoor:'+i+',none','No designation','','flat'))
+}
+function setDoor(i,role){
+ const next={...floors,[level]:structuredClone(plan)},o=next[level].openings[i],e=wall
+ if(role==='front'){
+  for(const [key,p] of Object.entries(next)){
+   const old=p.openings.findIndex(t=>t[5]==='front')
+   if(old<0||(+key===level&&old===i))continue
+   if(!confirm('Move the front door designation from '+floorName(+key)+'? The previous door will remain in place.'))return
+   if(+key!==level)next[key]=structuredClone(p)
+   next[key].openings[old].pop()
+  }
+ }
+ if(role==='none'){if(o[5])o.pop()}
+ else{o[4]??='';o[5]=role}
+ $('dialog').close()
+ if(saveHouse(next,level,room)){wall=e;render()}
+}
+function opening(action,value){
+ const p=structuredClone(plan),e=wall
+ if(action==='open'){
+  const options=[]
+  for(let i=e.start;i<=e.end-2;i++){
+   if(!p.openings.some(o=>o[0]===e.dir&&o[1]===e.n&&Math.abs(o[2]-i)<2))options.push(i)
+  }
+  if(!options.length)return say('No space left here. Try a longer wall.')
+  p.openings.push([e.dir,e.n,options[Math.floor(options.length/2)],value])
+ }else if(action==='remove')p.openings.splice(+value,1)
+ else{
+  const o=p.openings[+value];o[2]+=action==='prev'?-1:1
+  if(!on(o,e))return say('This is the end of the wall.')
+ }
+ commit(p)
+ if(plan===p){
+  wall=e;render()
+  if(action==='open'&&value==='Door'&&(!e.a||!e.b)){
+   const button=document.querySelector('[data-act="doorRole:'+(p.openings.length-1)+'"]')
+   button?.scrollIntoView({block:'nearest'})
+  }
+ }
+}
+function action(a){
+ const [key,val]=a.split(':')
+ $('notice').hidden=true
+ if(key.startsWith('prec'))return precisionAction(key,val)
+ if(mode==='precision'&&key==='select'){$('dialog').close();room=+val;return render()}
+ if(key.startsWith('route'))return routeAction(key,val)
+ if(mode==='routes'&&key==='floor'){$('dialog').close();return routeLevel(+val)}
+ if(mode==='routes'&&key==='back')return routeAction('routeClose')
+ switch(key){
+ case 'measure':return host.measure(plan.rooms[room])
+ case 'search':return searchHome()
+ case 'assign':case 'assignItem':case 'items':case 'filter':case 'pin':case 'custom':case 'inventory':case 'mark':case 'movePin':case 'confirmPin':case 'unpin':case 'convert':case 'fields':return itemAction(key,val)
+ case 'shapes':mode='shape';shape=null;preview=null;break
+ case 'preset':case 'size':case 'depth':case 'shift':return adjustShape(key,val)
+ case 'applyShape':if(preview)commit(preview);return
+ case 'square':{
+  const p=structuredClone(plan)
+  for(const k of Object.keys(p.cuts))if(p.cells[k]===room)delete p.cuts[k]
+  return commit(p)
+ }
+ case 'stairs':return editStair()
+ case 'editStair':return editStair(val)
+ case 'findMatch':{
+  const {cx,cy}=stairBox(draft),target=floors[level+draft.rise]||outline()
+  const fit=fitStair(draft,cx,cy,target)||fitStair({...draft,heading:(draft.heading+1)%4},cx,cy,target)
+  if(!fit)return say('No space in this room fits both floors. Try another room.')
+  draft=fit;break
+ }
+ case 'rise':if(!Number.isInteger(+val)||!Number(val)||level+Number(val)<-1||level+Number(val)>29)return say('Homer supports one basement and 30 floors.');draft.rise=Number(val);break
+ case 'reverse':draft.heading=(draft.heading+2)%4;break
+ case 'rotate':{
+  const {cx,cy}=stairBox(draft)
+  const rotated=fitStair({...draft,heading:(draft.heading+1)%4},cx,cy)
+  if(!rotated)return say('Not enough space to rotate here. Try reversing the arrow.')
+  draft=rotated;break
+ }
+ case 'saveStair':case 'deleteStair':return saveStair(key==='deleteStair')
+ case 'toggleOutline':return toggleOutline()
+ case 'floors':return floorMenu()
+ case 'floor':$('dialog').close();if(+val!==level)visit(+val);return
+ case 'addLevel':return addLevel(+val)
+ case 'visit':return visit(level+plan.stairs.find(st=>st.id===val).rise,val)
+ 
+ case 'new':return start()
+ case 'close':return $('dialog').close()
+ case 'help':return modal('Floor plan in Homer','<p>Link each space to a room or create one. Tap an outside wall to attach a room or add a door. Select that door to designate the front, back or side entrance. Split a space to divide it. Remove from plan deletes the shape. Unlink room keeps the shape for another room.</p><p>Items &amp; pins shows the linked room’s inventory. New items and converted pins go to Other records. Removing a pin keeps the item.</p><p>Each confirmed edit saves to your home. Use Settings to export an HTML backup. Outside walls change across stairs unless you choose Unlink outline in the floor menu. Choose a stair destination for a direct flight. Inside walls stay separate. Tap stairs, then tap a new spot and save to move both ends. Choose Escape routes to map your way out. This drawing cannot verify exit safety.</p>'+btn('close','Done'))
+ case 'first':return ask('Name your first room','Living room',(name,ref)=>{
+  const p=empty();box(p,1,0,0,8,6,name);p.rooms={1:ref};startHouse(p,1)
+ },false,0)
+ case 'outline':return modal('Choose an outline','<p class="muted">Split the shape, then rename each space.</p>'+['Rectangle','L shape'].map((n,i)=>`<button class="choice" data-act="shape:${i}"><svg viewBox="0 0 48 48"><path d="${i?'M4 5h40v26H26v12H4Z':'M4 6h40v36H4Z'}"/></svg>${n}</button>`).join(''))
+ case 'shape':{
+  $('dialog').close();const p=empty();box(p,1,0,0,16,+val?12:14,'Room 1')
+  if(+val)box(p,1,0,12,8,2,'Room 1')
+  if(!startHouse(p,1))return;mode='split';return render()
+ }
+ case 'askRemoval':return confirmRemoval()
+ case 'removeRoom':return removeRoom()
+ case 'linkRoom':return linkRoom()
+ case 'unlink':return modal('Unlink '+esc(plan.names[room])+'?', '<p>The room and its records stay in Homer. The shape stays on this floor with its custom pins. Item markers for this room will be removed.</p>'+btn('confirmUnlink','Unlink room','','primary')+btn('close','Cancel'))
+ case 'confirmUnlink':{
+  $('dialog').close()
+  const p=structuredClone(plan)
+  p.rooms[room]=null;p.names[room]='Space '+room
+  p.pins=p.pins.filter(pin=>pin.room!==room||!pin.instanceId)
+  return commit(p)
+ }
+ case 'rename':if(!plan.rooms?.[room])return linkRoom()
+  return ask('Rename in Homer',plan.names[room],name=>{const p=structuredClone(plan);p.names[room]=name;commit(p)},true)
+ case 'type':$('nameForm').querySelector('input').value=val;return
+ case 'undo':return travelHistory(undo,redo)
+ case 'redo':return travelHistory(redo,undo)
+ case 'list':return modal(floorName(level),Object.entries(plan.names).map(([i,n])=>btn('select:'+i,esc(n),'',+i===room?'chosen':'')).join(''))
+ case 'select':$('dialog').close();room=+val;mode='';wall=null;break
+ case 'zoom':case 'fit':zoom=!zoom;break
+ case 'pick':case 'attach':case 'split':mode=key;wall=null;break
+ case 'back':if(['stairs','items','place'].includes(mode))zoom=false;filter='all';mode='';wall=null;break
+ case 'edge':return choose(edges[+val])
+ case 'neighbor':return attach(wall)
+ case 'splitX':case 'splitY':return split(key==='splitX'?0:1)
+ case 'minus':case 'more':return move(key==='minus'?-1:1)
+ case 'doorRole':return doorRole(+val)
+ case 'setDoor':{const [i,k]=val.split(',');return setDoor(+i,k)}
+ case 'labelOpening':{
+  const p=structuredClone(plan),o=p.openings[+val]
+  modal('Label '+o[3].toLowerCase(),`<form id="openingForm" class="stack"><input aria-label="Opening label" maxlength="36" placeholder="${o[3]}" value="${esc(o[4]||'')}"><button class="primary">Save label</button></form>`)
+  $('openingForm').onsubmit=ev=>{
+   ev.preventDefault();o[4]=ev.target.querySelector('input').value.trim()
+   $('dialog').close();commit(p)
+  }
+  return
+ }
+ case 'open':case 'prev':case 'next':case 'remove':return opening(key,val)
+ }
+ render()
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#map')){
+  if(mode==='routes'){
+   const exit=e.target.closest('[data-act]')
+   return exit?action(exit.dataset.act):routeTap(e)
+  }
+  if(mode==='shape')return
+  if(mode==='place')return tapPin(e)
+  if(mode==='stairs')return positionStair(e)
+  const marker=e.target.closest('[data-marker]')
+  if(marker)return marker.dataset.marker==='group'?enterItems():itemAction('pin',marker.dataset.marker)
+  const stairs=e.target.closest('[data-stair]')
+  if(stairs)return editStair(stairs.dataset.stair)
+ }
+ const t=e.target.closest('[data-act],[data-w],[data-r]')
+ if(!t)return
+ if(t.dataset.act)action(t.dataset.act)
+ else if(t.dataset.w!==undefined)choose(edges[+t.dataset.w])
+ else if(t.dataset.r)action('select:'+t.dataset.r)
+})
+document.addEventListener('keydown',e=>{
+ if($('dialog').open)return
+ if(mode==='routes'){
+  if(e.key==='Escape')action('routeClose')
+  if(trip?.drawing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();action('routeUndo')}
+  return
+ }
+ if(e.key==='Escape')action('back')
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();action(e.shiftKey?'redo':'undo')}
+})
+function loadHome(){
+ const data=host.read()
+ if(!data){
+  room=null;plan.rooms={}
+  render();start();return
+ }
+ let chosen=null
+ for(const [n,p] of Object.entries(data)){
+  for(const [k,id] of Object.entries(p.rooms)){
+   if(id&&id===host.startRoom)chosen={level:+n,room:+k}
+  }
+ }
+ reset({floors:data,...(chosen||{level:0,room:+Object.keys(data[0].names)[0]})})
+ if(chosen&&host.startItem){
+  const pin=placed(plan,host.startItem)
+  if(pin)enterItems(pin.id)
+  else itemAction('mark',host.startItem)
+ }
+}
+if(host){
+ document.querySelector('header .brand').textContent='Floor plan'
+ document.querySelector('header .brand').style.fontSize='18px'
+}
+window.canClosePlan=()=>mode!=='routes'||!trip?.drawing||!trip.history.length||confirm('Discard the unfinished escape route?')
+// Tour navigation is confined to the disposable example home. Render only,
+ // without applying edits or changing the visitor's active editor.
+function tourScreen(page){
+ if(!window.parent.frameElement?.hasAttribute('data-tour-preview'))return
+ $('dialog').close()
+ trip=null
+ delete floors[0].precision
+ reset({floors,level:0,room:2})
+ if(page==='start')startOptions()
+ if(page==='wall')choose(edges.find(e=>selected(e)&&(!e.a||!e.b)))
+ if(page==='floors')floorMenu()
+ if(page==='items')enterItems()
+ if(page==='measure'){mode='precision';render()}
+ if(page==='precision'){
+  const info=Precision.describe(plan,room)
+  plan.precision={2:{width:16,depth:12,unit:'ft',shape:info.shape}}
+  mode='precision';render()
+ }
+ if(page==='routes')routeMenu()
+ if(page==='route')openRoute(0)
+}
+if(host)loadHome()
+new ResizeObserver(draw).observe($('canvas'))
+</script>
+</html>

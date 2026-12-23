@@ -1,0 +1,535 @@
+[
+  {
+    "id": "repaint",
+    "title": "Repaint a room",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Painting and lead safety",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "EPA · Lead and renovation",
+        "https://www.epa.gov/lead/renovation-repair-and-painting-rrp-program-consumers"
+      ],
+      [
+        "EPA · Air quality",
+        "https://www.epa.gov/indoor-air-quality-iaq/addressing-indoor-environmental-concerns-during-remodeling"
+      ],
+      [
+        "Sherwin-Williams · Sheen",
+        "https://www.sherwin-williams.com/en-us/project-center/paint-sheen-guide"
+      ],
+      [
+        "Benjamin Moore · Wall painting",
+        "https://www.benjaminmoore.com/en-us/interior-exterior-paints-stains/how-to-advice/painting-101/painting-walls"
+      ]
+    ],
+    "videos": [
+      [
+        "Cut in with a brush",
+        "https://www.youtube.com/watch?v=oqllhGh8eR0"
+      ],
+      [
+        "Paint interior walls",
+        "https://www.youtube.com/watch?v=g7SReg-IH_o"
+      ]
+    ],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "repaint-guide.pdf",
+        "sha256": "95f80ee60484dbf07bbd5ccc8d0f61b59a82fde593d594db12597c1818569d26"
+      },
+      {
+        "file": "repaint-quick.pdf",
+        "sha256": "8343efab43d2e5288f0f5fdc389a2ef75017bd9579eb774c504036466e40362a"
+      }
+    ]
+  },
+  {
+    "id": "air",
+    "title": "Change a return air filter",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "HVAC",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Carrier · Air filters",
+        "https://www.carrier.com/residential/en/ca/products/air-conditioners/air-conditioner-maintenance/how-to-change-air-conditioner-filters/"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "air-guide.pdf",
+        "sha256": "dc706396ed79ee446068bfb8dd557912659a9c0f0b3f01d55d471d2064e4199f"
+      },
+      {
+        "file": "air-quick.pdf",
+        "sha256": "736f7ada731b2148bfe955f6e7029aea843953ac7a8aa8c1baba7672504852ad"
+      }
+    ]
+  },
+  {
+    "id": "water",
+    "title": "Replace a refrigerator water filter",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Refrigerator service",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Whirlpool · Refrigerator filters",
+        "https://www.whirlpool.com/blog/kitchen/how-to-replace-refrigerator-water-filters.html"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "water-guide.pdf",
+        "sha256": "3b05ce5430c5ebe661a0f9d459a3339f2e748672e07e3067c9116fecdc53bdc7"
+      },
+      {
+        "file": "water-quick.pdf",
+        "sha256": "33cc0c1bdb220e1b6e761e756528ca7df00f53300db8be7a66ddf8cb165fa031"
+      }
+    ]
+  },
+  {
+    "id": "dishwasher",
+    "title": "Clean a dishwasher filter",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Appliance service",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Whirlpool · Cleaning filter baskets",
+        "https://www.whirlpool.com/blog/kitchen/dishwasher-not-cleaning.html"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "dishwasher-guide.pdf",
+        "sha256": "92ae46ecd31b89960ded4a51c4dc457243dc925c4de14311da24877674f60166"
+      },
+      {
+        "file": "dishwasher-quick.pdf",
+        "sha256": "c15069ad456f496deb3a8813947d759ead02aa5179cc8b2c39634e0fe62a23ad"
+      }
+    ]
+  },
+  {
+    "id": "patch",
+    "title": "Patch a drywall hole",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Drywall repair",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "EPA · Lead-safe renovation",
+        "https://www.epa.gov/lead/lead-safe-renovations-diyers"
+      ],
+      [
+        "Home Depot · Drywall repair",
+        "https://www.homedepot.com/c/ah/how-to-patch-and-repair-drywall/9ba683603be9fa5395fab90db38ddbf"
+      ]
+    ],
+    "videos": [
+      [
+        "Ask This Old House · Patching drywall",
+        "https://www.youtube.com/watch?v=PLGmTzEGSIY"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "patch-guide.pdf",
+        "sha256": "617efe00c049c58a38224cb6f5aa0b8adf4af4d3fffc33ca4ce58137c9069af4"
+      },
+      {
+        "file": "patch-quick.pdf",
+        "sha256": "105cae00f54abcf02a19291800d7336fba475bad12a35fe02fec8620de1553b5"
+      }
+    ]
+  },
+  {
+    "id": "studs",
+    "title": "Find studs and hang heavy items",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Carpentry and structural mounting",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Zircon · Detection limits",
+        "https://www.zircon.com/wp-content/uploads/2016/11/ss_e50_instructions.pdf"
+      ],
+      [
+        "Home Depot · Heavy mirrors",
+        "https://www.homedepot.com/c/ah/how-to-hang-a-heavy-mirror/9ba683603be9fa5395fab9014dac338b"
+      ],
+      [
+        "EPA · Lead-safe renovation",
+        "https://www.epa.gov/lead/lead-safe-renovations-diyers"
+      ]
+    ],
+    "videos": [
+      [
+        "Zircon · Edge-finding demonstration",
+        "https://www.youtube.com/watch?v=rzYkyBsYXA0"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "studs-guide.pdf",
+        "sha256": "98be4285bbcf3de0bc09358d0c8c96465d78c67ceaab8871bc62fc7359c2c36f"
+      },
+      {
+        "file": "studs-quick.pdf",
+        "sha256": "98939fd52c6bd3cf5ef4c4b44f8b005e948ec70bd9d2c7ce9ad64daf9554288c"
+      }
+    ]
+  },
+  {
+    "id": "door",
+    "title": "Realign a door",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Carpentry",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Schlage · Latch alignment",
+        "https://www.schlage.com/en/blog/product_updates/door-wont-latch.html"
+      ],
+      [
+        "Home Depot · Interior door repair",
+        "https://www.homedepot.com/c/ah/how-to-fix-an-interior-door/9ba683603be9fa5395fab9016815bceb"
+      ],
+      [
+        "EPA · Lead-safe renovation",
+        "https://www.epa.gov/lead/lead-safe-renovations-diyers"
+      ]
+    ],
+    "videos": [
+      [
+        "Ask This Old House · Diagnosing a sticking door",
+        "https://www.youtube.com/watch?v=yhS0-WJN19Q"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "door-guide.pdf",
+        "sha256": "ec9fc291d7a025b52fba13a8ea6df33fda56ed84f9813601641696d9c7ca9076"
+      },
+      {
+        "file": "door-quick.pdf",
+        "sha256": "feb93de7464723c2bd871f31d6c72887539c8c85997c679d17797d571b0ef24c"
+      }
+    ]
+  },
+  {
+    "id": "knob",
+    "title": "Replace a doorknob or lock",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Locksmith and egress hardware",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Schlage · Installation videos",
+        "https://www.schlage.com/en/home/support/install-videos.html"
+      ],
+      [
+        "Schlage · Latch alignment",
+        "https://www.schlage.com/en/blog/product_updates/door-wont-latch.html"
+      ]
+    ],
+    "videos": [
+      [
+        "Home Depot · Replacing door hardware",
+        "https://www.youtube.com/watch?v=ZxWQDOzW7S4"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "knob-guide.pdf",
+        "sha256": "3885465e7227177693420063c9d4623b98d70213d6b4a86ae8cb234ed7c04356"
+      },
+      {
+        "file": "knob-quick.pdf",
+        "sha256": "fae097df2666fb6f98afd021ebeb598e280676056e2160b18ce87066232cf98f"
+      }
+    ]
+  },
+  {
+    "id": "caulk",
+    "title": "Recaulk a bathroom",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Wet-area sealing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "GE Sealants · Tub joints",
+        "https://gesealants.com/projects-howtos/how-to-recaulk-your-bathtub-for-a-fresh-mold-free-finish/"
+      ],
+      [
+        "GE Sealants · Product guidance",
+        "https://gesealants.com/frequently-asked-questions/"
+      ]
+    ],
+    "videos": [
+      [
+        "GE Sealants · Bathtub technique",
+        "https://www.youtube.com/watch?v=0Hsk4t2U9mE"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "caulk-guide.pdf",
+        "sha256": "35e83b412f6046e8fdff29d692cac7aad0f0d70c74abce1fdc3ab2c2fc7f1524"
+      },
+      {
+        "file": "caulk-quick.pdf",
+        "sha256": "f67ac58b4cb49d27d84bad4f87de2febd7f764d839945cb232a443c34fd164d2"
+      }
+    ]
+  },
+  {
+    "id": "drain",
+    "title": "Unclog a drain",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Poison Control · Drain cleaners",
+        "https://www.poison.org/articles/whats-in-drain-cleaner"
+      ],
+      [
+        "Home Depot · Sink plunging",
+        "https://www.homedepot.com/c/ah/how-to-clear-sink-drains-with-a-plunger/9ba683603be9fa5395fab908566771c"
+      ]
+    ],
+    "videos": [
+      [
+        "Ask This Old House · Mechanical drain clearing",
+        "https://www.youtube.com/watch?v=LpDLynrXln8"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "drain-guide.pdf",
+        "sha256": "30e91b7ac7e516c4adc466a7b1e241045d640d5a6dbc93d3b9b27cad3628758a"
+      },
+      {
+        "file": "drain-quick.pdf",
+        "sha256": "21e1f00e7ecda0d03daf22bd9a472c8eca0012c959bcaee191a21c488afb29b4"
+      }
+    ]
+  },
+  {
+    "id": "faucet",
+    "title": "Fix a leaky faucet",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Moen · Spout leaks",
+        "https://solutions.moen.com/Article_Library/Bathroom_Faucet%3A_Dripping_From_The_Spout"
+      ],
+      [
+        "Moen · Cartridge instructions",
+        "https://assets.moen.com/shared/docs/instruction-sheets/ins744f.pdf"
+      ]
+    ],
+    "videos": [
+      [
+        "Moen 1225 · Single-handle faucet example",
+        "https://www.youtube.com/watch?v=OJIse2Hql2A"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "faucet-guide.pdf",
+        "sha256": "9429a5f51a67f06aa146781e5ebf9e98f5c40d703cbf56ccbc8c1ff7bd0c79f7"
+      },
+      {
+        "file": "faucet-quick.pdf",
+        "sha256": "ec0ff2f94b0d3e930ce0f890e12656f68aedea888320161c6d34adcbfe16f251"
+      }
+    ]
+  },
+  {
+    "id": "toilet",
+    "title": "Fix a running toilet",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-21",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Published v44, review pending",
+    "sources": [
+      [
+        "Korky · Running toilet diagnosis",
+        "https://www.korky.com/toilet-repair-help/running-toilet"
+      ],
+      [
+        "Korky · Flapper fit",
+        "https://www.korky.com/parts/flapper-seal-replacements/fit-all-universal-2-3-toilet-flapper"
+      ]
+    ],
+    "videos": [
+      [
+        "Korky · Replacing a flapper",
+        "https://www.youtube.com/watch?v=lQQ8j0dIgIs"
+      ]
+    ],
+    "media": "Original text and diagrams. External video linked only.",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "toilet-guide.pdf",
+        "sha256": "3d7033efd1992f9c27cfa19eea91bdfaf6d58bc23eb044a481746b1396421987"
+      },
+      {
+        "file": "toilet-quick.pdf",
+        "sha256": "15c9c461f0e9e6a0e44fd36aa01dc6bab14d1e07a654ce23499318db97a0b001"
+      }
+    ]
+  }
+]

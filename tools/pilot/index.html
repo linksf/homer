@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Homer · Private Skills pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f3ef;color:#203932}
+main{max-width:32rem;width:94%;margin:7vh auto;background:#fffefa;border:1px solid #deded5;border-radius:24px;padding:clamp(18px,5vw,32px)}
+b,button{background:#ffbc3e;color:#24231d;border-radius:12px;border:0;padding:10px 17px;font:inherit;font-weight:650}
+h1{font-size:2rem;line-height:1.15;letter-spacing:-.04em;margin:32px 0 10px}label{display:block;font-weight:600;margin:16px 0}
+input,select,textarea,form button{display:block;width:100%;font:inherit;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #b2bcb5}
+button{cursor:pointer;min-height:44px}form button{font-weight:700;border:0}small{display:block;margin-top:12px}#error{color:#8f1717}
+#session:not([hidden]){height:100dvh;display:flex;flex-direction:column}nav{padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.9rem;background:#fff0cf}
+nav button{padding:8px}iframe{flex:1;min-height:0;width:100%;border:0}dialog{width:min(94%,30rem);border:none;border-radius:20px;padding:20px;color:inherit}dialog::backdrop{background:#142b28aa}
+</style>
+<main>
+<b>Homer</b>
+<h1>Private Skills pilot</h1>
+<p>Explore the Rivera home using example data. Changes disappear when you exit. Please use sample details only.</p>
+<p>These lessons are awaiting professional review. Use the demo for evaluation only.</p>
+<form id="unlock"><label>Pilot key<input id="code" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false"></label><button>Explore the example home</button><p id="error" role="alert"></p></form>
+<small>No account needed. This pilot does not collect responses.</small>
+</main>
+<section id="session" hidden>
+<nav><span>Rivera demo</span><button id="feedback">Feedback</button><button id="exit">Exit demo</button></nav>
+</section>
+<dialog aria-labelledby="heading">
+<h2 id="heading">Pilot feedback</h2>
+<p>How did these tasks go? Copy your answers to share with the organizer. Leave out personal details.</p>
+<form id="survey">
+<label>What was confusing or missing?<textarea rows="3" maxlength="1200"></textarea></label>
+<button>Copy feedback</button><small role="status"></small></form>
+<button id="back">Back to demo</button>
+</dialog>
+<script src="pilot.js"></script></html>

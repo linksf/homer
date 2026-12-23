@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homer Skills | Final review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 64px;max-width:900px;color:#153b36;background:#f6f6ef;font:16px/1.45 system-ui}header{padding:24px;border-radius:20px;background:#103d37;color:white}
+h1,h2,p{margin:8px 0 14px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1px}small{font-weight:700;letter-spacing:.08em;color:#ffce72}
+a{color:#14634f;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:10px}
+button,nav a,select,input,textarea{padding:10px;border:1px solid #b0c6bc;border-radius:9px;background:white;color:inherit;font:inherit;min-width:0}
+button,nav a{font-weight:650;cursor:pointer;color:#103d37}button.primary{background:#ffcc72;border-color:transparent}
+details{background:white;border:1px solid #d7e1da;border-radius:14px;margin:10px 0;padding:15px}
+summary{cursor:pointer;font-weight:700}summary span{float:right;font-size:14px;color:#356054;margin-left:10px}
+.row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #dde5e1}
+textarea{width:100%;min-height:90px;display:block}label{display:block;margin-top:8px}
+#status{font-weight:650}progress{width:100%;accent-color:#167257}h2{font-size:21px;margin-top:24px}
+@media(max-width:670px){.row{grid-template-columns:1fr 1fr}.row b,.row select{grid-column:1/-1}header{padding:17px}summary span{float:none;display:block;margin:0}}
+</style>
+<header><small>HOMER &nbsp; / &nbsp; PRIVATE REVIEW</small><h1>Skills release review</h1>
+<p>12 lessons · 24 PDFs · Awaiting sign-off</p>
+<nav><a href="Homer-Skills.html" target="_blank">Open lessons ↗</a><a href="Instructions.html" target="_blank">Review instructions</a></nav>
+</header>
+<p>Record the reviewer and date for each decision. Export your notes before closing or switching devices. Nothing is sent to Homer.</p>
+<nav><button class="primary" id="save">Export notes</button><button id="load">Import notes</button><input hidden type="file" id="file" accept=".json"></nav>
+<p id="status" role="status"></p><progress aria-label="Approved checks" id="meter"></progress>
+<section id="cards"><h2>Lesson reviews</h2></section>
+<script>
+const lessons=/*LESSONS*/;
+const byId=id=>document.getElementById(id);
+const fields=[],groups=[];
+function el(parent,tag,text){
+ const node=document.createElement(tag);node.textContent=text||'';parent.append(node);return node;
+}
+function field(parent,tag,name,type){
+ const node=el(parent,tag);if(type)node.type=type;
+ node.setAttribute('aria-label',name);fields.push(node);return node;
+}
+function card(title,description,checks,links=[]){
+ const box=el(byId('cards'),'details'),summary=el(box,'summary'),badge=el(summary,'span');
+ summary.append(title);el(box,'p',description);
+ const nav=el(box,'nav');
+ for(const [label,url] of links){
+  const a=el(nav,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+ }
+ const rows=checks.map(check=>{
+  const row=el(box,'div');row.className='row';el(row,'b',check);
+  const decision=field(row,'select',check+' decision');
+  for(const option of ['Pending','Needs changes','Approved'])el(decision,'option',option);
+  const owner=field(row,'input',check+' reviewer','text');owner.placeholder='Reviewer';
+  const date=field(row,'input',check+' date','date');
+  return {decision,owner,date};
+ });
+ const notes=field(el(box,'label','Findings and retest notes'),'textarea',title+' findings');
+ notes.placeholder='Step or page, issue, expected result, device and retest…';
+ groups.push({badge,rows,title,checks,notes});
+}
+for(const lesson of lessons){
+ card(lesson.title,'Specialist review · '+lesson.requiredExpertise,
+ ['Editorial','Trade and safety','Interactive checks',lesson.videos.length?'Sources and video':'Sources','Full guide and glossary','Quick sheet'],
+ [['Full guide','Guides/'+lesson.id+'-guide.pdf'],['Quick sheet','Guides/'+lesson.id+'-quick.pdf'],...lesson.sources,...lesson.videos]);
+}
+el(byId('cards'),'h2','Release checks');
+card('Devices and homeowner testing','Use the example home. Record where help was needed and which devices were tested.',
+ ['iOS Safari','Android Chrome','Four homeowner journeys','Print quality and accessibility']);
+card('Account and recovery checks','Use synthetic accounts in the emulator. Record evidence and build details.',
+ ['Guest transfer and two roles','Interrupted sync and privacy','Offline backup and recovery','Rollback rehearsal']);
+let dirty=false;
+function refresh(){
+ let total=0,approved=0,fixes=0,missing=0;
+ for(const {badge,rows} of groups){
+  let count=0;
+  for(const {decision,owner,date} of rows){
+   total++;
+   if(decision.value==='Needs changes')fixes++;
+   if(decision.value==='Pending')continue;
+   if(!owner.value.trim()||!date.value){missing++;continue}
+   if(decision.value==='Approved')count++;
+  }
+  badge.textContent=count+' / '+rows.length+' approved';approved+=count;
+ }
+ byId('meter').max=total;byId('meter').value=approved;
+ byId('status').textContent=approved+' of '+total+' approved · '+fixes+' need changes'+(missing?' · '+missing+' missing name or date':'')+(dirty?' · Unsaved changes':'');
+}
+byId('cards').oninput=()=>{dirty=true;refresh()};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+const version='/*VERSION*/';
+byId('save').onclick=()=>{
+ const values=fields.map(x=>x.value);
+ const report=groups.map(({title,rows,checks,notes})=>({
+  title,notes:notes.value,checks:rows.map(({decision,owner,date},i)=>({
+   check:checks[i],decision:decision.value,reviewer:owner.value,date:date.value
+  }))
+ }));
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({version,report,values},null,2)],{type:'application/json'}));
+ a.download='Homer-review-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false;refresh();
+};
+byId('load').onclick=()=>byId('file').click();
+byId('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';
+ try{
+  const doc=JSON.parse(await file.text());
+  if(doc.version!==version||!Array.isArray(doc.values)||doc.values.length!==fields.length||
+   doc.values.some((value,i)=>{const copy=fields[i].cloneNode(true);copy.value=value;return typeof value!=='string'||copy.value!==value}))throw Error();
+  if(fields.some(x=>x.value&&x.value!=='Pending')&&!confirm('Replace current notes with this file?'))return;
+  fields.forEach((x,i)=>x.value=doc.values[i]);dirty=false;refresh();
+ }catch{alert('Choose a notes file exported from this version of the review.')}
+};
+refresh();
+</script></html>

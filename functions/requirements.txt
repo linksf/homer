@@ -1,0 +1,6 @@
+firebase_functions~=0.5.0
+google-auth>=2.30,<3
+requests>=2.32,<3
+
+pywebpush>=2.0.3,<3
+Pillow>=12.2,<14

@@ -1,0 +1,95 @@
+main[data-destination=skills] :is(#household-nav,#maintenance,#home,#dashboard,#my-day){display:none}
+#skills{max-width:790px;margin:auto}
+#skills h2{font-size:clamp(1.65rem,4vw,2.25rem);line-height:1.16;margin:8px 0;letter-spacing:-.04em}
+#skills h3{font-size:1.12rem;line-height:1.25}
+#skills h4{margin:10px 0}
+#skills p{line-height:1.52;margin:5px 0 12px}
+#skills :is(button,a){white-space:normal;height:auto}
+#skills :focus-visible{outline:3px solid #387968;outline-offset:3px}
+#skills :is(button,a,input,summary,[tabindex]){scroll-margin-block:94px 115px}
+#skills .sk-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sk-line span,.sk-tag,.sk-info,.sk-search{font-size:.88rem;color:var(--sub)}
+.sk-tag{font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.74rem}
+.sk-panel,.sk-groups section,#skills details{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:clamp(14px,3vw,24px);margin:16px 0}
+.sk-art{background:#e7e7d9;overflow:hidden;border-radius:14px}
+.sk-art{margin:16px 0;display:flex;justify-content:center}
+#skills .paint-art{max-height:215px}
+.sk-buttons{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.sk-buttons>*{flex:1 1 auto}
+.sk-print{margin:26px 0;border-top:1px solid var(--line);padding-top:20px}
+.sk-print a{flex-direction:column;gap:3px;padding:11px;text-align:center}
+.sk-print small,.sk-groups small{color:var(--sub);font-weight:400}
+.sk-groups{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))}
+#skills .sk-groups section{margin:0;padding-block:10px}
+.sk-groups section>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sk-groups button{width:100%;margin-bottom:10px}
+#skills progress{width:100%;height:10px;accent-color:#b77c00}
+#skills li{margin-bottom:6px}
+.sk-part{margin:20px 0}
+.sk-alert,#sk-feedback:not(:empty){background:var(--tint);border-radius:14px;padding:16px;margin-top:16px}
+.sk-swatches>div{padding:12px 0 1px 15px;border-left:6px solid #789b86;margin-bottom:8px;background:var(--surface)}
+#skills details{padding:14px}
+#skills summary{font-weight:650;padding:8px;min-height:44px}
+#skills details a{margin:6px}
+#skills details label{display:flex;align-items:center;gap:10px;min-height:46px}
+#skills input[type=checkbox]{width:21px;height:21px;flex-shrink:0}
+#skills .sk-panel button,.sk-options button{width:100%;margin-top:9px}
+.sk-options button{text-align:left;justify-content:flex-start}
+#skills [data-answer=correct]{--answer-bg:#dcfce7;--answer-edge:#15803d;--answer-text:#14532d}
+#skills [data-answer=incorrect]{--answer-bg:#fee2e2;--answer-edge:#c62828;--answer-text:#881b1b}
+@media(prefers-color-scheme:dark){
+  #skills [data-answer=correct]{--answer-bg:#103d29;--answer-edge:#4ade80;--answer-text:#bbf7d0}
+  #skills [data-answer=incorrect]{--answer-bg:#501d23;--answer-edge:#ff7676;--answer-text:#ffd3d3}
+}
+#skills .sk-options .sk-chosen,#sk-feedback:not(:empty),#skills [data-answer]>button[data-skill^="review-"]{
+  background:var(--answer-bg);color:var(--answer-text);border:2px solid var(--answer-edge);opacity:1
+}
+#skills #sk-feedback:focus-visible{outline-color:var(--answer-edge)}
+#sk-feedback p{color:var(--ink)}
+#skills p[data-answer]{color:var(--answer-text);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.sk-art .rolling{animation:paint-pass 2.2s ease-in-out 2 alternate}}
+@keyframes paint-pass{from{transform:translateY(-24px)}to{transform:translateY(63px)}}
+@media print{#skills{display:none}}
+.practice-dialog[open]{display:grid;gap:14px;padding:22px}
+.practice-dialog label{display:flex;align-items:center;gap:12px;min-height:46px}
+.practice-dialog input{width:21px;height:21px}
+#skills .sk-sync{background:none;color:var(--sub);font-size:.85rem;border:none;opacity:1}
+#skills form label{display:block;margin-block:14px}
+#skills .sk-groups .sk-panel{margin:0}
+#skills .sk-buttons button{overflow-wrap:anywhere}
+
+#skills .sk-groups .sk-panel h3{margin:6px 0 12px}
+#skills .sk-groups .sk-panel p{margin:5px 0}
+#skills .sk-groups+.sk-history,#skills .sk-groups+h3{margin-top:24px}
+dialog.materials{width:min(540px,100%);padding:0 18px 24px}
+.materials .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:1;padding:12px 0;background:var(--surface)}
+.materials .bar h2{font-size:1.4rem}
+.mat-body,.mat-panel,.materials label{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+.materials label{gap:6px;font-size:.92rem;font-weight:600}
+.mat-body p,.mat-body h3{margin:0}
+.mat-panel{border-radius:16px;border:1px solid var(--line);padding:14px;background:var(--bg)}
+.mat-row,.mat-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.materials :is(input,select,button){min-width:0;width:100%;font-size:1rem;white-space:normal;height:auto;min-height:44px}
+.materials .bar button{width:auto}
+.materials label.mat-check{display:flex;align-items:center;gap:10px;min-height:44px}
+.materials input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none}
+.materials .domain-error:not(:empty){position:sticky;bottom:0;padding:12px;background:var(--surface)}
+.materials small{color:var(--sub)}
+.repair-diagram{margin:16px 0;background:#ecf3ed;color:#173e38;border-radius:16px;padding:12px}
+.repair-diagram svg{display:block;width:100%;height:auto;max-height:210px}
+.repair-diagram figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;font-size:.9rem}
+.repair-diagram b{color:#14675a}
+#skills .sk-term{
+  text-decoration:underline dotted currentColor 1.6px;
+  text-underline-offset:.2em;cursor:help;touch-action:manipulation;border-radius:3px
+}
+#skills .sk-term[data-open]{background:var(--tint);color:var(--ink);text-decoration-style:solid}
+.sk-term-hint,.sk-lookups{font-size:.875rem;line-height:1.5;color:var(--sub);margin:8px 0 12px}
+.sk-lookups .sk-term{display:inline-block;padding:4px;margin-left:3px;color:var(--ink)}
+.sk-definition{
+  position:fixed;z-index:10000;width:min(20rem,calc(100vw - 20px));max-height:calc(100dvh - 20px);
+  overflow:auto;overflow-wrap:anywhere;padding:14px 17px;border-radius:14px;background:#173c34;
+  color:#fff;box-shadow:0 6px 24px #10252138;font-size:1rem;line-height:1.45;border:1px solid #71988c
+}
+.sk-definition strong{display:block;color:#ffda85;margin-bottom:3px}
+.sk-definition strong::first-letter{text-transform:uppercase}

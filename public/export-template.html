@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Homer · Home management by Omnificology</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f3ef;
+  --stone: #e8e4dc;
+  --white: #fff;
+  --ink: #1c1c1e;
+  --muted: #57534d;
+  --control-border: #827b71;
+  --amber: #f5b01b;
+  --amber-dark: #c28b15;
+  --amber-light: #fff0cc;
+  --focus: #8b5900;
+  --shadow: #1c1c1e1a;
+  --display-font: Georgia, "Times New Roman", serif;
+  --interface-font: "Helvetica Neue", Arial, sans-serif;
+}
+* {box-sizing: border-box}
+html {scroll-behavior: smooth}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--interface-font)}
+main {max-width: 1000px; margin: auto; padding: 32px 24px 72px}
+.masthead {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-top: 4px solid var(--amber);
+  border-radius: .75rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.brand {font-size: clamp(14px, 2vw, 18px); margin: .25rem 0 0; font-weight: 500}
+h1, h2, h3 {font-family: var(--display-font); font-weight: normal; line-height: 1.12}
+h1 {font-size: clamp(38px, 6vw, 68px); margin: 0}
+h2 {font-size: clamp(26px, 4vw, 34px); margin: 0 0 10px}
+p {margin: 8px 0 16px}
+.tools, .choices {display: flex; flex-wrap: wrap; gap: 10px}
+.tools {align-items: center; margin: 20px 0}
+button, .choice {
+  font: inherit; font-weight: 500; color: inherit; background: var(--white);
+  border: 1px solid var(--control-border); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+button:hover:not(:disabled), .choice:hover {background: var(--stone)}
+button.primary {border-color: transparent; background: var(--amber); color: var(--ink); font-weight: 700}
+button.primary:hover:not(:disabled) {background: var(--amber-dark)}
+.choice:has(:checked) {background: var(--amber-light); border-color: var(--focus)}
+.choices input {accent-color: var(--amber)}
+:where(a, button, input, select, summary):focus-visible {outline: 2px solid var(--focus); outline-offset: 3px}
+.setup, section {border-top: 1px solid var(--stone); padding: 26px 0; margin-top: 22px}
+article {background: var(--white); border: 1px solid var(--stone); border-radius: .75rem; padding: 18px; margin: 14px 0}
+.grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 14px}
+.field {display: block; font-size: 14px; font-weight: 600}
+.field input {
+  display: block; width: 100%; margin-top: 4px; padding: 9px; font: inherit; font-weight: normal;
+  border: 1px solid var(--control-border); border-radius: .45rem; background: var(--white); color: var(--ink);
+}
+.remove {font-size: 13px; margin-top: 12px}
+.next {font-weight: bold}
+.printvalue {display: none}
+#status {font-size: 14px; color: var(--muted)}
+@media print {
+  body {background: white; color: black; font: 10pt/1.35 Arial}
+  main {max-width: none; padding: 0}
+  .masthead {background: white; color: black; border: 0; padding: 0}
+  .tools, .setup, .remove, .add, .intro, .field input {display: none!important}
+  .printvalue {display: block; font-weight: normal; white-space: pre-wrap; overflow-wrap: anywhere}
+  .field {font-size: 10pt}
+  .grid {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px}
+  .empty {display: none}
+  section {margin: 12px 0; padding: 12px 0}
+  article {break-inside: avoid; background: white; padding: 12px}
+  h1 {font-size: 28pt; margin: 10px 0}
+  h2 {font-size: 18pt; break-after: avoid}
+}
+.safety p{white-space:pre-wrap}.safety a{display:block}.kit-line,.safety-row{padding:8px 0;border-bottom:1px solid #bbb}.kit-line>*{margin-right:10px}
+</style></head><body><main><header><div class="masthead"><h1>Homer</h1><p class="brand">Home management by Omnificology</p></div><label class="field">Property name or address<input id="property" placeholder="e.g. 24 Maple Street"><span class="printvalue" id="printProperty"></span></label><p class="intro">Choose the sections your home needs. Add one record per item. When you finish editing, save a filled-in copy and open that file next time.</p><div class="tools"><button class="primary" id="save">Save filled-in copy</button><button id="print">Print / Save PDF</button><span role="status" id="status"></span></div></header>
+<div class="setup"><h2>Choose sections</h2><p>Unchecking a section hides it from view and print. Its entries stay in the editable file.</p><div class="choices" id="choices"></div></div><section id="homeRooms" hidden><h2>Your rooms</h2><ul id="homeRoomList"></ul></section><div id="records"></div></main>
+<script id="data" type="application/json">{"property":"","selected":["paint","equipment","schedule"],"rows":{}}</script>
+<script>
+'use strict';
+const sections={
+paint:['Paint & finishes','Record each surface separately. A photo of the tint label can help a paint shop reproduce a custom mix.',['Room or exterior area','Surface (walls, trim, ceiling…)','Brand & product line','Color name & code','Sheen','Base / tint formula or label photo link','Date applied','Leftover paint location']],
+equipment:['Appliances & equipment','Copy the model and serial directly from the rating plate. Include heating, cooling and water-heating equipment here.',['Appliance or equipment','Manufacturer','Full model number','Serial number','Installed / purchased','Warranty ends','Manual or receipt location / link','Service contact']],
+schedule:['Maintenance schedule','Add a task such as “Inspect water heater anode rod.” Use the manual or service provider’s timing. After service, log the work and update the completion date. An exact due date takes priority over a recurring interval.',['Task','Equipment / location','Manual reference / interval source','Last completed','Repeat every (months)','Exact due date','Part / service notes']],
+services:['Service history','Add one entry per visit or repair so the next person can see what was done.',['Service date','Equipment / area','Work performed','Provider & contact','Parts / part numbers','Cost','Invoice location / link','Follow-up']],
+parts:['Filters & replacement parts','Record the specification you need when standing in the hardware aisle.',['Equipment / location','Part or consumable','Size / rating','Manufacturer & part number','Supplier / link','Spare storage location']],
+utilities:['Utilities & shutoffs','Record where to find each control, including shared building controls and the person who has access.',['Utility or control','Area served','Exact location','Access contact','Provider / service phone','Map or photo reference']],
+finishes:['Flooring, tile & fixtures','Keep the details needed to match a damaged tile, grout joint, faucet cartridge or cabinet pull.',['Room / surface','Material or fixture','Brand / collection','Color / finish','SKU / size / grout code','Supplier','Spare material location']],
+exterior:['Roof, exterior & grounds','Track roof coverings, siding, gutters, drainage, decks and irrigation by area.',['Component','Material / product','Installed / repaired','Installer & contact','Warranty / document location','Inspection notes']],
+contacts:['Contacts & documents','Keep track of permits, warranties, receipts, service providers and building management.',['Contact or document','Trade / purpose','Applies to','Phone / email','File location / link','Reference number']],
+other:['Other home records','Use this space for anything particular to your home.',['Item / topic','Location','Details','Reference / link','Follow-up']]};
+const state=JSON.parse(document.querySelector('#data').textContent);
+const get=id=>document.getElementById(id);
+const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const normalized=!!state.domain;
+if(normalized){
+ get('save').textContent='Save backup copy';
+ document.querySelector('.intro').textContent='This is a complete Homer backup. Import it into Homer to edit shared objects, instances, schedules and logs.';
+}
+let dirty=false;
+function changed(){dirty=true;get('status').textContent='Unsaved changes';}
+if (state.home?.rooms?.length) {
+  get('homeRooms').hidden = false;
+  for (const room of state.home.rooms) {
+    const floor = {basement: 'Basement', outside: 'Outside'}[room.floor]
+      || (room.floor ? 'Floor ' + room.floor : 'Location unset');
+    get('homeRoomList').append(make('li', [room.name, room.type, floor, room.direction].filter(Boolean).join(' · ')));
+  }
+}
+
+const dateLabels = ['Date applied', 'Installed / purchased', 'Warranty ends', 'Last completed', 'Exact due date', 'Service date'];
+function displayDate(value) {
+  // Preserve the calendar day without converting through a time zone.
+  return typeof value === 'string' ? value.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$2-$3-$1') : value;
+}
+
+function displayField(label, value) {
+  return dateLabels.includes(label) ? displayDate(value) : value;
+}
+
+function nextDate(row){
+ if(row[5])return row[5];
+ if(!row[3]||!/^\d+$/.test(row[4]||'')||Number(row[4])<1)return '';
+ const [year,month,day]=row[3].split('-').map(Number);
+ const end=new Date(0);end.setUTCFullYear(year,month-1+Number(row[4])+1,0);
+ if(!Number.isFinite(+end)||end.getUTCFullYear()>9999)return '';
+ end.setUTCDate(Math.min(day,end.getUTCDate()));return end.toISOString().slice(0,10);
+}
+function render(){
+ const list=get('records');list.replaceChildren();
+ for(const [key,[name,help,fields]] of Object.entries(sections)){
+ if(!state.selected.includes(key))continue;
+ const sec=make('section');sec.append(make('h2',name),make('p',help,'intro'));list.append(sec);
+ const rows=state.rows[key]??=[];
+ if(!rows.length)sec.append(make('p','No entries yet.','empty'));
+ rows.forEach((row,i)=>{
+ const card=make('article'),grid=make('div',null,'grid'),due=make('p',null,'next');
+ const link=state.inventory?.links[key]?.[i];
+ const assigned=state.home?.rooms[link?.room]?.name || link?.area;
+ if(key!=='paint' && assigned) card.append(make('p','Room or area · '+assigned));
+ const refresh=()=>due.textContent='Next due · '+(displayDate(nextDate(row))||'Enter an exact date or a completion date and interval');
+ fields.forEach((title,j)=>{
+ const label=make('label',title,'field'),input=make('input'),value=make('span',displayField(title,row[j])||'—','printvalue');
+ if(['Date applied','Warranty ends','Last completed','Exact due date','Service date'].includes(title))input.type='date';
+ if(title==='Repeat every (months)'){input.type='number';input.min='1';input.step='1';}
+ input.value=row[j]||'';input.readOnly=normalized;input.oninput=()=>{row[j]=input.value;if(key==='paint'&&link){if(j===0)link.room=null;if(j>=1&&j<=5)link.paint=null;}value.textContent=displayField(title,input.value)||'—';if(key==='schedule')refresh();changed()};
+ label.append(input,value);grid.append(label);
+ });card.append(grid);if(key==='schedule'){refresh();card.append(due)}
+ const remove=make('button','Remove entry','remove');remove.onclick=()=>{if(row.some(Boolean)&&!confirm('Remove this entry from the working copy?'))return;rows.splice(i,1);state.inventory?.links[key]?.splice(i,1);changed();render()};if(!normalized)card.append(remove);sec.append(card);
+ });
+ const add=make('button','+ Add entry','add');add.onclick=()=>{rows.push([]);changed();render();get('records').querySelector('[data-section="'+key+'"] article:last-of-type input').focus()};sec.dataset.section=key;if(!normalized)sec.append(add);
+ }
+ if(normalized){
+  const calendar=make('section');calendar.append(make('h2','Instance maintenance schedules'));
+  const history=make('section');history.append(make('h2','Instance history'));
+  for(const instance of state.domain.instances){
+   const object=state.domain.objects.find(o=>o.id===instance.objectId);
+   const location=state.home?.rooms.find(r=>r.id===instance.roomId)?.name||instance.area||'Unassigned';
+   const name=[object.fields.filter(Boolean).join(' · '),location].filter(Boolean).join(' · ');
+   for(const schedule of instance.schedules){
+    const rule=object.rules.find(r=>r.id===schedule.ruleId);
+    const card=make('article');card.append(make('h3',rule.title),make('p',name),make('p','Next due: '+(displayDate(schedule.nextDue)||'Not scheduled')),make('p','Last completed: '+(displayDate(schedule.lastCompleted)||'—')));calendar.append(card);
+   }
+   for(const log of instance.logs){const card=make('article');card.append(make('h3',displayDate(log.date)),make('p',name),make('p',log.description));history.append(card);}
+  }
+  list.append(calendar,history);
+ }
+}
+const prop=get('property');prop.value=state.property;prop.readOnly=normalized;get('printProperty').textContent=state.property;prop.oninput=()=>{state.property=prop.value;get('printProperty').textContent=prop.value;changed()};
+for(const [key,[name]] of Object.entries(sections)){
+ const label=make('label',null,'choice'),box=make('input');box.type='checkbox';box.disabled=normalized;box.checked=state.selected.includes(key);box.onchange=()=>{state.selected=box.checked?[...state.selected,key]:state.selected.filter(v=>v!==key);changed();render()};label.append(box,document.createTextNode(' '+name));get('choices').append(label);
+}
+render();
+get('print').onclick=()=>window.print();
+get('save').onclick=()=>{
+ const copy=document.documentElement.cloneNode(true);
+ for(const id of ['choices','records','status','printProperty','homeRoomList'])copy.querySelector('#'+id).replaceChildren();
+ copy.querySelector('#data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
+ const url=URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html'}));
+ const a=make('a');a.href=url;a.download=(state.property.trim().replace(/[^\p{L}\p{N} -]/gu,'').slice(0,60)||'Home')+' - maintenance record.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);dirty=false;get('status').textContent='Download requested. Keep the newest copy.';
+};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script></body></html>
