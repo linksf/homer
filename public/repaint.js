@@ -28,8 +28,8 @@ const repaintLesson = (() => {
     {title:'Check the room',art:'room',parts:[
       ['Set the scope','This project covers sound, previously painted interior walls and water-based wall paint. Allow time for prep, each coat and the label’s drying intervals. A room may take a weekend or longer.'],
       ['Check for lead first','In the US, assume pre-1978 paint contains lead unless testing rules it out. If the age or lead status is uncertain, stop before disturbing paint. Do not sand, scrape or drill. Consult a certified lead-safe professional.'],
-      ['Make a safe work area','Read the label and safety data sheet. Wear the specified protection. Ventilate to the outdoors during and after painting as directed. Keep children and pets out. If ventilation is inadequate, stop. Leave for fresh air if you feel unwell.'],
-      ['Know when to pause','Resolve leaks, mold, peeling coatings or damaged walls with an appropriate professional before painting. Use a pole for reach. Leave high areas to a professional if you cannot work from a stable position. Never stand on furniture.']
+      ['Make a safe work area','Read the label and safety data sheet. Wear the specified protection. Ventilate to the outdoors during and after painting as directed. Keep children, pets and anyone sensitive to fumes away during painting and airing out. If ventilation is inadequate, stop. Leave for fresh air if you feel unwell.'],
+      ['Know when to pause','Resolve leaks, mold, peeling coatings or damaged walls with an appropriate professional before painting. Keep poles away from electrical hazards. Use a pole for reach. Leave high areas to a professional if you cannot work from a stable position. Never stand on furniture.']
     ]},
     {title:'Choose the finish',art:'swatch',parts:[
       ['Compare sheen','Sheen is the amount of light a finish reflects. Raking light from a window makes shiny surfaces and small dents more noticeable. Compare products within the same paint line.'],

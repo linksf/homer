@@ -5,7 +5,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Painting and lead safety",
     "approvals": {
@@ -14,7 +14,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Lead and renovation",
@@ -48,11 +48,11 @@
     "files": [
       {
         "file": "repaint-guide.pdf",
-        "sha256": "95f80ee60484dbf07bbd5ccc8d0f61b59a82fde593d594db12597c1818569d26"
+        "sha256": "2f96bab490d8bc2a199b30c0c0a6e7b796f17855d0acfab8a4b90192e12d6e12"
       },
       {
         "file": "repaint-quick.pdf",
-        "sha256": "8343efab43d2e5288f0f5fdc389a2ef75017bd9579eb774c504036466e40362a"
+        "sha256": "9281e48140634a038ec25941942debb30447c85c5a502821b5526db1832e1960"
       }
     ]
   },
@@ -62,7 +62,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "HVAC",
     "approvals": {
@@ -71,7 +71,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Carrier · Air filters",
@@ -84,11 +84,11 @@
     "files": [
       {
         "file": "air-guide.pdf",
-        "sha256": "dc706396ed79ee446068bfb8dd557912659a9c0f0b3f01d55d471d2064e4199f"
+        "sha256": "481326e33cc0d6d2491e52b75ae7efe723dde4936ed3d41a9accf1b8d3775171"
       },
       {
         "file": "air-quick.pdf",
-        "sha256": "736f7ada731b2148bfe955f6e7029aea843953ac7a8aa8c1baba7672504852ad"
+        "sha256": "4a78fe43e9821075ec650397f2f0228ff88ac22ec00ff0cf27c70f31328ab6e7"
       }
     ]
   },
@@ -98,7 +98,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Refrigerator service",
     "approvals": {
@@ -107,7 +107,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Whirlpool · Refrigerator filters",
@@ -120,11 +120,11 @@
     "files": [
       {
         "file": "water-guide.pdf",
-        "sha256": "3b05ce5430c5ebe661a0f9d459a3339f2e748672e07e3067c9116fecdc53bdc7"
+        "sha256": "d5fe2b0deb450c78a718843597c68894c194dec068b93a12e920345ff4987a29"
       },
       {
         "file": "water-quick.pdf",
-        "sha256": "33cc0c1bdb220e1b6e761e756528ca7df00f53300db8be7a66ddf8cb165fa031"
+        "sha256": "5f7bdf0cc971ee674472964cf858098a59d946530bcdfd9f39434d288fdc4a17"
       }
     ]
   },
@@ -134,7 +134,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Appliance service",
     "approvals": {
@@ -143,7 +143,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Whirlpool · Cleaning filter baskets",
@@ -156,11 +156,11 @@
     "files": [
       {
         "file": "dishwasher-guide.pdf",
-        "sha256": "92ae46ecd31b89960ded4a51c4dc457243dc925c4de14311da24877674f60166"
+        "sha256": "c85a94d86ce5db09af4e4c3fda353378edea08dc39656c1a69d5769e64230c72"
       },
       {
         "file": "dishwasher-quick.pdf",
-        "sha256": "c15069ad456f496deb3a8813947d759ead02aa5179cc8b2c39634e0fe62a23ad"
+        "sha256": "0003fd7d101a0fba11a556c514cb39a071736c7b1698dd0d0814b3a6f3595719"
       }
     ]
   },
@@ -170,7 +170,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Drywall repair",
     "approvals": {
@@ -179,7 +179,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Lead-safe renovation",
@@ -201,11 +201,11 @@
     "files": [
       {
         "file": "patch-guide.pdf",
-        "sha256": "617efe00c049c58a38224cb6f5aa0b8adf4af4d3fffc33ca4ce58137c9069af4"
+        "sha256": "2f12a69c1b5af1d6d261e476737ce4a03143cbbd936f7bb000a34f1880233d01"
       },
       {
         "file": "patch-quick.pdf",
-        "sha256": "105cae00f54abcf02a19291800d7336fba475bad12a35fe02fec8620de1553b5"
+        "sha256": "4cdcc5c24919ab9205230df5cfd52d84b3a2145aa3bdee747c4a8199714f8659"
       }
     ]
   },
@@ -215,7 +215,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Carpentry and structural mounting",
     "approvals": {
@@ -224,11 +224,11 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Zircon · Detection limits",
-        "https://www.zircon.com/wp-content/uploads/2016/11/ss_e50_instructions.pdf"
+        "https://www.zircon.com/wp-content/uploads/2018/02/69336B-A100-Inst_Amzn.pdf#page=1"
       ],
       [
         "Home Depot · Heavy mirrors",
@@ -250,11 +250,11 @@
     "files": [
       {
         "file": "studs-guide.pdf",
-        "sha256": "98be4285bbcf3de0bc09358d0c8c96465d78c67ceaab8871bc62fc7359c2c36f"
+        "sha256": "c8662e8a5079704b7d6c76aeff32c6d30a4aa46e7acfe6d6666ea06f831ac7f2"
       },
       {
         "file": "studs-quick.pdf",
-        "sha256": "98939fd52c6bd3cf5ef4c4b44f8b005e948ec70bd9d2c7ce9ad64daf9554288c"
+        "sha256": "0a196a5d143f5e9ab623fc09216318ccd5e57d592ccc2b964c2cb394b356fd14"
       }
     ]
   },
@@ -264,7 +264,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Carpentry",
     "approvals": {
@@ -273,7 +273,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Schlage · Latch alignment",
@@ -299,11 +299,11 @@
     "files": [
       {
         "file": "door-guide.pdf",
-        "sha256": "ec9fc291d7a025b52fba13a8ea6df33fda56ed84f9813601641696d9c7ca9076"
+        "sha256": "07530475b0168996ee34f79ee1d86b8f06fafe38953d036010ed503bda2416d1"
       },
       {
         "file": "door-quick.pdf",
-        "sha256": "feb93de7464723c2bd871f31d6c72887539c8c85997c679d17797d571b0ef24c"
+        "sha256": "71caf0eb4b62236e51ede8061bdad83e5e0903d67995ca1dc1337d56acb67718"
       }
     ]
   },
@@ -313,7 +313,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Locksmith and egress hardware",
     "approvals": {
@@ -322,7 +322,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Schlage · Installation videos",
@@ -344,11 +344,11 @@
     "files": [
       {
         "file": "knob-guide.pdf",
-        "sha256": "3885465e7227177693420063c9d4623b98d70213d6b4a86ae8cb234ed7c04356"
+        "sha256": "67896bba24af5d5f1e3583b43dc68599cb77c1ce9926a16ba54f6afb1a6ca4f6"
       },
       {
         "file": "knob-quick.pdf",
-        "sha256": "fae097df2666fb6f98afd021ebeb598e280676056e2160b18ce87066232cf98f"
+        "sha256": "a90ce7d1c7e4ed9cd4fae2ddc7a3674b0853de1a89624455c45b48246f2573d1"
       }
     ]
   },
@@ -358,7 +358,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Wet-area sealing",
     "approvals": {
@@ -367,7 +367,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "GE Sealants · Tub joints",
@@ -389,11 +389,11 @@
     "files": [
       {
         "file": "caulk-guide.pdf",
-        "sha256": "35e83b412f6046e8fdff29d692cac7aad0f0d70c74abce1fdc3ab2c2fc7f1524"
+        "sha256": "66fe5ca909589996870868926aa0089f859049b248b6aea228748a3e6040b502"
       },
       {
         "file": "caulk-quick.pdf",
-        "sha256": "f67ac58b4cb49d27d84bad4f87de2febd7f764d839945cb232a443c34fd164d2"
+        "sha256": "5a1478900dfbea3f1795031018980bcd1fa74a4cadf1ae564c78b159e818aade"
       }
     ]
   },
@@ -403,7 +403,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Plumbing",
     "approvals": {
@@ -412,8 +412,12 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
+      [
+        "Poison Control · First aid",
+        "https://www.poison.org/first-aid-for-poisonings"
+      ],
       [
         "Poison Control · Drain cleaners",
         "https://www.poison.org/articles/whats-in-drain-cleaner"
@@ -434,11 +438,11 @@
     "files": [
       {
         "file": "drain-guide.pdf",
-        "sha256": "30e91b7ac7e516c4adc466a7b1e241045d640d5a6dbc93d3b9b27cad3628758a"
+        "sha256": "32ad64488efffa63d777a662863531c04b7a13fbe67b642181bdf3c00e825a1f"
       },
       {
         "file": "drain-quick.pdf",
-        "sha256": "21e1f00e7ecda0d03daf22bd9a472c8eca0012c959bcaee191a21c488afb29b4"
+        "sha256": "dcb7f024948316767122ada26da5d42138cc6ce9aec48cf2107b34a2e42c8970"
       }
     ]
   },
@@ -448,7 +452,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Plumbing",
     "approvals": {
@@ -457,7 +461,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Moen · Spout leaks",
@@ -479,11 +483,11 @@
     "files": [
       {
         "file": "faucet-guide.pdf",
-        "sha256": "9429a5f51a67f06aa146781e5ebf9e98f5c40d703cbf56ccbc8c1ff7bd0c79f7"
+        "sha256": "a92db6cd43297d57e40bda7fb8492b44b413d967a48e97b68ab7910e54fa7f7d"
       },
       {
         "file": "faucet-quick.pdf",
-        "sha256": "ec0ff2f94b0d3e930ce0f890e12656f68aedea888320161c6d34adcbfe16f251"
+        "sha256": "e8db817004d242bb721fa7234260251380c2d360510d5ac48e7c4a852161ccc5"
       }
     ]
   },
@@ -493,7 +497,7 @@
     "version": 1,
     "ownerRole": "Homer Skills editorial team",
     "assignedPerson": null,
-    "technicalCheck": "2026-12-21",
+    "technicalCheck": "2026-12-24",
     "editorialReviewDate": null,
     "requiredExpertise": "Plumbing",
     "approvals": {
@@ -502,7 +506,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Published v44, review pending",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Korky · Running toilet diagnosis",
@@ -524,11 +528,11 @@
     "files": [
       {
         "file": "toilet-guide.pdf",
-        "sha256": "3d7033efd1992f9c27cfa19eea91bdfaf6d58bc23eb044a481746b1396421987"
+        "sha256": "a4d1834204517ca10b38adb7491e93c5cba0a01ba8db91da042ccd2ac34da675"
       },
       {
         "file": "toilet-quick.pdf",
-        "sha256": "15c9c461f0e9e6a0e44fd36aa01dc6bab14d1e07a654ce23499318db97a0b001"
+        "sha256": "8cf1b92f17e7a99a1db4d4729fc49e1572b534aeeea31cf6138db48b76dc297f"
       }
     ]
   },
@@ -547,7 +551,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Broan-NuTone · Filter care",
@@ -560,11 +564,11 @@
     "files": [
       {
         "file": "hood-guide.pdf",
-        "sha256": "0a888497460b7311934868be3bc6c9081f290c0a1e0dcc0e3168944269d94598"
+        "sha256": "44f46c6981f66378f63c07e04b6c1e8f7c88d4a908b685158a58e16d82aaf7de"
       },
       {
         "file": "hood-quick.pdf",
-        "sha256": "beda0f528c78b4743664752b2a04f858d75dc782460f06d6d5b825216c2a9733"
+        "sha256": "3762767e116eaf9971355e5cae76e73a9e970759d0b1a36261ea9ab7fa9cefed"
       }
     ]
   },
@@ -583,7 +587,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "CPSC · Carbon monoxide alarms",
@@ -600,11 +604,11 @@
     "files": [
       {
         "file": "alarms-guide.pdf",
-        "sha256": "4cfa650bce1ac55aaaa890b1b469113aa578742a71537f7e5b25143986e26d26"
+        "sha256": "8d27dde46823f905affd4e85739eced378a879b358c2643ec28393e8262dc8ea"
       },
       {
         "file": "alarms-quick.pdf",
-        "sha256": "a54a2c3097ecb14d85eb80e19d1a52ecfda7cf331a15b159bb851d8630655b65"
+        "sha256": "62fef00e7cccafbe4c184b7f8df35fd16ac5846f91e53ecfd86b729ed242df79"
       }
     ]
   },
@@ -623,7 +627,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Portland Water Bureau · Shutoff location",
@@ -636,11 +640,11 @@
     "files": [
       {
         "file": "shutoffs-guide.pdf",
-        "sha256": "26b091d79ed2a1a0d36a3594eba3cc6bf9d0dc0d23d70ae2be597914dac0e1ed"
+        "sha256": "c37ee9167038a8247e0bd9a9ff55b818fb57088a1bad9587e09f7c3246e5ae64"
       },
       {
         "file": "shutoffs-quick.pdf",
-        "sha256": "b77cdfc0b5901da27bd97a3be93b89f83834bb6684ba9ebc18778a98f3961893"
+        "sha256": "70de6096fe0c9d75c50b7d6a0d04ab7dea28a8e0c40b448b930e033d3f573d24"
       }
     ]
   },
@@ -659,11 +663,15 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "USFA · Dryer fire safety",
         "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf#page=1"
+      ],
+      [
+        "PHMSA · Gas emergencies",
+        "https://primis.phmsa.dot.gov/stakeholder-comms/emergencyresponse/"
       ]
     ],
     "videos": [],
@@ -672,11 +680,11 @@
     "files": [
       {
         "file": "dryer-guide.pdf",
-        "sha256": "bf4468a13c6fc2f8278251f729c8605a529f06d14028a5e45c071e0a11b46466"
+        "sha256": "86dae54224ddf252fb936d5becbbd3a28a8bec50da6aeaa553ccf68d9f8f9915"
       },
       {
         "file": "dryer-quick.pdf",
-        "sha256": "e667746621e557615dc1a9d2813f0328035e10e3dc2cd03107ca56a64dc9d5f4"
+        "sha256": "4b5c233a7c56b1be3615e19fabbce5e3f479656a87a2b3ffa6822844d654bb7e"
       }
     ]
   },
@@ -695,11 +703,15 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "State Farm · Washer maintenance",
         "https://www.statefarm.com/simple-insights/residence/steps-for-maintaining-your-washing-machine"
+      ],
+      [
+        "CDC · Electrical hazards",
+        "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html"
       ]
     ],
     "videos": [],
@@ -708,11 +720,11 @@
     "files": [
       {
         "file": "hoses-guide.pdf",
-        "sha256": "ab63353dbfa2a522aa559fe73fd4ce1d1393c3a2cbe07f526ec48bda24e4cf75"
+        "sha256": "53c49783e117c7a5430fff7dd014c67b673e25357fba9d5e99c6d50513741645"
       },
       {
         "file": "hoses-quick.pdf",
-        "sha256": "0e6a7c5f0046d2b41978e9f5973560581cc32f4e7d29895a7fdb7d410762778e"
+        "sha256": "c93fb89170d58b4523d0ecd0c809a00416ecdf88888833420c7a1d4e882e803d"
       }
     ]
   },
@@ -731,11 +743,15 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "DOE · Door weatherstripping",
         "https://www.energy.gov/sites/default/files/2024-07/11-1_install-weatherstripping-on-exterior-door.pdf#page=1"
+      ],
+      [
+        "EPA · Lead safety",
+        "https://www.epa.gov/lead/lead-safe-renovations-diyers"
       ]
     ],
     "videos": [],
@@ -744,11 +760,11 @@
     "files": [
       {
         "file": "weatherstrip-guide.pdf",
-        "sha256": "0627985ff2bc45d8bc5a4837c3841568547d2e32d40df20c51e9f4d666420897"
+        "sha256": "0e63263da92204d51c8fa4e7453668d1b25c80d4909e6d77de63e6f8442ac7b7"
       },
       {
         "file": "weatherstrip-quick.pdf",
-        "sha256": "4113c38b76a3638fd6cfb823cc86d1fb8c96f00ad4b531838404d49bad378809"
+        "sha256": "6b3207bf9081487f6837a5dba23990456fc4229c69d3e4c467ab6934622356fb"
       }
     ]
   },
@@ -767,7 +783,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Moen · Aerator cleaning",
@@ -780,11 +796,11 @@
     "files": [
       {
         "file": "aerator-guide.pdf",
-        "sha256": "9df6b7bdad32f6e96a471c52445407482565a22dee440cc78c30a168055b1aea"
+        "sha256": "04c05f1c64209f412f4218143e4824aab3efaf78aedc2b7118cae0378416c31b"
       },
       {
         "file": "aerator-quick.pdf",
-        "sha256": "4db4bf0596ec5df032a7027a1098b73167db507b263f76085d98914fa018ff29"
+        "sha256": "39390fd151cdda224bbaab9155b2781eaafbb150d07c9fd089eb6e45abeefe56"
       }
     ]
   },
@@ -803,7 +819,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Delta · Showerhead replacement",
@@ -816,11 +832,11 @@
     "files": [
       {
         "file": "showerhead-guide.pdf",
-        "sha256": "d529e0a09fd15d5213461208d8bd7cd28304dcd8dce1cb11b676e7b5daada2ed"
+        "sha256": "16c9f5e0fb635eb57d8555c53bcb8b0c46335be86b39e251b0471bea7b435f65"
       },
       {
         "file": "showerhead-quick.pdf",
-        "sha256": "a674eef87c42d22d603f311dc1e7501567184d54b303f8f92028360a7cdf1e22"
+        "sha256": "628d038b1d85702a81979ebade9602123793215835653299c45defc792ebde84"
       }
     ]
   },
@@ -839,11 +855,15 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Leak detection",
         "https://www.epa.gov/sites/default/files/2017-02/documents/ws-ourwater-detect-and-chase-down-leaks-checklist.pdf"
+      ],
+      [
+        "CDC · Electrical hazards",
+        "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html"
       ]
     ],
     "videos": [],
@@ -852,11 +872,11 @@
     "files": [
       {
         "file": "sinkleak-guide.pdf",
-        "sha256": "17f13b9e7cbd0e6174a6ceb4221b0db98720c1236eea5e37964bfdf5c9e61bee"
+        "sha256": "cb14e94ead53fca3ae1562d692ed37d5250382013095e6c5098feb014472e855"
       },
       {
         "file": "sinkleak-quick.pdf",
-        "sha256": "2c1efd857063155cf14ca4a4ae6d40b6fbab83fcc2718707055399032a2af5b8"
+        "sha256": "b6d6cb32e5ca73f0788048880f1e2a3e733b28ca86527d9f05daf558a7a58e91"
       }
     ]
   },
@@ -875,7 +895,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Kohler · Standard seat installation",
@@ -888,11 +908,11 @@
     "files": [
       {
         "file": "seat-guide.pdf",
-        "sha256": "ec23ad3008c342162269a180d70dd798607de237832449604197d8b60e4bd5dc"
+        "sha256": "9757812cd88d74bbfeacdf044ac6f52ce17b662c68e2e5263f15e8652f57abd2"
       },
       {
         "file": "seat-quick.pdf",
-        "sha256": "a37116ea1b6edba099c97b0a3ccf28ed03545252acd9fed6d959569feec6e0b0"
+        "sha256": "43961c3791ab40488f660dac91a8b7262da17f739ae6101829260b6b0898f305"
       }
     ]
   },
@@ -911,11 +931,11 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Blum · Hinge adjustments",
-        "https://d2.blum.com/services/BEC003/concealedhinges_ep_dok_bus_%24sen-us_%24aof_%24v17.pdf#page=10"
+        "https://www.blum.com/us/en/products/hingesystems/clip-top/assembly/"
       ]
     ],
     "videos": [],
@@ -924,11 +944,11 @@
     "files": [
       {
         "file": "hinges-guide.pdf",
-        "sha256": "859dc00ff41b951f280620f10f80232d2ceeb066cd32177e593a1c8c3d03baca"
+        "sha256": "c04239acf967bceec41ac9bd2b7e0d7d6ffe2f09407047e9ba6710d6832bf3cd"
       },
       {
         "file": "hinges-quick.pdf",
-        "sha256": "36c7d2ffa620a70dd625f1e17defc308d03baebbceafd5bcb009757078485819"
+        "sha256": "99551682aa4ea91aa31f3b72318787f7d14d0e730f6a8ba55a9370e72df6cf02"
       }
     ]
   },
@@ -947,7 +967,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Phifer · Screen installation",
@@ -960,11 +980,11 @@
     "files": [
       {
         "file": "screen-guide.pdf",
-        "sha256": "8d4ab157d9a259d53e0abec7c827a7c5091a485e834ae10ebb99f26db7e4ffa9"
+        "sha256": "e175742bb6ffc93e6ffc7bc9de1124b8dd0cfadb31c15974c578e5dc083fb736"
       },
       {
         "file": "screen-quick.pdf",
-        "sha256": "8aa54fa105090bee06f15cfef6cf25ac504708010b76dcb2bfb5a6397c8b6fb7"
+        "sha256": "2fd93cbc7e4377b73bd7d677847b7195040e9283045bbb4a3d78601041b43826"
       }
     ]
   },
@@ -983,7 +1003,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "LG · Washing machine care",
@@ -996,11 +1016,11 @@
     "files": [
       {
         "file": "washer-guide.pdf",
-        "sha256": "ca2136e7ef327651680af3705f62aa6d87d0d8f3dfde04f6ff72d608598b8956"
+        "sha256": "e78bea053d19696f8b24d06f0f612f6e260bbbb88f3b909e53c9db632d320d42"
       },
       {
         "file": "washer-quick.pdf",
-        "sha256": "762d4431ec8c39e6247d3a9d1b259f456a489277f5639fc323498cd922345aec"
+        "sha256": "b30df8ef55d988febacc165e6c51b4548b61c2bac64dff903b9b48eac97a1803"
       }
     ]
   },
@@ -1019,7 +1039,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Bosch · Spray arm care",
@@ -1032,11 +1052,11 @@
     "files": [
       {
         "file": "sprayarms-guide.pdf",
-        "sha256": "b0d52d2c158916af067ee29b21e2b5ec0d8126b5822e633ec297144e3dbd6871"
+        "sha256": "8842086d83ecd2aa8c280b780a8c3bd1fed8186766f1a7e51184875b924ad39b"
       },
       {
         "file": "sprayarms-quick.pdf",
-        "sha256": "2feb6dc70346a47c92c449e606f7034e9327a6e4aa1c28f13c9b82fef2870072"
+        "sha256": "cc2bfa2d66375e6ec12b916d1ee7e9a6f2a00caec0d3ad2182a6d73f1ceff65a"
       }
     ]
   },
@@ -1055,7 +1075,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Whirlpool · Door seal checks",
@@ -1068,11 +1088,11 @@
     "files": [
       {
         "file": "fridgeseal-guide.pdf",
-        "sha256": "8aa8775d14d562f47005f3e2a623e407984f3bd12eb6e38a7cad4ea327c0ced5"
+        "sha256": "fa1cae5d377a6d35f58ecaa3a2dd1dd37f4cf74b655996ad49b2c7c701b3a5e7"
       },
       {
         "file": "fridgeseal-quick.pdf",
-        "sha256": "11aff7101b8b8b1e4b463f64c9df992f52a967fe9c0ef27703cf9d7f0586d2f3"
+        "sha256": "32c26d2f95d04eeb2db3d685292dc27c68332a774ace5054a1e743c23c2fdd13"
       }
     ]
   },
@@ -1091,7 +1111,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Air cleaners in the home",
@@ -1104,11 +1124,11 @@
     "files": [
       {
         "file": "purifier-guide.pdf",
-        "sha256": "24bcebf92d64eadf0f3f6a53cdc1960c313b326e55c3fc8134503291737991f8"
+        "sha256": "fc4b5ef800155a6ddcdd1667c7556e9ec3a32178f2d8682b27ac74b5447afc5c"
       },
       {
         "file": "purifier-quick.pdf",
-        "sha256": "78c15f4cb0c8b6dd2421c26f7067b3159e81b805c4139fcf791933416992e611"
+        "sha256": "c60009a3477cb2cd8a399c93a14576d768f89e12c34879c152391ce07cba2be1"
       }
     ]
   },
@@ -1127,7 +1147,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Broan-NuTone · Fan maintenance",
@@ -1140,11 +1160,11 @@
     "files": [
       {
         "file": "bathfan-guide.pdf",
-        "sha256": "e63c3def6930a03bde2789dc2c27e17c2ab83a47ccddc5c82ef51cf3e1d9316a"
+        "sha256": "3d2b35f8c752c43586590383a1b039a7f04f8986423e81472278545664537402"
       },
       {
         "file": "bathfan-quick.pdf",
-        "sha256": "4fbc8da7630c965e54735dfa8dc3df8f81cf9050371dd65f6c3766914a633d54"
+        "sha256": "a237b40cc3d9c0e9b12c73701f1107303c9b4c0e0b5dc3d0a8ba7db20c0dd3eb"
       }
     ]
   },
@@ -1163,7 +1183,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "Nespresso · Descaling guidance",
@@ -1176,11 +1196,11 @@
     "files": [
       {
         "file": "descale-guide.pdf",
-        "sha256": "3106e4e5aaf10f29d1985d17853daa1b4ad023a74e8185d4f5ea1637a77a32ca"
+        "sha256": "bea905bbd954141bc9f17181bdcb35f8af0651174a6ec8968ddd1732d9e3d9ea"
       },
       {
         "file": "descale-quick.pdf",
-        "sha256": "ce376d992839eb6dc9111b7675b91563806ea2c5480b55f3a8b92a96bf65a939"
+        "sha256": "7f3b0ee0b5e80adf61af94499cbc5d335507a631515c6f407fb9df84afea0542"
       }
     ]
   },
@@ -1199,11 +1219,15 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "DOE · Air sealing guide",
         "https://www.energy.gov/sites/prod/files/2013/11/f5/ba_airsealing_report.pdf#page=36"
+      ],
+      [
+        "EPA · Lead safety",
+        "https://www.epa.gov/lead/lead-safe-renovations-diyers"
       ]
     ],
     "videos": [],
@@ -1212,11 +1236,11 @@
     "files": [
       {
         "file": "drafts-guide.pdf",
-        "sha256": "3504a29447d59e1f44d5826c261d8069ccf1ace6eb39ebf89993c8baed6127a5"
+        "sha256": "3f0decb7c361c7e1b705cd567915cd2655a842faa80b258499258a54a825bf20"
       },
       {
         "file": "drafts-quick.pdf",
-        "sha256": "83b87b70262ec52e8f1f5950ef8b919fb550d7a42c85769aa72a5c15fc447f04"
+        "sha256": "bad04c7c71a5b6cd19de146c2ebbf56c6e9fed2bec9c1ace330b57df9dc2801c"
       }
     ]
   },
@@ -1235,7 +1259,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "DOE · Foundation drainage",
@@ -1248,11 +1272,11 @@
     "files": [
       {
         "file": "gutters-guide.pdf",
-        "sha256": "43573de0d0386ce213ebe5f1c77345fdcb9e679efd7e22bfa344af6cea26eacf"
+        "sha256": "e7dca06dd32a53a42d14eb3b7b428dcc58b9f00ab45f48627b25f6b5587b306b"
       },
       {
         "file": "gutters-quick.pdf",
-        "sha256": "fc69e0e76e0db29360702b01e75c0f74cbc9f4ec0b6dfd3a2606f7f5b1a35070"
+        "sha256": "1225a024d6d434616fa2cc9c95cb5aab048b68d6a687f055c609c42d46d54da9"
       }
     ]
   },
@@ -1271,7 +1295,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Outdoor leaks",
@@ -1284,11 +1308,11 @@
     "files": [
       {
         "file": "spigot-guide.pdf",
-        "sha256": "1369c1dc99cb4e2f9b10313ffd8dcb1340fd7dbd368f9b4ca16b36a17c0e49d3"
+        "sha256": "edeeec1bbe5edd4c1e909cbd516b96452b803214e2df852f8cf21492b4bfdc9c"
       },
       {
         "file": "spigot-quick.pdf",
-        "sha256": "31b5beff6048453fdc0c9dffa7ecc9bb8d583c943f0512bb9e5715977af7cbf7"
+        "sha256": "40daa736f54bf22321eeadfb50a1e45279ddf0b79720be8ea5702781bcdbdb1d"
       }
     ]
   },
@@ -1307,7 +1331,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Sprinkler spruce-up",
@@ -1320,11 +1344,11 @@
     "files": [
       {
         "file": "sprinklers-guide.pdf",
-        "sha256": "e34e1620b41c2deffe2f6912c0ed2ccd71454ada080f04beccf6109b5890b6ad"
+        "sha256": "abe91c9b84c947dd0c956c941660024e4fd7c51194f91701212833f9ca526640"
       },
       {
         "file": "sprinklers-quick.pdf",
-        "sha256": "ea49859512687f2c3d4964fcfdaa016358edf9396c835bed4ad603bb049edfbb"
+        "sha256": "813ebf1d5e63db8d8afc9aacfff4d47030d608bf58180c5308608e804f9c680b"
       }
     ]
   },
@@ -1343,7 +1367,7 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Lead exposure prevention",
@@ -1356,11 +1380,11 @@
     "files": [
       {
         "file": "trim-guide.pdf",
-        "sha256": "a67bd189a5648519c72819ab14ade31a6cd8415e2b18e7295c26249229d1e64d"
+        "sha256": "993e23771a011ecee981f39b44301d3a856f041808c2701733ae709a32f3d3d1"
       },
       {
         "file": "trim-quick.pdf",
-        "sha256": "c8cb2aa3769b2c69fcd2c2cfb8c87bfef8e95a2503c7ff6d625096ea214a2d7c"
+        "sha256": "9cb198b01b4b47480e5d1ce97b1562dcaddeb80196b37f083643201c1c8175c1"
       }
     ]
   },
@@ -1379,11 +1403,15 @@
       "guide": null,
       "quick": null
     },
-    "publication": "Hold for review",
+    "publication": "Local revision pending independent review",
     "sources": [
       [
         "EPA · Moisture and mold",
         "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"
+      ],
+      [
+        "CDC · Electrical hazards",
+        "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html"
       ]
     ],
     "videos": [],
@@ -1392,11 +1420,11 @@
     "files": [
       {
         "file": "rain-guide.pdf",
-        "sha256": "035899e1b1f27f509b4a9328912145b3733b011a123686a5a8feefe4996bf684"
+        "sha256": "f3529d3e6da8836e5a718c27e08b9a882b10a893a02bfe5da67d78da1ec279b5"
       },
       {
         "file": "rain-quick.pdf",
-        "sha256": "9936abbe46e7fc7c3811601c2770d885e7df91ec98b301762b2be66447fb221b"
+        "sha256": "058b5f3777887b04d8d17e7bfc7de72e28131c9fc14291ba4fdbbac08b06ba47"
       }
     ]
   }

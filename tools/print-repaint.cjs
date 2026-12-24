@@ -29,7 +29,7 @@ td:first-child{font-weight:bold;width:20%}td:nth-child(2){width:27%}
 `;
 const tick=s=>'<div class="tick">'+s+'</div>';
 const shopping=shop.map(([title,...items])=>'<h2>'+title+'</h2>'+items.map(tick).join('')).join('');
-const safety='<div class="note"><b>Stop before disturbing suspect paint.</b> In the US, assume pre-1978 paint contains lead unless ruled out. If unsure, consult a certified lead-safe professional. Do not sand or scrape. Stop for moisture, mold, peeling paint, unsafe access or inadequate ventilation.</div>';
+const safety='<div class="note"><b>Stop before disturbing suspect paint.</b> In the US, assume pre-1978 paint contains lead unless ruled out. If unsure, consult a certified lead-safe professional. Do not sand, scrape or drill. Stop for moisture, mold, peeling paint, unsafe access or inadequate ventilation.</div>';
 const record=['Room and surface','Product, color, formula and sheen','Date and leftover paint location'].map(x=>'<div class="write">'+x+'</div>').join('');
 const checklist=[
  'Read the label and safety sheet. Arrange outdoor ventilation, eye protection, gloves and any additional protection the product requires. Keep children and pets out.',
@@ -44,8 +44,8 @@ const page=(title,content,compact=false)=>({title,content,compact});
 async function build(){
  const watch=await Promise.all(videos.map(async ([name,url])=>`<div class="watch"><img alt="Video QR" src="${await qr.toDataURL(url,{width:420,margin:4})}"><div><a href="${url}">${name} ↗</a><br>Scan or tap to watch Benjamin Moore Paints.<br><small>${url}</small></div></div>`));
  const guide=chapters.map(({title,parts,art:key,video},i)=>{
-  let body='<div class="banner">'+art(key)+'</div>';
-  for(const [j,[name,copy]] of parts.entries()){
+  let body='<div class="banner">'+art(key)+'</div>'+require('../public/skill-figures.js').render('repaint',i);
+  for(const [j,[name,copy]] of [...parts.entries()].sort(([a],[b])=>i===0?Number(b===1)-Number(a===1):0)){
    const block='<h2>'+name+'</h2><p>'+copy+'</p>';
    body+=i===0&&j===1?'<div class="note">'+block+'</div>':block;
    if(i===1&&j===0)body+='<table>'+finishes.map(f=>'<tr>'+f.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</table>';

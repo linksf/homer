@@ -75,13 +75,16 @@ const HomerSkills=(()=>{
   const top=()=>`<div class="sk-line">${button('‹ Skills','library')}<span>${title(skill)}</span></div>`;
   function outline(){
     return top()+`<h2 tabindex="-1">${title(skill)}</h2><p>${chapters.length} topics · ${checks.length} practice ${checks.length===1?'check':'checks'} · 5 final questions</p>
-    ${catalog[skill].review?'<p class="sk-alert">Professional review pending. Check the limits of this repair before starting.</p>':''}
+    <p class="sk-alert">Professional review pending. Check the safety limits and product instructions before starting.</p>
     <div class="sk-panel"><ol>${chapters.map(c=>'<li>'+c.title+'</li>').join('')}</ol>
     <p>Score at least 80% and answer all safety questions correctly. Retry as often as you like. You can return to your last step.</p>
     ${button(attempt.length===quiz.length?'View results':started?'Resume lesson':'Start lesson','start',true)}</div>${downloads}
     <details><summary>Sources and further reading</summary>${links(sources)}</details>`;
   }
   function study(c,index,review=false){
+    // Show the safety block before any hands-on instructions without changing saved chapter indices.
+    const parts=c.parts.map(([a,b],i)=>({a,b,warning:index===0&&i===1}));
+    if(index===0)parts.unshift(...parts.splice(1,1));
     const finish=finishes&&index===1?`<div class="sk-swatches">${finishes.map(([a,b,d])=>`<div><b>${a}</b> · ${b}<p>${d}</p></div>`).join('')}</div>`:'';
     const sample=finishes&&index===1?`<details><summary>Compare a sample room</summary>
       <h4>Rivera living room · Example</h4>
@@ -93,7 +96,8 @@ const HomerSkills=(()=>{
     const video=c.video===undefined?'':`<details><summary>Watch a demonstration</summary>${links([videos[c.video]])}<p>Benjamin Moore Paints · Opens YouTube. The illustrated steps above cover the technique offline.</p></details>`;
     return `<h2 tabindex="-1">${c.title}</h2>${c.art?'<div class="sk-art">'+paintArt(c.art)+'</div>':''}
       ${c.figure||''}
-      ${c.parts.map(([a,b],i)=>`<div class="sk-part ${index===0&&i===1?'sk-alert':''}"><h3>${a}</h3><p>${b}</p></div>${i===0?finish:''}`).join('')}
+      ${skillFigures.render(skill,index)}
+      ${parts.map(({a,b,warning},i)=>`<div class="sk-part ${warning?'sk-alert':''}"><h3>${a}</h3><p>${b}</p></div>${i===0?finish:''}`).join('')}
       ${catalog[skill].review&&index===1?repairDiagram(skill):''}${demo}
       ${skill==='caulk'&&index===1?button('Caulk calculator','caulk-calc'):''}
       ${finishes&&[2,3].includes(index)?button('Paint calculator','paint-calc'):''}${sample}${video}${needs}${index===0?'<details><summary>Safety sources</summary>'+links(sources.slice(0,2))+'</details>':''}

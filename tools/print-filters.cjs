@@ -18,7 +18,7 @@ const tick=s=>'<div class="tick">'+s+'</div>';
   const page=await b.newPage();
   const supplies='<h2>Gather first</h2>'+l.shop[0].slice(1).map(tick).join('');
   const link=l.sources.map(([label,url])=>'<a href="'+url+'">'+label+' ↗</a>').join(' · ');
-  const guide=l.chapters.map(({title,parts,figure},i)=>'<h2>'+(i+1)+' / '+title+'</h2>'+(figure||'')+parts.map(([h,t],n)=>i===0&&n===1?'<aside><h3>'+h+'</h3>'+t+'</aside>':'<h3>'+h+'</h3><p>'+t+'</p>').join('')+
+  const guide=l.chapters.map(({title,parts,figure},i)=>'<h2>'+(i+1)+' / '+title+'</h2>'+(figure||'')+require('../public/skill-figures.js').render(id,i)+(i===0?[parts[1],parts[0]]:parts).map(([h,t],n)=>i===0&&n===0?'<aside><h3>'+h+'</h3>'+t+'</aside>':'<h3>'+h+'</h3><p>'+t+'</p>').join('')+
     [supplies,'<aside><b>Check your understanding</b><p>'+l.quiz[2][1]+'</p>'+l.quiz[2][4]+'</aside>', '<aside><b>Keep a record</b><p>Item / area ____________________　 Date ___________</p>Next inspection ______________________________</aside><p>Reference · '+link+'</p>'][i]);
   const quick=[supplies+'<aside><b>Safety</b>　'+l.chapters[0].parts[1][1]+'</aside><h2>Work checklist</h2>'+l.chapters.flatMap(c=>c.parts).filter((_,i)=>i!==1).map(([h,t])=>tick(t)).join('')+'<p>'+link+'</p>'];
   for(const [type,pages] of [['guide',guide],['quick',quick]]){

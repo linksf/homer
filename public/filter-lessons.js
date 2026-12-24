@@ -13,7 +13,7 @@ const filterLessons = (() => {
       ['Broan-NuTone · Filter care','https://help.broan-nutone.com/en/range-hoods/How-often-should-I-clean-my-filters-79f5'],[
         ['Identify the filters',['Look up the model','Match the manual diagram to the hood. A grease filter catches cooking droplets. A recirculating hood may also have a charcoal filter for odors. Check each part separately.'],
         ['Make the area safe','Turn off the cooktop, fan and lights. Let everything cool. Disconnect hood power as directed in the manual. Stop if you cannot confirm shutdown or reach safely from the floor. Never stand on the stove.']],
-        ['Choose the care method',['Support the panel','Wear gloves for sharp edges. Photograph the orientation. Support the filter while releasing the latch as shown in the manual. Stop if it sticks. Leave the fan housing closed.'],
+        ['Choose the care method',['Support the panel','Wear gloves for sharp edges. Photograph the orientation. Support the filter while releasing the latch as shown in the manual. Stop if it sticks. Leave the fan housing closed. Keep cooking equipment off until filters are back in place.'],
         ['Wash or replace','For washable mesh, use the approved detergent and cleaning method. Use a dishwasher only if permitted. Dry fully on a towel. Replace disposable charcoal filters by part number. Never wash them.']],
         ['Refit and verify',['Check the latch','Match the photo, seat each dry filter in its slots and secure the latch. Check for gaps and loose edges before restoring power. If it will not lock, leave power off and get help.'],
         ['Listen and record','Restore power per the manual and run the fan briefly. Stop for rattling or weak airflow and request service. Record which filters you washed or replaced and the next check from the manual.']]
@@ -28,7 +28,7 @@ const filterLessons = (() => {
       ['Equipment manual','Compatible disposable filter','Bag for the old filter'],
       ['Carrier · Air filters','https://www.carrier.com/residential/en/ca/products/air-conditioners/air-conditioner-maintenance/how-to-change-air-conditioner-filters/'],[
         ['Identify the return',['Find the filter','Use the equipment manual to locate the return grille or user-accessible filter slot. This lesson covers disposable filters only. Confirm size, thickness and approved filtration rating before buying.'],
-        ['Stop before opening','Shut off the system and disconnect power as the manual directs. If you cannot confirm shutdown or reach the filter safely, stop and call an HVAC technician. Never open a service compartment or reach into a blower.']],
+        ['Stop before opening','Shut off the system and disconnect power as the manual directs. If you cannot confirm shutdown or reach the filter safely, stop and call an HVAC technician. Never enter a service compartment or reach into a blower. Stop if you see mold or damaged wiring.']],
         ['Match the airflow',['Check direction','Air moves from the room into the return and toward the blower. Check the equipment marking and manual. Photograph the old fit and orientation, but verify the direction independently.'],
         ['Replace the filter','Support the grille as directed. Slide the old filter out gently and bag it. Fit the new filter with its arrow pointing downstream toward the blower. Stop if it bends or leaves a gap. Never force it.']],
         ['Check the fit',['Close and test','Seat the filter fully. Secure the grille or cover before restoring power as directed. If the unit rattles, whistles or has weak airflow, turn it off and have the fit checked.'],
@@ -46,7 +46,7 @@ const filterLessons = (() => {
         ['Identify your cartridge',['Confirm compatibility','Use the full model number to find the approved filter and instructions. Cartridge locations, release mechanisms and water shutoff steps vary. This guide covers accessible cartridges only.'],
         ['Prepare for water','Follow the manual’s water and power isolation steps. Put a towel under the housing. Stop for a leaking fitting, damaged housing, unsafe access or unclear directions. Keep water away from electrical parts.']],
         ['Exchange the cartridge',['Release gently','Open the cover and follow the model’s release instructions. Catch any drips. Stop if the cartridge sticks. Do not pry or twist against resistance.'],
-        ['Check the seal','Remove protective caps as directed. Check that seals are intact and align the new cartridge with its guides. Seat it using the specified motion and close the cover.']],
+        ['Check the seal','Wash and dry your hands. Remove protective caps as directed. Check that seals are intact and align the new cartridge with its guides. Seat it using the specified motion and close the cover.']],
         ['Flush and inspect',['Check for leaks','Restore service as directed. Check the housing and nearby connections. If water leaks, stop use, isolate the supply if safe and arrange service.'],
         ['Flush before drinking','Dispense and discard the amount of water specified for the new filter to clear trapped air and loose carbon. Follow model instructions for ice. Check again for leaks. Reset the indicator and log the date.']]
       ],[
@@ -60,7 +60,7 @@ const filterLessons = (() => {
       ['Appliance manual','Soft brush','Towel and protective gloves'],
       ['Whirlpool · Cleaning filter baskets','https://www.whirlpool.com/blog/kitchen/dishwasher-not-cleaning.html'],[
         ['Check your model',['Locate the filter','Confirm that the manual describes a removable filter intended for user cleaning. Some models have a different system. Do not dismantle the pump or remove service panels.'],
-        ['Wait for safe access','Stop the cycle, isolate power according to the manual and let the interior cool. Wear protective gloves. Look for glass or sharp debris. Stop and seek service if you see shards or cannot access the filter safely. Never reach blindly into the sump.']],
+        ['Wait for safe access','Stop the cycle, isolate power according to the manual and let the interior cool. Wear protective gloves. Look for glass or sharp debris. Stop and seek service if you see shards or cannot access the filter safely. Never reach blindly into the sump. Leave the filter in place if drain chemicals may be present.']],
         ['Rinse the mesh',['Remove gently','Move the lower rack out of the way. Photograph the assembly and unlock it according to the manual. Lift the removable pieces carefully. Never force a stuck filter.'],
         ['Clear residue','Rinse under warm running water. Use a soft brush on deposits if allowed. Avoid abrasive pads and wire brushes. Replace torn mesh or cracked parts with approved replacements.']],
         ['Reseat and test',['Check the lock','Align each piece in the order shown in the manual. Check the lock marks and confirm a secure fit. Never run the machine with a missing, loose or damaged filter.'],

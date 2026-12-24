@@ -24,7 +24,7 @@ const repairLessons=(()=>{
    ['Safety glasses','Drop cloth','Self-adhesive drywall patch','Joint compound|tubs','Flexible taping knife','Sanding sponge','Drywall primer|cans','Matching paint|cans'],
    [
     ['Choose the repair','Check the edges','This method covers a small hole in dry, sound, paper-faced drywall. Measure across the widest damage. Use filler for a nail dent and a self-adhesive repair patch for a hole within its printed limit.',
-     'Stop before disturbing paint','In a US home built before 1978, have unknown coatings assessed for lead first. Stop for suspect asbestos, dampness, mold, loose board, exposed services or a fire-rated assembly. Get qualified help.'],
+     'Stop before disturbing paint','For US homes built before 1978 or of unknown age, assume lead until ruled out. Do not disturb suspect paint. Stop for suspect asbestos, dampness, mold, loose board, exposed services or a fire-rated assembly. Get qualified help.'],
     ['Prepare a sound border','Protect the area','Move furniture, cover the floor and wear eye protection. Follow the compound label for ventilation and dust protection. Keep children and pets away. Avoid cutting into the cavity.',
      'Check the fit','Remove only loose crumbs from the surface. Wipe the intact border and let it dry. Hold the patch over the hole with its backing on. Its adhesive needs solid wall on all sides.'],
     ['Bridge the hole','Seat the patch','Peel the backing. Center the patch and press outward along its edges to remove bubbles. If the edge lifts, stop and correct the dusty or damaged backing surface.',
@@ -43,12 +43,12 @@ const repairLessons=(()=>{
     [4,'Why prime a dry patch?','Even out absorption','Harden wet filler','Hold loose mesh','Primer reduces differences between compound and the old finish.']
    ]),
  studs:lesson('Find studs and hang heavy items','Carpentry and structural mounting',
-   [['Zircon · Detection limits','https://www.zircon.com/wp-content/uploads/2016/11/ss_e50_instructions.pdf'],['Home Depot · Heavy mirrors','https://www.homedepot.com/c/ah/how-to-hang-a-heavy-mirror/9ba683603be9fa5395fab9014dac338b'],lead],
+   [['Zircon · Detection limits','https://www.zircon.com/wp-content/uploads/2018/02/69336B-A100-Inst_Amzn.pdf#page=1'],['Home Depot · Heavy mirrors','https://www.homedepot.com/c/ah/how-to-hang-a-heavy-mirror/9ba683603be9fa5395fab9014dac338b'],lead],
    ['Zircon · Edge-finding demonstration','rzYkyBsYXA0'],
    ['Stud finder','Pencil','Painter’s tape|rolls','Level','Tape measure','Safety glasses','Rated mounting kit','Drill and specified bit'],
    [
     ['Match the load to the wall','Know the full weight','For a fixed framed item on drywall over wood studs, include the frame and all attachments. Check the item and mounting kit instructions for weight, fastener pattern, substrate and required supports.',
-     'Know when to get help','Use an installer for uncertain framing, unknown coatings, concealed services, overhead or moving loads, grab bars or anything that could injure someone if it falls. A stud finder cannot prove a wall is safe to drill.'],
+     'Know when to get help','Never drill into suspect lead paint or asbestos. Use an installer for uncertain framing, unknown coatings, concealed services, overhead or moving loads, grab bars or anything that could injure someone if it falls. A stud finder cannot prove a wall is safe to drill.'],
     ['Map both edges','Set up the detector','Read the scanner instructions. Check the battery and select the mode for your wall. For a typical edge finder, calibrate flat against a clear area and slide slowly sideways without lifting.',
      'Compare both passes','Mark the first edge on tape. Start beyond the suspected stud, recalibrate if required and scan back. Mark that edge too. The midpoint is a candidate center. Repeat above and below.'],
     ['Rule out hidden hazards','Look beyond a beep','Pipes, ducts and blocking can look like studs. Check both sides of the wall, service paths and available plans. An inconsistent pattern, electrical warning or nearby plumbing needs professional verification.',
@@ -74,7 +74,7 @@ const repairLessons=(()=>{
     ['Identify the problem','Try the handle first','Work on a light interior swing door with ordinary butt hinges. Operate the latch with the door open. If the bolt sticks even here, service the latch before adjusting the frame.',
      'Protect the opening','Keep another way out and keep hands clear of the hinge side. Stop for fire doors, heavy or glazed doors, cracked frames, sudden structural movement or a blocked escape route. Leave those to a professional.'],
     ['Read the gaps','Compare the reveal','The reveal is the gap around the slab. Close the door slowly without forcing it. A widening top gap toward the handle plus rubbing low on that side suggests sag.',
-     'Locate the contact','Put removable tape on the strike plate. Bring the latch lightly against it to see where it meets the opening. Note whether the mark sits high or low. Check for loose hinges before changing the strike.'],
+     'Locate the contact','If the finish is sound, put removable tape on the strike plate. Leave suspect paint undisturbed. Bring the latch lightly against it to see where it meets the opening. Note whether the mark sits high or low. Check for loose hinges before changing the strike.'],
     ['Stabilize the hinges','Support the door','Open the door just enough to reach the screws. Place a wedge under its free edge to support the weight without forcing it up. Keep the hinges attached and fingers out of the gap.',
      'Tighten by hand','Start at the top hinge. Use a matching driver to snug loose screws on the frame and slab until the leaf sits flush. Check the others. Stop at stripped holes, split wood or a bent leaf.'],
     ['Check the latch position','Test one change','Remove the wedge. Swing slowly and compare the reveal to your first observation. Repeat the tape check. If the door swings freely and catches cleanly, leave the strike in place.',
@@ -96,7 +96,7 @@ const repairLessons=(()=>{
    ['Door wedge','Tape measure','Hand screwdriver','Compatible knob or privacy lock set','Parts tray','Privacy release tool'],
    [
     ['Choose the function','Match how the room is used','This swap covers existing bored interior doors. Passage knobs always turn. Privacy locks suit bedrooms and baths and include an outside emergency release. Check which side locks before installing.',
-     'Preserve a way out','Keep the door wedged open. Never fit hardware that traps an occupant. Get professional advice for fire doors, exterior security, required exits, powered locks, unusual mortise cases or any changes to the holes.'],
+     'Preserve a way out','Keep the door wedged open. Stop if removal could disturb suspect paint. Never fit hardware that traps an occupant. Get professional advice for fire doors, exterior security, required exits, powered locks, unusual mortise cases or any changes to the holes.'],
     ['Measure before buying','Find the backset','Measure from the edge of the door to the center of the large face hole. Common US backsets are 2⅜ and 2¾ inches. Confirm yours on the new kit and set the adjustable latch as directed.',
      'Check the other dimensions','Compare slab thickness, face and edge bore sizes, latch faceplate shape and strike location with the kit template. Photograph the old arrangement. Stop if the kit calls for cutting.'],
     ['Remove the old set','Support both halves','With the door secured open, support the outer knob and remove the interior mounting screws. For concealed screws, use the maker’s release instructions. Keep all parts together.',
@@ -120,7 +120,7 @@ const repairLessons=(()=>{
    ['Compatible bathroom silicone|tubes','Caulk gun','Plastic scraper','Painter’s tape|rolls','Lint-free cloths|packs','Tooling paddle','Safety glasses','Protective gloves|pairs'],
    [
     ['Inspect the seam','Choose the right joint','Look at the flexible joint where a bathtub meets the surround. Small gaps and peeling edges can admit water. Identify intentional drainage gaps and weep holes from the installation instructions. Keep them open.',
-     'Check behind the failure','Stop for a soft wall, active leak, loose tile, extensive mold or a tub that shifts. Ask a professional to assess the underlying damage. Ventilate and use the eye and hand protection specified on the product. Never mix cleaners.'],
+     'Check behind the failure','Stop for soft walls, leaks, loose tile, mold, suspect old caulk or movement. Ask a professional to assess the underlying damage. Ventilate and use the eye and hand protection specified on the product. Never mix cleaners.'],
     ['Match the sealant','Read the tube','Choose a bathroom sealant rated for both surfaces and repeated water exposure. Confirm adhesion to acrylic, stone or other sensitive finishes. Check the use-by date, allowed joint range and time before water contact.',
      'Estimate the run','Measure each seam and add the lengths. Use the label coverage for your planned bead size in the caulk calculator. A wider bead uses more material. Ask the maker about backing for deep joints.'],
     ['Make a clean bond','Lift old sealant','Start at a loose end, lift with a plastic scraper and pull along the seam. Keep the tool shallow to protect the finish and waterproof layer. Remove remaining film with a surface-approved product.',
@@ -139,12 +139,12 @@ const repairLessons=(()=>{
     [4,'When can water touch the new seal?','After the specified water-ready interval','When it looks glossy','As soon as tape is off','Use the product’s timing for the actual conditions.']
    ]),
  drain:lesson('Unclog a drain','Plumbing',
-   [['Poison Control · Drain cleaners','https://www.poison.org/articles/whats-in-drain-cleaner'],['Home Depot · Sink plunging','https://www.homedepot.com/c/ah/how-to-clear-sink-drains-with-a-plunger/9ba683603be9fa5395fab908566771c']],
+   [['Poison Control · First aid','https://www.poison.org/first-aid-for-poisonings'],['Poison Control · Drain cleaners','https://www.poison.org/articles/whats-in-drain-cleaner'],['Home Depot · Sink plunging','https://www.homedepot.com/c/ah/how-to-clear-sink-drains-with-a-plunger/9ba683603be9fa5395fab908566771c']],
    ['Ask This Old House · Mechanical drain clearing','LpDLynrXln8'],
    ['Splash goggles','Protective gloves|pairs','Shallow basin','Towels|packs','Plastic hair removal tool','Flat cup sink plunger','Drain screen'],
    [
     ['Check the scope','Choose a single bathroom sink','Ask whether other fixtures drain normally. One slow basin often points to hair or soap near the stopper. Multiple slow fixtures, sewage, gurgling elsewhere or water rising in another drain need a plumber. Stop using water.',
-     'Rule out chemicals','Ask everyone whether drain cleaner was used. If chemicals may remain, stop. Never plunge, add another product or open the trap. Warn a plumber about the product. For exposure, contact local poison control immediately.'],
+     'Rule out chemicals','Ask everyone whether drain cleaner was used. If chemicals may remain, stop. Never plunge, add another product or open the trap. Warn a plumber about the product. For splashes, rinse immediately with running water (eyes 15–20 min, skin at least 15 min). Call Poison Control (US 1-800-222-1222). For breathing trouble call emergency services now.'],
     ['Prepare the basin','Check underneath','For a chemical-free sink, put on splash goggles and gloves. Look for corroded fittings, leaks or a loose trap. Do not plunge damaged plumbing. Place a shallow basin and towels below to reveal any drips.',
      'Expose the opening','Remove excess standing water carefully. Lift only a stopper designed to come out by hand. If a linkage holds it, follow the fixture instructions or leave it in place. Photograph how the parts sit.'],
     ['Clear visible hair','Lift rather than push','Pull loose hair from the stopper. On compatible drains, insert a flexible plastic hair tool gently near the opening and withdraw slowly. Wipe debris into the trash. Stop at resistance and keep the tool intact.',
@@ -167,7 +167,7 @@ const repairLessons=(()=>{
    ['Moen 1225 · Single-handle faucet example','OJIse2Hql2A'],
    ['Exact replacement cartridge','Matching retaining clip','Correct hand screwdriver','Approved cartridge tool','Parts tray','Safety glasses','Towel','Drain cover'],
    [
-    ['Trace the drip','Find the first wet spot','Dry the faucet and cabinet. With the handle off, distinguish a few residual drops from a persistent spout drip. This example covers a confirmed clip-retained single-handle cartridge. A leaking supply line or base needs a different repair.',
+    ['Trace the drip','Find the first wet spot','Stay clear of water near electricity. If safe, dry the faucet and cabinet. With the tap closed, distinguish a few residual drops from a persistent spout drip. This example covers a confirmed clip-retained single-handle cartridge. A leaking supply line or base needs a different repair.',
      'Confirm you can isolate it','Locate both supply stops and the main shutoff. Stop for severe corrosion, active cabinet leaks, stuck valves or water near electricity. Call a plumber if you cannot isolate both supplies safely. Let hot parts cool.'],
     ['Identify the exact parts','Find the model','Use the supply tag, receipt or manufacturer identification guide. Confirm the cartridge number, replacement retainer, handle removal method and installation drawing. Similar-looking cartridges may seal differently.',
      'Prepare the workspace','Keep the model instructions beside you. Cover the drain, lay out a towel for parts and wear eye protection. Photograph handle position and label hot and cold orientation before removal.'],
@@ -175,7 +175,7 @@ const repairLessons=(()=>{
      'Expose the retainer','Only with zero flow, follow the diagram to remove the handle fastener, handle and trim. Place parts in order. Confirm the exposed clip and stem match the instructions before proceeding.'],
     ['Replace the cartridge','Remove in sequence','Note the stem orientation. On the matching model, remove the retaining clip as directed. Use the specified tool to release and withdraw the cartridge. Stop if the valve body moves or a part is stuck. Protect the bore from scratches.',
      'Seat and secure','Inspect the bore, remove loose debris as directed and install the exact replacement in the prescribed orientation. Seat the retainer fully in its groove. Never restore water if the clip will not seat. Refit the trim and handle.'],
-    ['Restore water gradually','Watch the connections','With the handle off and retainer verified, reopen the supplies slowly. Watch the faucet and cabinet for leaks. Follow the model’s flushing directions. Operate the handle cautiously from cold toward warm and check that direction is correct.',
+    ['Restore water gradually','Watch the connections','With the handle reinstalled in the closed position and clip fully seated, reopen both supplies slowly. Watch the faucet and cabinet for leaks. Follow the model’s flushing directions. Operate the handle cautiously from cold toward warm and check that direction is correct.',
      'Check again','Turn the faucet off, dry the spout and check for a persistent drip. Recheck below after use. Shut off supplies and get help for leaks, reversed temperatures or a loose handle assembly. Save the part number.']
    ],[
     [0,'A supply stop will not turn. What now?','Leave the faucet assembled and call a plumber','Force it with pliers','Remove the cartridge first','A failed shutoff can cause uncontrolled flow.'],
@@ -192,9 +192,9 @@ const repairLessons=(()=>{
    ['Compatible flapper and chain','Protective gloves|pairs','Towel','Soft cloth','Flashlight','Tape measure'],
    [
     ['Identify the tank','Listen to the pattern','A brief refill every few minutes can mean water is escaping into the bowl. A steady flow may mean the water level is too high. This lesson covers a conventional gravity tank with a hinged rubber flapper.',
-     'Handle porcelain carefully','Use dry hands to lift the lid and lay it flat on a padded surface. Stop for cracked porcelain, floor leaks, a sealed pressure vessel, powered equipment or a shutoff that sticks or leaks. Call a plumber.'],
+     'Handle porcelain carefully','Stop for cracks, leaks, pressure-assisted or powered units, or a faulty shutoff. Call a plumber. For a gravity tank only, lift the lid with dry hands and lay it flat on padding.'],
     ['Watch one refill','Follow the water','Flush once and watch the chain lift the flapper from its seat. The flapper should fall closed, the float should rise and the fill valve should shut at the marked line below the open overflow tube.',
-     'Separate the causes','If water spills into the overflow, look for a trapped float. If unobstructed, use the valve maker’s adjustment to reach the tank mark. If flow persists, close the supply and arrange fill-valve service. Never block the overflow.'],
+     'Separate the causes','If water spills into the overflow, look for a trapped float. If unobstructed, follow the valve maker’s shutoff and adjustment steps to reach the tank mark. If flow persists, close the supply and arrange fill-valve service. Never block the overflow.'],
     ['Check the seal','Inspect the chain','If water stays below the overflow but refills recur, check whether the handle returns freely. A tight chain can hold the flapper up. Excess chain can slip under it. Note the correct lever hole and current length.',
      'Drain before handling parts','Close the supply gently, flush and verify the tank does not refill. Stop if water continues. Wear gloves. Wipe the seat with a soft cloth and check for grit, warping, hard rubber or damage to the seat.'],
     ['Fit a matching flapper','Check compatibility','Use the tank model and flush-valve opening size to choose the part. Match any flush-volume setting to the instructions. For a tower or canister, use the model-specific seal procedure instead.',

@@ -1,6 +1,6 @@
-const CACHE = 'homer-shell-v57-skills';
+const CACHE = 'homer-shell-v58-skills';
 const shell = [
-  '/field-lessons.js',
+  '/skill-figures.js', '/field-lessons.js',
   ...'alarms shutoffs dryer hoses weatherstrip aerator showerhead sinkleak seat hinges screen washer sprayarms fridgeseal purifier bathfan descale drafts gutters spigot sprinklers trim rain'.split(' ').flatMap(id=>['/'+id+'-guide.pdf','/'+id+'-quick.pdf']),
   '/hood-guide.pdf', '/hood-quick.pdf',
   '/repairs.js', '/diagrams.js', '/patch-guide.pdf', '/patch-quick.pdf', '/studs-guide.pdf', '/studs-quick.pdf', '/door-guide.pdf', '/door-quick.pdf', '/knob-guide.pdf', '/knob-quick.pdf', '/caulk-guide.pdf', '/caulk-quick.pdf', '/drain-guide.pdf', '/drain-quick.pdf', '/faucet-guide.pdf', '/faucet-quick.pdf', '/toilet-guide.pdf', '/toilet-quick.pdf',

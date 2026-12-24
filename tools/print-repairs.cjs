@@ -24,7 +24,7 @@ figcaption{display:flex;gap:12px;justify-content:space-around;font-size:10.5pt;m
 .line img{width:106px;height:106px}
 a{color:#14584d}small{font-size:10.5pt}
 .question{border-top:1px solid #becbc6;padding:10px 0}.question p{margin-bottom:0}
-.quick{font-size:11.5pt}.quick h2{margin:15px 0 8px}.quick .tick{margin-bottom:9px}
+.guide svg[aria-label]{max-width:345px!important}.quick{font-size:11.5pt}.quick h2{margin:15px 0 8px}.quick .tick{margin-bottom:9px}
 .quick .grid{gap:1px 12px;font-size:11pt}.quick h1{margin:18px 0 12px}
 `;
 const tick=t=>'<div class="tick">'+t+'</div>';
@@ -36,7 +36,7 @@ const tick=t=>'<div class="tick">'+t+'</div>';
    const {chapters:c,checks,quiz}=l;
    const [name,url]=l.videos[0];
    const supplies='<h2>Tools and supplies</h2><div class="grid">'+l.shop[0].slice(1).map(tick).join('')+'</div>';
-   const topic=i=>'<h2>0'+(i+1)+'　'+c[i].title+'</h2>'+c[i].parts.map(([a,t],j)=>i===0&&j===1?'<aside class="warn"><h3>'+a+'</h3>'+t+'</aside>':'<h3>'+a+'</h3><p>'+t+'</p>').join('');
+   const topic=i=>'<h2>0'+(i+1)+'　'+c[i].title+'</h2>'+require('../public/skill-figures.js').render(id,i)+(i===0?[...c[i].parts].reverse():c[i].parts).map(([a,t],j)=>i===0&&j===0?'<aside class="warn"><h3>'+a+'</h3>'+t+'</aside>':'<h3>'+a+'</h3><p>'+t+'</p>').join('');
    const checkpoint=q=>'<aside><h3>'+q[1]+'</h3><b>'+q[2][q[3]]+'.</b> '+q[4]+'</aside>';
    const demo='<aside class="line"><div><h3>Watch the technique</h3><a href="'+url+'">'+name+'</a><p>Scan or tap to open YouTube. Follow the written steps for the repair covered here.</p></div><img alt="Video QR" src="'+await qr.toDataURL(url,{width:330,margin:4})+'"></aside>';
    const [first,second,...steps]=require('../curriculum/checklists.cjs')[id];
