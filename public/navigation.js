@@ -181,7 +181,10 @@ function syncNavigation(focus = false, {continueRoomEdit = false} = {}) {
   get('skills').hidden=key!=='skills';
   if(key==='skills'){
     HomerSkills.open(ready,focus);
-    requestAnimationFrame(()=>startFeatureTour('skills'));
+    // A direct Skills link can render before the deferred tour script runs.
+    const offerTour=()=>requestAnimationFrame(()=>startFeatureTour('skills'));
+    if(typeof startFeatureTour==='function')offerTour();
+    else document.addEventListener('DOMContentLoaded',offerTour,{once:true});
   }
   else if(typeof HomerSkills!=='undefined')HomerSkills.leave();
   get('my-day').hidden=key!=='overview'||(!state.home&&!householdDue().length);

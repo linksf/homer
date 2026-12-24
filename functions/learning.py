@@ -6,8 +6,10 @@ from firebase_admin import firestore
 from households import allow, check, key, read
 
 # (number of lesson screens before the final, safety checkpoint offsets)
-LESSONS = {"repaint": (13, [1, 2]), "air": (4, [1]), "water": (4, [1]), "dishwasher": (4, [1])}
+LESSONS = {"repaint": (13, [1, 2]), "hood": (4, [1]), "air": (4, [1]), "water": (4, [1]), "dishwasher": (4, [1])}
 
+
+LESSONS.update(dict.fromkeys("alarms shutoffs dryer hoses weatherstrip aerator showerhead sinkleak seat hinges screen washer sprayarms fridgeseal purifier bathfan descale drafts gutters spigot sprinklers trim rain".split(), (4, [1])))
 
 # Five topics with required safety checks after the first and third.
 LESSONS.update(dict.fromkeys(("patch", "studs", "door", "knob", "caulk", "drain", "faucet", "toilet"), (7, [1, 4])))

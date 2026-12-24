@@ -531,5 +531,873 @@
         "sha256": "15c9c461f0e9e6a0e44fd36aa01dc6bab14d1e07a654ce23499318db97a0b001"
       }
     ]
+  },
+  {
+    "id": "hood",
+    "title": "Clean or replace a range hood filter",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Kitchen ventilation",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Broan-NuTone · Filter care",
+        "https://help.broan-nutone.com/en/range-hoods/How-often-should-I-clean-my-filters-79f5"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "hood-guide.pdf",
+        "sha256": "0a888497460b7311934868be3bc6c9081f290c0a1e0dcc0e3168944269d94598"
+      },
+      {
+        "file": "hood-quick.pdf",
+        "sha256": "beda0f528c78b4743664752b2a04f858d75dc782460f06d6d5b825216c2a9733"
+      }
+    ]
+  },
+  {
+    "id": "alarms",
+    "title": "Test smoke and carbon monoxide alarms",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Fire and CO safety",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "CPSC · Carbon monoxide alarms",
+        "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers?language=en"
+      ],
+      [
+        "USFA · Smoke alarms",
+        "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "alarms-guide.pdf",
+        "sha256": "4cfa650bce1ac55aaaa890b1b469113aa578742a71537f7e5b25143986e26d26"
+      },
+      {
+        "file": "alarms-quick.pdf",
+        "sha256": "a54a2c3097ecb14d85eb80e19d1a52ecfda7cf331a15b159bb851d8630655b65"
+      }
+    ]
+  },
+  {
+    "id": "shutoffs",
+    "title": "Locate and label water shutoffs",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Portland Water Bureau · Shutoff location",
+        "https://www.portland.gov/water/prepare-winter"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "shutoffs-guide.pdf",
+        "sha256": "26b091d79ed2a1a0d36a3594eba3cc6bf9d0dc0d23d70ae2be597914dac0e1ed"
+      },
+      {
+        "file": "shutoffs-quick.pdf",
+        "sha256": "b77cdfc0b5901da27bd97a3be93b89f83834bb6684ba9ebc18778a98f3961893"
+      }
+    ]
+  },
+  {
+    "id": "dryer",
+    "title": "Inspect a dryer lint screen and exhaust",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Dryer fire safety",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "USFA · Dryer fire safety",
+        "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf#page=1"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "dryer-guide.pdf",
+        "sha256": "bf4468a13c6fc2f8278251f729c8605a529f06d14028a5e45c071e0a11b46466"
+      },
+      {
+        "file": "dryer-quick.pdf",
+        "sha256": "e667746621e557615dc1a9d2813f0328035e10e3dc2cd03107ca56a64dc9d5f4"
+      }
+    ]
+  },
+  {
+    "id": "hoses",
+    "title": "Inspect washing machine hoses",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Appliance service and plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "State Farm · Washer maintenance",
+        "https://www.statefarm.com/simple-insights/residence/steps-for-maintaining-your-washing-machine"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "hoses-guide.pdf",
+        "sha256": "ab63353dbfa2a522aa559fe73fd4ce1d1393c3a2cbe07f526ec48bda24e4cf75"
+      },
+      {
+        "file": "hoses-quick.pdf",
+        "sha256": "0e6a7c5f0046d2b41978e9f5973560581cc32f4e7d29895a7fdb7d410762778e"
+      }
+    ]
+  },
+  {
+    "id": "weatherstrip",
+    "title": "Replace door weatherstripping",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Door hardware and egress",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "DOE · Door weatherstripping",
+        "https://www.energy.gov/sites/default/files/2024-07/11-1_install-weatherstripping-on-exterior-door.pdf#page=1"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "weatherstrip-guide.pdf",
+        "sha256": "0627985ff2bc45d8bc5a4837c3841568547d2e32d40df20c51e9f4d666420897"
+      },
+      {
+        "file": "weatherstrip-quick.pdf",
+        "sha256": "4113c38b76a3638fd6cfb823cc86d1fb8c96f00ad4b531838404d49bad378809"
+      }
+    ]
+  },
+  {
+    "id": "aerator",
+    "title": "Clean a faucet aerator",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Moen · Aerator cleaning",
+        "https://solutions.moen.com/Article_Library/Faucet_Aerator_Cleaning"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "aerator-guide.pdf",
+        "sha256": "9df6b7bdad32f6e96a471c52445407482565a22dee440cc78c30a168055b1aea"
+      },
+      {
+        "file": "aerator-quick.pdf",
+        "sha256": "4db4bf0596ec5df032a7027a1098b73167db507b263f76085d98914fa018ff29"
+      }
+    ]
+  },
+  {
+    "id": "showerhead",
+    "title": "Replace a showerhead",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Delta · Showerhead replacement",
+        "https://www.deltafaucet.com/il/home-improvement-101/how-replace-shower-head"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "showerhead-guide.pdf",
+        "sha256": "d529e0a09fd15d5213461208d8bd7cd28304dcd8dce1cb11b676e7b5daada2ed"
+      },
+      {
+        "file": "showerhead-quick.pdf",
+        "sha256": "a674eef87c42d22d603f311dc1e7501567184d54b303f8f92028360a7cdf1e22"
+      }
+    ]
+  },
+  {
+    "id": "sinkleak",
+    "title": "Trace a leak under a sink",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "EPA · Leak detection",
+        "https://www.epa.gov/sites/default/files/2017-02/documents/ws-ourwater-detect-and-chase-down-leaks-checklist.pdf"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "sinkleak-guide.pdf",
+        "sha256": "17f13b9e7cbd0e6174a6ceb4221b0db98720c1236eea5e37964bfdf5c9e61bee"
+      },
+      {
+        "file": "sinkleak-quick.pdf",
+        "sha256": "2c1efd857063155cf14ca4a4ae6d40b6fbab83fcc2718707055399032a2af5b8"
+      }
+    ]
+  },
+  {
+    "id": "seat",
+    "title": "Replace a toilet seat",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Kohler · Standard seat installation",
+        "https://assist.kohler.com/en/toilets-and-seats/Install-a-Standard-Toilet-Seat"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "seat-guide.pdf",
+        "sha256": "ec23ad3008c342162269a180d70dd798607de237832449604197d8b60e4bd5dc"
+      },
+      {
+        "file": "seat-quick.pdf",
+        "sha256": "a37116ea1b6edba099c97b0a3ccf28ed03545252acd9fed6d959569feec6e0b0"
+      }
+    ]
+  },
+  {
+    "id": "hinges",
+    "title": "Adjust concealed cabinet hinges",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Cabinet hardware",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Blum · Hinge adjustments",
+        "https://d2.blum.com/services/BEC003/concealedhinges_ep_dok_bus_%24sen-us_%24aof_%24v17.pdf#page=10"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "hinges-guide.pdf",
+        "sha256": "859dc00ff41b951f280620f10f80232d2ceeb066cd32177e593a1c8c3d03baca"
+      },
+      {
+        "file": "hinges-quick.pdf",
+        "sha256": "36c7d2ffa620a70dd625f1e17defc308d03baebbceafd5bcb009757078485819"
+      }
+    ]
+  },
+  {
+    "id": "screen",
+    "title": "Repair a torn window screen",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Window safety",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Phifer · Screen installation",
+        "https://www.phifer.com/screening/diy/installation/"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "screen-guide.pdf",
+        "sha256": "8d4ab157d9a259d53e0abec7c827a7c5091a485e834ae10ebb99f26db7e4ffa9"
+      },
+      {
+        "file": "screen-quick.pdf",
+        "sha256": "8aa54fa105090bee06f15cfef6cf25ac504708010b76dcb2bfb5a6397c8b6fb7"
+      }
+    ]
+  },
+  {
+    "id": "washer",
+    "title": "Clean a front-load washer gasket and dispenser",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Appliance service",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "LG · Washing machine care",
+        "https://www.lg.com/za/lg-story/helpful-tips/how-to-clean-washing-machine/"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "washer-guide.pdf",
+        "sha256": "ca2136e7ef327651680af3705f62aa6d87d0d8f3dfde04f6ff72d608598b8956"
+      },
+      {
+        "file": "washer-quick.pdf",
+        "sha256": "762d4431ec8c39e6247d3a9d1b259f456a489277f5639fc323498cd922345aec"
+      }
+    ]
+  },
+  {
+    "id": "sprayarms",
+    "title": "Clean dishwasher spray arms",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Appliance service",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Bosch · Spray arm care",
+        "https://www.bosch-home.com/us/en/c/spotlight/blt6555927d0a0b6695/how-to-clean-dishwasher-spray-arms"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "sprayarms-guide.pdf",
+        "sha256": "b0d52d2c158916af067ee29b21e2b5ec0d8126b5822e633ec297144e3dbd6871"
+      },
+      {
+        "file": "sprayarms-quick.pdf",
+        "sha256": "2feb6dc70346a47c92c449e606f7034e9327a6e4aa1c28f13c9b82fef2870072"
+      }
+    ]
+  },
+  {
+    "id": "fridgeseal",
+    "title": "Check refrigerator door seals",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Refrigeration",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Whirlpool · Door seal checks",
+        "https://producthelp.whirlpool.com/Refrigeration/Undercounter_Refrigeration/Undercounter_Refrigerator/Door_Concerns/Doors_are_Not_Sealing_Properly_-_Undercounter_Refrigerator"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "fridgeseal-guide.pdf",
+        "sha256": "8aa8775d14d562f47005f3e2a623e407984f3bd12eb6e38a7cad4ea327c0ced5"
+      },
+      {
+        "file": "fridgeseal-quick.pdf",
+        "sha256": "11aff7101b8b8b1e4b463f64c9df992f52a967fe9c0ef27703cf9d7f0586d2f3"
+      }
+    ]
+  },
+  {
+    "id": "purifier",
+    "title": "Maintain a room air purifier",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Indoor air quality",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "EPA · Air cleaners in the home",
+        "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "purifier-guide.pdf",
+        "sha256": "24bcebf92d64eadf0f3f6a53cdc1960c313b326e55c3fc8134503291737991f8"
+      },
+      {
+        "file": "purifier-quick.pdf",
+        "sha256": "78c15f4cb0c8b6dd2421c26f7067b3159e81b805c4139fcf791933416992e611"
+      }
+    ]
+  },
+  {
+    "id": "bathfan",
+    "title": "Clean a bathroom exhaust fan cover",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Electrical safety and ventilation",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Broan-NuTone · Fan maintenance",
+        "https://www.broan-nutone.com/getmedia/5de83f3d-e96a-4f2b-b52c-717e5f9009fc/Installation-Guide-670-671-688-689.pdf?ext=.pdf#page=1"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "bathfan-guide.pdf",
+        "sha256": "e63c3def6930a03bde2789dc2c27e17c2ab83a47ccddc5c82ef51cf3e1d9316a"
+      },
+      {
+        "file": "bathfan-quick.pdf",
+        "sha256": "4fbc8da7630c965e54735dfa8dc3df8f81cf9050371dd65f6c3766914a633d54"
+      }
+    ]
+  },
+  {
+    "id": "descale",
+    "title": "Descale a coffee maker",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Appliance service",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "Nespresso · Descaling guidance",
+        "https://www.nespresso.com/uk/en/articles/descale-nespresso-machine"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "descale-guide.pdf",
+        "sha256": "3106e4e5aaf10f29d1985d17853daa1b4ad023a74e8185d4f5ea1637a77a32ca"
+      },
+      {
+        "file": "descale-quick.pdf",
+        "sha256": "ce376d992839eb6dc9111b7675b91563806ea2c5480b55f3a8b92a96bf65a939"
+      }
+    ]
+  },
+  {
+    "id": "drafts",
+    "title": "Find and seal window drafts",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Building envelope and egress",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "DOE · Air sealing guide",
+        "https://www.energy.gov/sites/prod/files/2013/11/f5/ba_airsealing_report.pdf#page=36"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "drafts-guide.pdf",
+        "sha256": "3504a29447d59e1f44d5826c261d8069ccf1ace6eb39ebf89993c8baed6127a5"
+      },
+      {
+        "file": "drafts-quick.pdf",
+        "sha256": "83b87b70262ec52e8f1f5950ef8b919fb550d7a42c85769aa72a5c15fc447f04"
+      }
+    ]
+  },
+  {
+    "id": "gutters",
+    "title": "Inspect gutters and downspouts from the ground",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Stormwater drainage",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "DOE · Foundation drainage",
+        "https://bsesc.energy.gov/energy-basics/foundation-drain-gutters-downspouts"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "gutters-guide.pdf",
+        "sha256": "43573de0d0386ce213ebe5f1c77345fdcb9e679efd7e22bfa344af6cea26eacf"
+      },
+      {
+        "file": "gutters-quick.pdf",
+        "sha256": "fc69e0e76e0db29360702b01e75c0f74cbc9f4ec0b6dfd3a2606f7f5b1a35070"
+      }
+    ]
+  },
+  {
+    "id": "spigot",
+    "title": "Check outdoor faucets and hose connections",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Plumbing",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "EPA · Outdoor leaks",
+        "https://www.epa.gov/watersense/fix-leak-week"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "spigot-guide.pdf",
+        "sha256": "1369c1dc99cb4e2f9b10313ffd8dcb1340fd7dbd368f9b4ca16b36a17c0e49d3"
+      },
+      {
+        "file": "spigot-quick.pdf",
+        "sha256": "31b5beff6048453fdc0c9dffa7ecc9bb8d583c943f0512bb9e5715977af7cbf7"
+      }
+    ]
+  },
+  {
+    "id": "sprinklers",
+    "title": "Check sprinkler coverage",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Landscape irrigation",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "EPA · Sprinkler spruce-up",
+        "https://www.epa.gov/watersense/sprinkler-spruce-up"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "sprinklers-guide.pdf",
+        "sha256": "e34e1620b41c2deffe2f6912c0ed2ccd71454ada080f04beccf6109b5890b6ad"
+      },
+      {
+        "file": "sprinklers-quick.pdf",
+        "sha256": "ea49859512687f2c3d4964fcfdaa016358edf9396c835bed4ad603bb049edfbb"
+      }
+    ]
+  },
+  {
+    "id": "trim",
+    "title": "Inspect exterior paint and trim",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Lead safety and exterior finishes",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "EPA · Lead exposure prevention",
+        "https://www.epa.gov/lead/reduce-risk-lead-exposure-home"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "trim-guide.pdf",
+        "sha256": "a67bd189a5648519c72819ab14ade31a6cd8415e2b18e7295c26249229d1e64d"
+      },
+      {
+        "file": "trim-quick.pdf",
+        "sha256": "c8cb2aa3769b2c69fcd2c2cfb8c87bfef8e95a2503c7ff6d625096ea214a2d7c"
+      }
+    ]
+  },
+  {
+    "id": "rain",
+    "title": "Trace moisture after rain",
+    "version": 1,
+    "ownerRole": "Homer Skills editorial team",
+    "assignedPerson": null,
+    "technicalCheck": "2026-12-24",
+    "editorialReviewDate": null,
+    "requiredExpertise": "Moisture and mold remediation",
+    "approvals": {
+      "interactive": null,
+      "externalMedia": null,
+      "guide": null,
+      "quick": null
+    },
+    "publication": "Hold for review",
+    "sources": [
+      [
+        "EPA · Moisture and mold",
+        "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"
+      ]
+    ],
+    "videos": [],
+    "media": "Homer instructional material and external links only",
+    "accessibility": "Written instructions, labeled safety feedback and printable text. Check external captions before publication.",
+    "files": [
+      {
+        "file": "rain-guide.pdf",
+        "sha256": "035899e1b1f27f509b4a9328912145b3733b011a123686a5a8feefe4996bf684"
+      },
+      {
+        "file": "rain-quick.pdf",
+        "sha256": "9936abbe46e7fc7c3811601c2770d885e7df91ec98b301762b2be66447fb221b"
+      }
+    ]
   }
 ]

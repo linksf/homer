@@ -12,6 +12,9 @@ const SkillTerms=(()=>{
       }
     }
   }
+  const field=typeof module!=='undefined' ? require('./field-lessons.js') :
+    (typeof fieldLessons==='undefined'?{}:fieldLessons);
+  for(const [id,lesson] of Object.entries(field))define(id,lesson.terms);
   define('*',{
     'compatible|compatibility':'A part or product is compatible when it works with the exact model or material you have.',
     'residue':'A thin layer of material left behind after cleaning or removing something.',
@@ -243,6 +246,15 @@ const SkillTerms=(()=>{
     'carbon':'A material inside many water filters that traps some impurities. Tiny dark particles can come loose.',
     'indicator':'The light or message that reminds you to change the filter.',
     'dispense':'Let water flow from the refrigerator into a container.'
+  });
+  define('hood',{
+    'grease filter':'A panel that captures airborne cooking oils.',
+    'recirculating hood':'A hood that filters air and returns it to the kitchen.',
+    'charcoal filter':'An odor filter containing activated carbon.',
+    'orientation':'Which side faces out and which edge goes in first.',
+    'latch':'A catch that holds the panel in place.',
+    'mesh':'A fine grid of interwoven strands.',
+    'fan housing':'The casing around the moving fan.'
   });
   define('dishwasher',{
     'sump':'The low area under the filter where water collects before the pump moves it.',

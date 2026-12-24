@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
      colorScheme:mobile?'light':'dark',offline:mobile,reducedMotion:'reduce'});
    await require('./tour-helper.cjs')(p);
    p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message));
-   await p.goto(mobile?'file://'+path.resolve('../Homer-Skills-Plan/Homer-Skills.html'):'http://127.0.0.1:5202/#skills');
+   await p.goto(mobile?'file://'+path.resolve('../Homer-Skills-Plan/Homer-Skills-36.html'):'http://127.0.0.1:5202/#skills');
    const sk=p.locator('#skills'),tip=p.locator('.sk-definition');
    const act=id=>sk.locator('[data-skill="'+id+'"]').first().click();
    const term=name=>sk.locator('.sk-term').filter({hasText:name}).first();
@@ -57,7 +57,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
      }
      return counts;
    });
-   assert.equal(Object.keys(coverage).length,12);
+   assert.equal(Object.keys(coverage).length,36);
    assert(Object.values(coverage).every(n=>n>=5));
    console.log(coverage);
    console.log(mobile?'Offline touch':'Desktop hover and keyboard','passed');

@@ -7,7 +7,23 @@ const filterLessons = (() => {
       checks:[[0,questions[0][1],questions[0][2],questions[0][3],questions[0][4],true]],
       quiz:questions};
   }
-  return {
+  const lessons={
+    hood:lesson('Clean or replace a range hood filter','Identify each filter, choose the right care method and check the fit before restarting.',
+      ['Model instructions and a phone for photos','Towel and protective gloves','Approved cleaner or matching replacement if needed'],
+      ['Broan-NuTone · Filter care','https://help.broan-nutone.com/en/range-hoods/How-often-should-I-clean-my-filters-79f5'],[
+        ['Identify the filters',['Look up the model','Match the manual diagram to the hood. A grease filter catches cooking droplets. A recirculating hood may also have a charcoal filter for odors. Check each part separately.'],
+        ['Make the area safe','Turn off the cooktop, fan and lights. Let everything cool. Disconnect hood power as directed in the manual. Stop if you cannot confirm shutdown or reach safely from the floor. Never stand on the stove.']],
+        ['Choose the care method',['Support the panel','Wear gloves for sharp edges. Photograph the orientation. Support the filter while releasing the latch as shown in the manual. Stop if it sticks. Leave the fan housing closed.'],
+        ['Wash or replace','For washable mesh, use the approved detergent and cleaning method. Use a dishwasher only if permitted. Dry fully on a towel. Replace disposable charcoal filters by part number. Never wash them.']],
+        ['Refit and verify',['Check the latch','Match the photo, seat each dry filter in its slots and secure the latch. Check for gaps and loose edges before restoring power. If it will not lock, leave power off and get help.'],
+        ['Listen and record','Restore power per the manual and run the fan briefly. Stop for rattling or weak airflow and request service. Record which filters you washed or replaced and the next check from the manual.']]
+      ],[
+        [0,'The fan is silent but you cannot confirm power is disconnected. What next?',['Release the latch','Stop and get help'],1,'A quiet fan can still have power.',true],
+        [0,'The hood has two filter types. How do you choose a method?',['Check each part in the manual','Treat both alike'],0,'Grease and odor filters may need different care.'],
+        [1,'Can all metal mesh go in the dishwasher?',['Yes, on a short cycle','Only if the manual permits it'],1,'The manufacturer specifies the safe wash method for that mesh.'],
+        [1,'What should you do with spent disposable charcoal media?',['Replace with the specified part','Wash and air dry'],0,'Washing does not restore disposable charcoal.'],
+        [2,'One edge hangs below the frame. What comes first?',['Try the fan on low','Keep power off and check the fit'],1,'The filter must sit securely before the fan runs.']
+      ]),
     air:lesson('Change a return air filter','Identify the right filter, check airflow direction and verify the fit.',
       ['Equipment manual','Compatible disposable filter','Bag for the old filter'],
       ['Carrier · Air filters','https://www.carrier.com/residential/en/ca/products/air-conditioners/air-conditioner-maintenance/how-to-change-air-conditioner-filters/'],[
@@ -57,5 +73,12 @@ const filterLessons = (() => {
         [2,'When can you run the check cycle?',['With the filter out','After confirming the filter is secure'],1,'A loose filter can let debris through.']
       ])
   };
+  lessons.hood.chapters[0].figure=`<svg viewBox="0 0 360 144" style="display:block;width:100%;max-width:460px;margin:auto" role="img" aria-label="Examples of a rectangular grease screen and a round charcoal cartridge. Confirm type in the manual.">
+    <defs><pattern id="hood-grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#54736a"/></pattern></defs>
+    <rect width="360" height="144" rx="14" fill="#edf4ef"/>
+    <g stroke="#20473b" stroke-width="3"><rect x="24" y="20" width="134" height="80" rx="5" fill="#c2d3ca"/><rect x="32" y="28" width="118" height="64" fill="url(#hood-grid)"/><rect x="75" y="84" width="32" height="11" rx="3" fill="#ffbc3e"/>
+    <circle cx="269" cy="60" r="46" fill="#354942"/><circle cx="269" cy="60" r="37" fill="none" stroke="#b4cac0" stroke-width="11" stroke-dasharray="3 5"/><circle cx="269" cy="60" r="23" fill="url(#hood-grid)"/></g>
+    <g font-family="Arial" font-weight="bold" font-size="15" text-anchor="middle" fill="#20473b"><text x="91" y="129">Grease screen</text><text x="269" y="129">Charcoal cartridge</text></g></svg>`;
+  return lessons;
 })();
 if(typeof module!=='undefined')module.exports=filterLessons;

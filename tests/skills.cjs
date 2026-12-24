@@ -22,9 +22,16 @@ const origin=process.env.ORIGIN||'http://127.0.0.1:5340/';
  };
  await p.getByText('Explore Skills',{exact:true}).click();
  await sk.locator('h2').waitFor();await shot('library');
- assert.equal(await sk.locator(".sk-groups button").count(),12);
+ assert.equal(await sk.locator(".sk-groups button").count(),36);
  assert.equal(await sk.locator("a[download],.sk-feature,[data-skill=start]").count(),0);
  await sk.locator('input').fill('filter');assert.equal(await sk.locator('.sk-groups section:visible').count(),1);
+ assert.deepEqual(await p.evaluate(()=>['Clean range hood filter','Replace HVAC filter','Buy range hood filter'].map(t=>SkillWork.match(t))),[['hood'],['air'],[]]);
+ await act('lesson-hood');await act('start');await sk.locator('svg[aria-label]').first().waitFor();
+ await act('next');await act('pick-0');assert.equal(await sk.locator('[data-skill^=advance]').count(),0);
+ await act('pick-1');await act('advance-yes');await act('next');await act('next');
+ for(const choice of [1,0,1,0,1]){await act('pick-'+choice);await act('advance-yes')}
+ assert.equal(await sk.locator('h2').innerText(),'Skill learned · 100%');
+ await act('library');
  await sk.locator('input').fill('xx-none');assert.match(await sk.locator('.sk-info').innerText(),/No matches/);
  await sk.locator('input').fill('');await act('lesson-repaint');await files();await act('start');await shot('start');
  const checkFeedback=async correct=>{

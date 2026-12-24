@@ -1,8 +1,8 @@
 'use strict';
 const HomerSkills=(()=>{
   const root=document.getElementById('skills');
-  const catalog={repaint:{...repaintLesson,title:'Repaint a room'},...filterLessons,...(typeof repairLessons==='undefined'?{}:repairLessons)};
-  const guidePages={repaint:15,air:4,water:4,dishwasher:4,patch:6,studs:6,door:6,knob:6,caulk:7,drain:6,faucet:6,toilet:6};
+  const catalog={repaint:{...repaintLesson,title:'Repaint a room'},...filterLessons,...(typeof fieldLessons==='undefined'?{}:fieldLessons),...(typeof repairLessons==='undefined'?{}:repairLessons)};
+  const guidePages={repaint:15,air:4,water:4,hood:4,dishwasher:4,patch:6,studs:6,door:6,knob:6,caulk:7,drain:6,faucet:6,toilet:6};
   const countLabel=Object.keys(catalog).length+' lessons available';
   let skill=null,chapters,finishes,shop,checks,quiz,videos,sources,steps,downloads,origin=null;
   const title=id=>catalog[id]?.title||'Earlier lesson';
@@ -17,8 +17,13 @@ const HomerSkills=(()=>{
     ['Walls and paint','Repaint a room','Patch a drywall hole','Find studs and hang heavy items'],
     ['Doors and hardware','Realign a door','Replace a doorknob or lock'],
     ['Plumbing and bathrooms','Recaulk a bathroom','Unclog a drain','Fix a leaky faucet','Fix a running toilet'],
-    ['Routine maintenance','Change a return air filter','Replace a refrigerator water filter','Clean a dishwasher filter']
+    ['Routine maintenance','Change a return air filter','Replace a refrigerator water filter','Clean a dishwasher filter','Clean or replace a range hood filter']
   ];
+  for(const {group,title} of Object.values(typeof fieldLessons==='undefined'?{}:fieldLessons)){
+    let row=groups.find(([name])=>name===group);
+    if(!row)groups.push(row=[group]);
+    row.push(title);
+  }
   // Only trusted editorial copy goes into the templates. Search is a local filter.
   const button=(text,action,primary=false)=>`<button type="button" data-skill="${action}" class="${primary?'primary':''}">${text}</button>`;
   const links=items=>items.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
@@ -37,7 +42,7 @@ const HomerSkills=(()=>{
       for(const n of data.supplies)if(names[n])selected.add(names[n]);
     }
     downloads=`<section class="sk-print" aria-label="Printable guides"><h3>Take it with you</h3><div class="sk-buttons">
-    <a href="/${skill}-guide.pdf" download="Homer-${skill}-guide.pdf">↓ Illustrated guide <small>PDF · ${guidePages[skill]} pages · Includes glossary</small></a>
+    <a href="/${skill}-guide.pdf" download="Homer-${skill}-guide.pdf">↓ Illustrated guide <small>PDF · ${guidePages[skill]??4} pages · Includes glossary</small></a>
     <a href="/${skill}-quick.pdf" download="Homer-${skill}-checklist.pdf">↓ Quick reference <small>PDF · ${skill==='repaint'?'2 pages':'1 page'}</small></a></div></section>`;
   }
   function checkpoint(finished=false){
@@ -87,6 +92,7 @@ const HomerSkills=(()=>{
     const demo=catalog[skill].review&&index===1?`<details><summary>Watch a demonstration</summary>${links(videos)}<p>Opens YouTube. Use the steps here for the specific repair covered in this lesson.</p></details>`:'';
     const video=c.video===undefined?'':`<details><summary>Watch a demonstration</summary>${links([videos[c.video]])}<p>Benjamin Moore Paints · Opens YouTube. The illustrated steps above cover the technique offline.</p></details>`;
     return `<h2 tabindex="-1">${c.title}</h2>${c.art?'<div class="sk-art">'+paintArt(c.art)+'</div>':''}
+      ${c.figure||''}
       ${c.parts.map(([a,b],i)=>`<div class="sk-part ${index===0&&i===1?'sk-alert':''}"><h3>${a}</h3><p>${b}</p></div>${i===0?finish:''}`).join('')}
       ${catalog[skill].review&&index===1?repairDiagram(skill):''}${demo}
       ${skill==='caulk'&&index===1?button('Caulk calculator','caulk-calc'):''}

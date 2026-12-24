@@ -16,11 +16,21 @@ if(process.argv.includes('--stage-only'))return;
 require('./skills-preview.cjs');
 
 // The role is the proposed owner. A reviewer must sign off independently.
-const catalog={repaint:{...require('../public/repaint.js'),title:'Repaint a room'},...require('../public/filter-lessons.js'),...require('../curriculum/repairs.js')};
+const catalog={repaint:{...require('../public/repaint.js'),title:'Repaint a room'},...require('../public/filter-lessons.js'),...require('../public/field-lessons.js'),...require('../curriculum/repairs.js')};
+const expertise={
+ hood:'Kitchen ventilation',alarms:'Fire and CO safety',shutoffs:'Plumbing',dryer:'Dryer fire safety',
+ hoses:'Appliance service and plumbing',weatherstrip:'Door hardware and egress',aerator:'Plumbing',
+ showerhead:'Plumbing',sinkleak:'Plumbing',seat:'Plumbing',hinges:'Cabinet hardware',
+ screen:'Window safety',washer:'Appliance service',sprayarms:'Appliance service',
+ fridgeseal:'Refrigeration',purifier:'Indoor air quality',bathfan:'Electrical safety and ventilation',
+ descale:'Appliance service',drafts:'Building envelope and egress',gutters:'Stormwater drainage',
+ spigot:'Plumbing',sprinklers:'Landscape irrigation',trim:'Lead safety and exterior finishes',
+ rain:'Moisture and mold remediation'
+};
 const report=Object.entries(catalog).map(([id,l])=>({
  id,title:l.title,version:1,ownerRole:'Homer Skills editorial team',assignedPerson:null,
  technicalCheck:new Date().toISOString().slice(0,10),editorialReviewDate:null,
- requiredExpertise:l.review?.trade||({repaint:'Painting and lead safety',air:'HVAC',water:'Refrigerator service',dishwasher:'Appliance service'})[id],
+ requiredExpertise:l.review?.trade||expertise[id]||({repaint:'Painting and lead safety',air:'HVAC',water:'Refrigerator service',dishwasher:'Appliance service'})[id],
  approvals:{interactive:null,externalMedia:null,guide:null,quick:null},publication:'Hold for review',
  sources:l.sources,videos:l.videos||[],media:l.review?.rights||'Homer instructional material and external links only',
  accessibility:'Written instructions, labeled safety feedback and printable text. Check external captions before publication.',

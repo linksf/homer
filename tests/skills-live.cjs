@@ -12,14 +12,19 @@ const url='https://homer-3d045.web.app/';
   await p.waitForFunction(()=>authReady&&HomerSkills.catalog.toilet);
   assert.equal(await p.evaluate(()=>firebase.app().options.projectId),'homer-3d045');
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
-  await p.waitForFunction(async()=>navigator.serviceWorker.controller && (await caches.keys()).includes('homer-shell-v47'));
-  const files=await p.evaluate(async()=> (await (await caches.open('homer-shell-v47')).keys()).map(x=>new URL(x.url).pathname));
-  assert.equal(files.filter(x=>x.endsWith('.pdf')).length,24);
+  const lessons=require('../curriculum/review-register.json');
+  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const files=await p.evaluate(async()=>{
+    const shell=(await caches.keys()).find(name=>name.startsWith('homer-shell-'));
+    if(!shell)throw Error('Missing offline shell');
+    return (await (await caches.open(shell)).keys()).map(x=>new URL(x.url).pathname);
+  });
+  assert.equal(files.filter(x=>x.endsWith('.pdf')).length,lessons.length*2);
   await p.context().setOffline(true);
   await p.reload();
   const sk=p.locator('#skills');
   const act=id=>sk.locator('[data-skill="'+id+'"]').first().click();
-  for(const {id} of require('../curriculum/review-register.json')){
+  for(const {id} of lessons){
    await act('lesson-'+id);
    for(const type of ['guide','quick']){
     const name=id+'-'+type+'.pdf';

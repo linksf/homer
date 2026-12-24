@@ -8,6 +8,13 @@ const SkillWork=(()=>{
     if(chosen&&Object.hasOwn(HomerSkills.catalog,chosen))return [chosen];
     const task=title.toLowerCase(),s=task+' '+context.toLowerCase();
     if(/\b(buy|order|pick up|purchase)\b/.test(task))return [];
+    if(typeof fieldLessons!=='undefined'){
+      const rules=Object.entries(fieldLessons);
+      const hit=rules.find(([,l])=>l.match.test(task)) ||
+        (/\b(check|inspect|test|clean|descale|replace|locate|label)\b/.test(task) &&
+         rules.find(([,l])=>l.match.test(context.toLowerCase()+' '+task)));
+      if(hit)return [hit[0]];
+    }
     if(/\b(repaint|paint|painting)\b/.test(task)&&!/(exterior|deck|cabinet|fence|roof|siding|car\b)/.test(s))return ['repaint'];
     if(typeof repairLessons!=='undefined'){
       const rules=[
@@ -26,10 +33,11 @@ const SkillWork=(()=>{
       }
     }
     if(!/\bfilters?\b/.test(task))return [];
+    if(/\b(range hood|extractor hood|cooker hood|vent hood)\b/.test(s))return ['hood'];
     if(/dishwasher/.test(s))return ['dishwasher'];
     if(/fridge|refrigerator/.test(s)&&!/(?:air|odor) filter/.test(task))return ['water'];
     if(/return air|furnace|hvac|air handler|heat pump|air conditioner/.test(s))return ['air'];
-    if(/purifier|pool|range hood|dryer|vacuum|oil filter|fridge|refrigerator/.test(s))return [];
+    if(/purifier|pool|dryer|vacuum|oil filter|fridge|refrigerator/.test(s))return [];
     return choices;
   }
   function dialog(title){

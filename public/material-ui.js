@@ -211,10 +211,12 @@ const Materials=(()=>{
   function lessonList(skill){
     if(!app())return;
     if(typeof repairLessons!=='undefined'&&repairLessons[skill])return shopping(repairLessons[skill].order);
+    if(typeof fieldLessons!=='undefined'&&fieldLessons[skill])return shopping(fieldLessons[skill].order);
     shopping({
       repaint:paintList('gallons',1),
       air:[['Return filters','filters',1],['Disposal bag','each',1]],
       water:[['Refrigerator filters','cartridges',1],['Towel','each',1],['Pitcher','each',1]],
+      hood:[['Towel','each',1],['Protective gloves','pairs',1]],
       dishwasher:[['Soft brush','each',1],['Towel','each',1],['Protective gloves','pairs',1]]
     }[skill]);
   }
