@@ -93,3 +93,8 @@ dialog.materials{width:min(540px,100%);padding:0 18px 24px}
 }
 .sk-definition strong{display:block;color:#ffda85;margin-bottom:3px}
 .sk-definition strong::first-letter{text-transform:uppercase}
+
+/* Lesson artwork uses its viewBox and its own colors, not the app icon defaults. */
+#skills svg[role="img"]{display:block;width:100%;height:auto;stroke:none}
+#skills > svg[role="img"]{max-width:640px!important;margin:18px auto!important}
+#skills .repair-diagram svg{max-height:300px}

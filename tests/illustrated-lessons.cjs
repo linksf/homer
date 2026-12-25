@@ -29,6 +29,13 @@ const {pathToFileURL}=require('node:url');
     let seen=0;
     for(const [i,c] of lesson.chapters.entries()){
       if(!i&&!root.querySelector('.sk-part')?.classList.contains('sk-alert'))throw Error(id+' warning order');
+      for(const figure of root.querySelectorAll('svg[role="img"]')){
+        const rect=figure.getBoundingClientRect(),view=figure.viewBox.baseVal;
+        if(rect.width<200||rect.height<70||Math.abs(rect.width*view.height/view.width-rect.height)>2)
+          throw Error(id+' incorrect diagram size '+rect.width+' x '+rect.height);
+        if([...figure.querySelectorAll('text')].some(t=>getComputedStyle(t).stroke!=='none'))
+          throw Error(id+' icon stroke on label');
+      }
       if(i===art.chapter){
         const svg=[...root.querySelectorAll('svg')].find(s=>s.getAttribute('aria-label')===art.description);
         if(!svg||!svg.getBoundingClientRect().width)throw Error(id+' missing diagram');
