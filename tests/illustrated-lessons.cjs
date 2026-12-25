@@ -25,9 +25,16 @@ const {pathToFileURL}=require('node:url');
       }
       click('pick-'+q[3]);click('advance-yes');
     }
-    click('lesson-'+id);click('start');
+    function requireFigure(screen){
+      const image=root.querySelector('svg[role="img"]');
+      if(!image||image.getBoundingClientRect().height<70)throw Error(id+' missing illustration on '+screen);
+    }
+    click('lesson-'+id);
+    requireFigure('overview');
+    click('start');
     let seen=0;
     for(const [i,c] of lesson.chapters.entries()){
+      requireFigure(c.title);
       if(!i&&!root.querySelector('.sk-part')?.classList.contains('sk-alert'))throw Error(id+' warning order');
       for(const figure of root.querySelectorAll('svg[role="img"]')){
         const rect=figure.getBoundingClientRect(),view=figure.viewBox.baseVal;

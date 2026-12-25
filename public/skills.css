@@ -98,3 +98,36 @@ dialog.materials{width:min(540px,100%);padding:0 18px 24px}
 #skills svg[role="img"]{display:block;width:100%;height:auto;stroke:none}
 #skills > svg[role="img"]{max-width:640px!important;margin:18px auto!important}
 #skills .repair-diagram svg{max-height:300px}
+
+/* Skill library */
+[data-category="Walls and paint"]{--earth:#bf603e}
+[data-category="Doors and hardware"]{--earth:#b38224}
+[data-category="Plumbing and bathrooms"]{--earth:#30867e}
+[data-category="Routine maintenance"]{--earth:#808e40}
+[data-category="Safety and prevention"]{--earth:#b45060}
+[data-category="Everyday repairs"]{--earth:#86609c}
+[data-category="Appliance care"]{--earth:#457ba2}
+[data-category="Seasonal checks"]{--earth:#458754}
+#skills .sk-groups section[data-category]{
+  --edge:color-mix(in srgb,var(--earth) 42%,var(--surface));
+  background:color-mix(in srgb,var(--earth) 17%,var(--surface));
+  border-color:var(--edge);
+  padding:10px 16px 6px;
+}
+#skills [data-category] h4{
+  display:flex;align-items:center;gap:10px;font-size:1.08rem;margin:8px 2px 14px;
+  color:color-mix(in srgb,var(--earth) 42%,var(--ink));
+}
+[data-category] h4::before{
+  content:"";width:14px;height:14px;border-radius:50%;background:var(--earth);flex:none;
+}
+#skills [data-category] button{
+  text-align:left;justify-content:space-between;border-color:var(--edge);
+  padding:10px 13px;
+}
+#skills [data-category] button:hover{background:color-mix(in srgb,var(--earth) 9%,var(--surface))}
+[data-category] button span:last-child{color:color-mix(in srgb,var(--earth) 60%,var(--ink))}
+#skills .sk-learned{
+  display:grid;place-items:center;flex:none;width:24px;height:24px;
+  border-radius:50%;background:#326448;color:white;font-weight:800;
+}

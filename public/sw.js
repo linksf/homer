@@ -1,4 +1,4 @@
-const CACHE = 'homer-shell-v59';
+const CACHE = 'homer-shell-v61';
 const shell = [
   '/skill-figures.js', '/field-lessons.js',
   ...'alarms shutoffs dryer hoses weatherstrip aerator showerhead sinkleak seat hinges screen washer sprayarms fridgeseal purifier bathfan descale drafts gutters spigot sprinklers trim rain'.split(' ').flatMap(id=>['/'+id+'-guide.pdf','/'+id+'-quick.pdf']),
